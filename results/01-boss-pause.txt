@@ -1,0 +1,33 @@
+READY 127.0.0.1:9000
+During pause
+State   Recv-Q  Send-Q        Local Address:Port    Peer Address:Port  Process
+LISTEN  1       4096     [::ffff:127.0.0.1]:9000               *:*
+State Recv-Q Send-Q       Local Address:Port         Peer Address:Port  Process
+ESTAB 0      0       [::ffff:127.0.0.1]:9000   [::ffff:127.0.0.1]:60830
+ESTAB 1      0       [::ffff:127.0.0.1]:9000   [::ffff:127.0.0.1]:60836
+After probe
+State   Recv-Q  Send-Q        Local Address:Port    Peer Address:Port  Process
+LISTEN  0       4096     [::ffff:127.0.0.1]:9000               *:*
+READY 127.0.0.1:9000
+Worker active: /127.0.0.1:60800
+Boss task: 0 ms
+Worker active: /127.0.0.1:60814
+Worker active: /127.0.0.1:60830
+Boss task: 10000 ms
+Worker active: /127.0.0.1:60836
+trial=0s existing=127.0.0.1:60800 warmup=43.854131ms
+new=127.0.0.1:60814 connect=127.212µs write_done_at=185.023µs
+new first_echo_at=11.788145ms
+trial=10s existing=127.0.0.1:60830 warmup=1.427784ms
+new=127.0.0.1:60836 connect=107.706µs write_done_at=118.186µs
+existing at=501ms rtt=443.527µs
+existing at=1.501s rtt=613.48µs
+existing at=2.501s rtt=580.81µs
+existing at=3.501s rtt=654.72µs
+existing at=4.501s rtt=534.739µs
+existing at=5.501s rtt=458.357µs
+existing at=6.501s rtt=515.619µs
+existing at=7.501s rtt=414.456µs
+existing at=8.5s rtt=428.237µs
+existing at=9.5s rtt=415.04µs
+new first_echo_at=10.002744466s
