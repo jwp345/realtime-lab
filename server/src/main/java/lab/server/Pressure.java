@@ -9,6 +9,8 @@ import io.netty.channel.socket.nio.NioServerSocketChannel;
 import java.util.concurrent.TimeUnit;
 
 public final class Pressure extends ChannelInboundHandlerAdapter {
+    private static final Timeline TRACE = System.getenv("LAB_TIMELINE") == null ? null : new Timeline();
+    private static final boolean QUIET = TRACE != null && "1".equals(System.getenv("LAB_QUIET"));
     static final int SIZE = 128 * 1024;
     static final String TRIAL = System.getenv("TRIAL");
 
@@ -16,21 +18,38 @@ public final class Pressure extends ChannelInboundHandlerAdapter {
         System.out.println(System.currentTimeMillis() + " " + message);
     }
 
+    static String statsText(int ticks, int sent, int completed, long bytes, long pending) {
+        return "ticks=" + ticks + " sent=" + sent + " completed=" + completed
+            + " direct=" + bytes + " pending=" + pending;
+    }
+
     public static void main(String[] args) throws Exception {
         var boss = new NioEventLoopGroup(1);
         var worker = new NioEventLoopGroup(1);
+        var bulk = TRACE != null && "1".equals(System.getenv("LAB_SEPARATE"))
+            ? new NioEventLoopGroup(1) : worker;
         try {
+            if (TRACE != null) {
+                if ("1".equals(System.getenv("LAB_PRELINK"))) statsText(0, 0, 0, 0, 0);
+                worker.submit(() -> TRACE.thread("echo")).sync();
+                bulk.submit(() -> TRACE.thread("bulk")).sync();
+            }
             if (System.getenv("MEASURE_RTT") != null) {
                 new ServerBootstrap().group(boss, worker)
                     .channel(NioServerSocketChannel.class)
                     .childOption(ChannelOption.TCP_NODELAY, true)
                     .childHandler(new ChannelInboundHandlerAdapter() {
                         @Override public void channelRead(ChannelHandlerContext ctx, Object msg) {
+                            if (TRACE != null) TRACE.echo();
                             ctx.writeAndFlush(msg);
+                        }
+                        @Override public void channelInactive(ChannelHandlerContext ctx) throws Exception {
+                            if (TRACE != null) TRACE.save();
+                            ctx.fireChannelInactive();
                         }
                     }).bind("127.0.0.1", 9002).sync();
             }
-            var server = new ServerBootstrap().group(boss, worker)
+            var server = new ServerBootstrap().group(boss, bulk)
                 .channel(NioServerSocketChannel.class)
                 .childOption(ChannelOption.SO_SNDBUF, "03-A".equals(TRIAL) ? 512 * 1024 : 8192)
                 .childHandler(new Pressure())
@@ -40,16 +59,21 @@ public final class Pressure extends ChannelInboundHandlerAdapter {
         } finally {
             boss.shutdownGracefully();
             worker.shutdownGracefully();
+            if (bulk != worker) bulk.shutdownGracefully();
         }
     }
 
     @Override
     public void channelActive(ChannelHandlerContext ctx) {
+        if (TRACE != null) TRACE.start("active");
         log("sndbuf=" + ctx.channel().config().getOption(ChannelOption.SO_SNDBUF));
         if ("03-C".equals(TRIAL) || "03-D".equals(TRIAL)) {
+            if (TRACE != null) TRACE.next("setup");
             new Producer(ctx).start();
+            if (TRACE != null) TRACE.stop();
             return;
         }
+        if (TRACE != null) TRACE.stop();
         ByteBuf data = ctx.alloc().directBuffer(SIZE).writeZero(SIZE);
         ChannelFuture future = ctx.write(data);
         log("queued done=" + future.isDone());
@@ -87,21 +111,27 @@ public final class Pressure extends ChannelInboundHandlerAdapter {
                 return;
             }
             ticks++;
+            if (TRACE != null) TRACE.start("tick");
             if (!"03-D".equals(TRIAL) || ctx.channel().isWritable()) send();
             long bytes = alloc.metric().usedDirectMemory();
             long pending = ctx.channel().unsafe().outboundBuffer().totalPendingWriteBytes();
             peak = Math.max(peak, bytes);
             maxPending = Math.max(maxPending, pending);
-            if (ticks % 500 == 0 || sent == 2000) {
-                log("ticks=" + ticks + " sent=" + sent + " completed=" + completed
-                    + " direct=" + bytes + " pending=" + pending);
+            if (!QUIET && (ticks % 500 == 0 || sent == 2000)) {
+                if (TRACE != null) TRACE.stats(ticks);
+                String text = statsText(ticks, sent, completed, bytes, pending);
+                if (TRACE != null) TRACE.next("print");
+                log(text);
             }
             if (sent == 2000) timer.cancel(false);
+            if (TRACE != null) TRACE.stop();
         }
 
         void send() {
             sent++;
+            if (TRACE != null) TRACE.next("alloc");
             var buf = alloc.directBuffer(16384, 16384).writeZero(16384);
+            if (TRACE != null) TRACE.next("write");
             ctx.writeAndFlush(buf).addListener(f -> {
                 if (!f.isSuccess()) {
                     ctx.close();
@@ -113,6 +143,7 @@ public final class Pressure extends ChannelInboundHandlerAdapter {
                     });
                 }
             });
+            if (TRACE != null) TRACE.next("tail");
         }
     }
 

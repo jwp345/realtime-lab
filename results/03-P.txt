@@ -1,0 +1,231 @@
+sched_switch 4498 anchor_drift_ns -5
+run 1 idle n=1853 p50=151.142µs p99=313.845µs max=635.55µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+340 355867 635.55 [22.56, 475.828, 74.902, 62.25] {} 60.265
+echo_worker_class_loads 0 examples []
+212 221420 612.625 [23.251, 413.64, 121.232, 54.492] {} 29.956
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(428045, 'Safepoint "Cleanup", Time since last: 1485613610 ns, Reaching safepoint: 15950 ns, Cleanup: 97672 ns, At safepoint: 950 ns, Leaving safepoint: 810 ns, Total: 115382 ns'), (1428281, 'Safepoint "Cleanup", Time since last: 1000180288 ns, Reaching safepoint: 4660 ns, Cleanup: 48061 ns, At safepoint: 1060 ns, Leaving safepoint: 1200 ns, Total: 54981 ns')]
+sched_switch 7434 anchor_drift_ns 5
+run 2 C n=1824 p50=144.183µs p99=315.279µs max=6.292925ms
+stats [tick,start_us,duration_us] [('500', 502893, 5988), ('1000', 1002661, 43), ('1500', 1502425, 50)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+461 502872 6292.925 [21.54, 6138.432, 48.421, 84.522] {'stats': 5988.61, 'print': 86.511} 193.0
+echo_worker_class_loads 29 examples ['java.lang.invoke.LambdaForm$MH', 'java.lang.invoke.LambdaForm$MH', 'java.lang.invoke.LambdaForm$MH']
+1 0 3081.531 [72.992, 2919.338, 37.661, 51.54] {'setup': 2843.787} 1597.908
+echo_worker_class_loads 8 examples ['io.netty.buffer.UnpooledByteBufAllocator', 'io.netty.buffer.UnpooledUnsafeNoCleanerDirectByteBuf', 'io.netty.buffer.UnpooledByteBufAllocator$InstrumentedUnpooledUnsafeNoCleanerDirectByteBuf']
+vm events [end_us,event] [(220205, 'Safepoint "ICBufferFull", Time since last: 1303764612 ns, Reaching safepoint: 4210 ns, Cleanup: 98532 ns, At safepoint: 900 ns, Leaving safepoint: 1040 ns, Total: 104682 ns'), (1220428, 'Safepoint "Cleanup", Time since last: 1000141618 ns, Reaching safepoint: 5060 ns, Cleanup: 73681 ns, At safepoint: 1030 ns, Leaving safepoint: 900 ns, Total: 80671 ns')]
+sched_switch 11972 anchor_drift_ns 0
+run 3 D n=1824 p50=145.922µs p99=271.564µs max=7.521485ms
+stats [tick,start_us,duration_us] [('500', 502295, 7272), ('1000', 1002638, 36), ('1500', 1502423, 60)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+456 502323 7521.485 [17.8, 7377.862, 48.761, 77.052] {'stats': 7227.049, 'print': 83.662} 154.0
+echo_worker_class_loads 29 examples ['java.lang.invoke.LambdaForm$MH', 'java.lang.invoke.LambdaForm$MH', 'java.lang.invoke.LambdaForm$MH']
+1 0 3330.754 [29.09, 3208.934, 45.201, 47.519] {'setup': 3109.252} 1704.0
+echo_worker_class_loads 8 examples ['io.netty.buffer.UnpooledByteBufAllocator', 'io.netty.buffer.UnpooledUnsafeNoCleanerDirectByteBuf', 'io.netty.buffer.UnpooledByteBufAllocator$InstrumentedUnpooledUnsafeNoCleanerDirectByteBuf']
+vm events [end_us,event] [(104707, 'Safepoint "ICBufferFull", Time since last: 1250003005 ns, Reaching safepoint: 5990 ns, Cleanup: 99452 ns, At safepoint: 800 ns, Leaving safepoint: 1040 ns, Total: 107282 ns'), (1104938, 'Safepoint "Cleanup", Time since last: 1000151777 ns, Reaching safepoint: 6420 ns, Cleanup: 69591 ns, At safepoint: 1420 ns, Leaving safepoint: 1320 ns, Total: 78751 ns')]
+sched_switch 4514 anchor_drift_ns -5
+run 4 C2 n=1833 p50=146.142µs p99=249.565µs max=479.942µs
+stats [tick,start_us,duration_us] [('500', 503014, 6722), ('1000', 1002988, 55), ('1500', 1502828, 39)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+19 18336 479.942 [22.42, 355.68, 55.951, 45.881] {} 33.011
+echo_worker_class_loads 0 examples []
+937 1024396 375.883 [17.63, 38.601, 22.58, 297.062] {} 24.746
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(3985, 'Safepoint "Cleanup", Time since last: 1129706839 ns, Reaching safepoint: 92875 ns, Cleanup: 67502 ns, At safepoint: 860 ns, Leaving safepoint: 35030 ns, Total: 196267 ns'), (1004195, 'Safepoint "Cleanup", Time since last: 1000120642 ns, Reaching safepoint: 5900 ns, Cleanup: 79641 ns, At safepoint: 1460 ns, Leaving safepoint: 1580 ns, Total: 88581 ns')]
+sched_switch 4470 anchor_drift_ns 5
+run 5 D2 n=1817 p50=148.292µs p99=271.375µs max=563.309µs
+stats [tick,start_us,duration_us] [('500', 502970, 6821), ('1000', 1002232, 48), ('1500', 1503157, 47)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+210 222104 563.309 [20.39, 351.396, 138.093, 53.41] {} 196.774
+echo_worker_class_loads 0 examples []
+207 218935 462.887 [18.34, 150.332, 239.384, 54.811] {} 40.276
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(222400, 'Safepoint "ICBufferFull", Time since last: 1261684455 ns, Reaching safepoint: 3300 ns, Cleanup: 78022 ns, At safepoint: 710 ns, Leaving safepoint: 14910 ns, Total: 96942 ns'), (1222612, 'Safepoint "Cleanup", Time since last: 1000142041 ns, Reaching safepoint: 4900 ns, Cleanup: 62521 ns, At safepoint: 1220 ns, Leaving safepoint: 1210 ns, Total: 69851 ns')]
+sched_switch 7402 anchor_drift_ns -5
+run 6 Cq n=1857 p50=137.403µs p99=313.876µs max=3.955945ms
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1 0 3955.945 [35.871, 3800.428, 60.671, 58.965] {'setup': 3594.585} 2135.0
+echo_worker_class_loads 9 examples ['lab.server.Pressure$Producer', 'io.netty.buffer.UnpooledByteBufAllocator', 'io.netty.buffer.UnpooledUnsafeNoCleanerDirectByteBuf']
+2 3959 2055.995 [20.281, 1952.262, 34.571, 48.871] {'tick': 7.9, 'alloc': 1331.647, 'write': 487.958, 'tail': 25.08} 356.0
+echo_worker_class_loads 2 examples ['io.netty.buffer.UnsafeByteBufUtil', 'lab.server.Pressure$Producer$$Lambda']
+vm events [end_us,event] [(4435, 'Safepoint "Cleanup", Time since last: 1044378992 ns, Reaching safepoint: 2490 ns, Cleanup: 79181 ns, At safepoint: 500 ns, Leaving safepoint: 13470 ns, Total: 95641 ns'), (1004619, 'Safepoint "Cleanup", Time since last: 1000104184 ns, Reaching safepoint: 4280 ns, Cleanup: 72411 ns, At safepoint: 1410 ns, Leaving safepoint: 1131 ns, Total: 79232 ns')]
+sched_switch 12024 anchor_drift_ns 10
+run 7 Dq n=1850 p50=139.613µs p99=263.284µs max=3.611659ms
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1 0 3611.659 [24.741, 3485.208, 51.561, 50.149] {'setup': 3373.336} 1756.0
+echo_worker_class_loads 9 examples ['lab.server.Pressure$Producer', 'io.netty.buffer.UnpooledByteBufAllocator', 'io.netty.buffer.UnpooledUnsafeNoCleanerDirectByteBuf']
+2 3614 2124.096 [20.311, 2020.704, 32.611, 50.47] {'tick': 14.21, 'alloc': 1346.682, 'write': 541.829, 'tail': 17.471} 350.0
+echo_worker_class_loads 2 examples ['io.netty.buffer.UnsafeByteBufUtil', 'lab.server.Pressure$Producer$$Lambda']
+vm events [end_us,event] [(4041, 'Safepoint "Cleanup", Time since last: 1117864863 ns, Reaching safepoint: 1620 ns, Cleanup: 52211 ns, At safepoint: 320 ns, Leaving safepoint: 12750 ns, Total: 66901 ns'), (1004229, 'Safepoint "Cleanup", Time since last: 1000115634 ns, Reaching safepoint: 4290 ns, Cleanup: 51341 ns, At safepoint: 1040 ns, Leaving safepoint: 14290 ns, Total: 70961 ns')]
+sched_switch 7306 anchor_drift_ns 0
+run 8 Cw n=1858 p50=143.718µs p99=395.547µs max=7.090907ms
+stats [tick,start_us,duration_us] [('500', 506753, 43), ('1000', 1005800, 41), ('1500', 1505983, 37)]
+stats500 worker_loads 0 LambdaForm 0
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1 0 7090.907 [39.751, 6843.412, 107.542, 100.182] {'setup': 6639.009} 3473.0
+echo_worker_class_loads 9 examples ['lab.server.Pressure$Producer', 'io.netty.buffer.UnpooledByteBufAllocator', 'io.netty.buffer.UnpooledUnsafeNoCleanerDirectByteBuf']
+2 7095 2443.146 [26.24, 2327.579, 35.81, 53.507] {'tick': 8.27, 'alloc': 1211.131, 'write': 985.217, 'tail': 27.37} 257.0
+echo_worker_class_loads 2 examples ['io.netty.buffer.UnsafeByteBufUtil', 'lab.server.Pressure$Producer$$Lambda']
+vm events [end_us,event] [(252024, 'Safepoint "ICBufferFull", Time since last: 1362270010 ns, Reaching safepoint: 3330 ns, Cleanup: 96501 ns, At safepoint: 590 ns, Leaving safepoint: 500 ns, Total: 100921 ns'), (1252249, 'Safepoint "Cleanup", Time since last: 1000151724 ns, Reaching safepoint: 5100 ns, Cleanup: 65551 ns, At safepoint: 1230 ns, Leaving safepoint: 880 ns, Total: 72761 ns')]
+sched_switch 4486 anchor_drift_ns 0
+run 9 D2 n=1826 p50=150.042µs p99=272.978µs max=661.771µs
+stats [tick,start_us,duration_us] [('500', 502770, 6328), ('1000', 1003034, 50), ('1500', 1502875, 37)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+209 218288 661.771 [19.951, 138.411, 442.854, 60.545] {} 32.12
+echo_worker_class_loads 0 examples []
+338 358782 440.327 [21.01, 263.795, 121.322, 34.2] {} 73.254
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(218704, 'Safepoint "ICBufferFull", Time since last: 1301501027 ns, Reaching safepoint: 84182 ns, Cleanup: 82391 ns, At safepoint: 700 ns, Leaving safepoint: 14250 ns, Total: 181523 ns'), (1218897, 'Safepoint "Cleanup", Time since last: 1000126954 ns, Reaching safepoint: 5010 ns, Cleanup: 57561 ns, At safepoint: 1450 ns, Leaving safepoint: 870 ns, Total: 64891 ns')]
+sched_switch 7342 anchor_drift_ns -10
+run 10 Cq n=1826 p50=142.122µs p99=293.145µs max=3.225414ms
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1 0 3225.414 [35.321, 3097.09, 46.391, 46.612] {'setup': 2997.589} 1640.0
+echo_worker_class_loads 9 examples ['lab.server.Pressure$Producer', 'io.netty.buffer.UnpooledByteBufAllocator', 'io.netty.buffer.UnpooledUnsafeNoCleanerDirectByteBuf']
+6 7614 2685.236 [21.631, 2569.653, 41.921, 52.031] {'alloc': 4.729, 'write': 2455.862, 'tail': 21.371} 35.0
+echo_worker_class_loads 7 examples ['java.lang.invoke.LambdaForm$MH', 'java.lang.invoke.LambdaForm$MH', 'java.lang.invoke.LambdaForm$MH']
+vm events [end_us,event] [(191152, 'Safepoint "ICBufferFull", Time since last: 1270127649 ns, Reaching safepoint: 4820 ns, Cleanup: 108991 ns, At safepoint: 970 ns, Leaving safepoint: 1071 ns, Total: 115852 ns'), (1191440, 'Safepoint "Cleanup", Time since last: 1000158100 ns, Reaching safepoint: 40621 ns, Cleanup: 85141 ns, At safepoint: 1690 ns, Leaving safepoint: 1260 ns, Total: 128712 ns')]
+sched_switch 11916 anchor_drift_ns -15
+run 11 D n=1819 p50=142.442µs p99=294.276µs max=7.75061ms
+stats [tick,start_us,duration_us] [('500', 502493, 7347), ('1000', 1002617, 60), ('1500', 1502822, 84)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+444 502481 7750.61 [21.13, 7550.487, 82.352, 96.641] {'stats': 7337.274, 'print': 117.202} 220.0
+echo_worker_class_loads 29 examples ['java.lang.invoke.LambdaForm$MH', 'java.lang.invoke.LambdaForm$MH', 'java.lang.invoke.LambdaForm$MH']
+6 8511 4011.594 [24.21, 3864.996, 58.221, 64.157] {'alloc': 37.131, 'write': 3702.973, 'tail': 7.99} 6.0
+echo_worker_class_loads 7 examples ['java.lang.invoke.LambdaForm$MH', 'java.lang.invoke.LambdaForm$MH', 'java.lang.invoke.LambdaForm$MH']
+vm events [end_us,event] [(247432, 'Safepoint "ICBufferFull", Time since last: 1408457250 ns, Reaching safepoint: 3900 ns, Cleanup: 122812 ns, At safepoint: 660 ns, Leaving safepoint: 990 ns, Total: 128362 ns'), (1247647, 'Safepoint "Cleanup", Time since last: 1000144029 ns, Reaching safepoint: 4720 ns, Cleanup: 62951 ns, At safepoint: 1000 ns, Leaving safepoint: 1320 ns, Total: 69991 ns')]
+sched_switch 4528 anchor_drift_ns 0
+run 12 idle n=1842 p50=148.158µs p99=280.869µs max=1.055967ms
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1 0 1055.967 [910.825, 76.061, 30.241, 38.84] {} 42.535
+echo_worker_class_loads 0 examples []
+212 221824 734.462 [24.68, 463.554, 191.293, 54.935] {} 92.666
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(392995, 'Safepoint "Cleanup", Time since last: 1483598014 ns, Reaching safepoint: 4120 ns, Cleanup: 77832 ns, At safepoint: 930 ns, Leaving safepoint: 670 ns, Total: 83552 ns'), (1393175, 'Safepoint "Cleanup", Time since last: 1000125496 ns, Reaching safepoint: 4290 ns, Cleanup: 47561 ns, At safepoint: 1260 ns, Leaving safepoint: 1170 ns, Total: 54281 ns')]
+sched_switch 7430 anchor_drift_ns 5
+run 13 Cw n=1836 p50=142.343µs p99=314.376µs max=4.887002ms
+stats [tick,start_us,duration_us] [('500', 504034, 48), ('1000', 1004202, 43), ('1500', 1504651, 38)]
+stats500 worker_loads 0 LambdaForm 0
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1 0 4887.002 [57.471, 4704.499, 61.581, 63.451] {'setup': 4507.636} 2156.0
+echo_worker_class_loads 9 examples ['lab.server.Pressure$Producer', 'io.netty.buffer.UnpooledByteBufAllocator', 'io.netty.buffer.UnpooledUnsafeNoCleanerDirectByteBuf']
+2 4890 1781.671 [21.951, 1674.818, 31.371, 53.521] {'tick': 6.83, 'alloc': 1049.458, 'write': 520.209, 'tail': 21.69} 268.0
+echo_worker_class_loads 2 examples ['io.netty.buffer.UnsafeByteBufUtil', 'lab.server.Pressure$Producer$$Lambda']
+vm events [end_us,event] [(179228, 'Safepoint "ICBufferFull", Time since last: 1266250842 ns, Reaching safepoint: 3770 ns, Cleanup: 123972 ns, At safepoint: 850 ns, Leaving safepoint: 850 ns, Total: 129442 ns'), (1179432, 'Safepoint "Cleanup", Time since last: 1000141015 ns, Reaching safepoint: 4161 ns, Cleanup: 57630 ns, At safepoint: 961 ns, Leaving safepoint: 930 ns, Total: 63682 ns')]
+sched_switch 11976 anchor_drift_ns -10
+run 14 Dq n=1829 p50=146.773µs p99=298.325µs max=3.317676ms
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1 0 3317.676 [26.31, 3189.625, 46.561, 55.17] {'setup': 3096.053} 1789.453
+echo_worker_class_loads 8 examples ['io.netty.buffer.UnpooledByteBufAllocator', 'io.netty.buffer.UnpooledUnsafeNoCleanerDirectByteBuf', 'io.netty.buffer.UnpooledByteBufAllocator$InstrumentedUnpooledUnsafeNoCleanerDirectByteBuf']
+5 7659 2580.114 [26.461, 2457.491, 45.581, 50.581] {'tick': 2.12, 'alloc': 27.231, 'write': 2350.593, 'tail': 3.25} 82.0
+echo_worker_class_loads 7 examples ['java.lang.invoke.LambdaForm$MH', 'java.lang.invoke.LambdaForm$MH', 'java.lang.invoke.LambdaForm$MH']
+vm events [end_us,event] [(229815, 'Safepoint "ICBufferFull", Time since last: 1283756667 ns, Reaching safepoint: 2430 ns, Cleanup: 76621 ns, At safepoint: 520 ns, Leaving safepoint: 13281 ns, Total: 92852 ns'), (1230017, 'Safepoint "Cleanup", Time since last: 1000137321 ns, Reaching safepoint: 5100 ns, Cleanup: 56731 ns, At safepoint: 1280 ns, Leaving safepoint: 1310 ns, Total: 64421 ns')]
+sched_switch 4476 anchor_drift_ns 0
+run 15 C2 n=1818 p50=150.352µs p99=260.654µs max=459.592µs
+stats [tick,start_us,duration_us] [('500', 502890, 6556), ('1000', 1002999, 47), ('1500', 1502644, 35)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1515 1659658 459.592 [338.166, 45.744, 22.091, 53.581] {} 30.746
+echo_worker_class_loads 0 examples []
+513 555237 376.347 [17.491, 272.45, 28.391, 58.005] {} 251.292
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(107083, 'Safepoint "ICBufferFull", Time since last: 1225758330 ns, Reaching safepoint: 108132 ns, Cleanup: 91622 ns, At safepoint: 820 ns, Leaving safepoint: 16570 ns, Total: 217144 ns'), (1107308, 'Safepoint "Cleanup", Time since last: 1000140538 ns, Reaching safepoint: 4750 ns, Cleanup: 78101 ns, At safepoint: 1050 ns, Leaving safepoint: 900 ns, Total: 84801 ns')]
+sched_switch 7432 anchor_drift_ns 0
+run 16 C n=1814 p50=146.133µs p99=293.891µs max=6.831343ms
+stats [tick,start_us,duration_us] [('500', 502817, 6166), ('1000', 1002906, 45), ('1500', 1502401, 48)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+468 502742 6831.343 [27.96, 6674.311, 51.881, 77.181] {'alloc': 20.131, 'write': 5.87, 'tail': 17.61, 'stats': 6166.651, 'print': 93.702} 369.0
+echo_worker_class_loads 29 examples ['java.lang.invoke.LambdaForm$MH', 'java.lang.invoke.LambdaForm$MH', 'java.lang.invoke.LambdaForm$MH']
+1 0 3407.107 [29.08, 3257.655, 59.681, 60.691] {'setup': 3120.183} 1710.0
+echo_worker_class_loads 8 examples ['io.netty.buffer.UnpooledByteBufAllocator', 'io.netty.buffer.UnpooledUnsafeNoCleanerDirectByteBuf', 'io.netty.buffer.UnpooledByteBufAllocator$InstrumentedUnpooledUnsafeNoCleanerDirectByteBuf']
+vm events [end_us,event] [(190598, 'Safepoint "ICBufferFull", Time since last: 1329072963 ns, Reaching safepoint: 3170 ns, Cleanup: 105042 ns, At safepoint: 690 ns, Leaving safepoint: 930 ns, Total: 109832 ns'), (1190828, 'Safepoint "Cleanup", Time since last: 1000167959 ns, Reaching safepoint: 3830 ns, Cleanup: 55801 ns, At safepoint: 1330 ns, Leaving safepoint: 900 ns, Total: 61861 ns')]
+sched_switch 4500 anchor_drift_ns -10
+run 17 C2 n=1811 p50=149.672µs p99=285.115µs max=399.127µs
+stats [tick,start_us,duration_us] [('500', 502321, 6336), ('1000', 1002565, 41), ('1500', 1503136, 42)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+387 406004 399.127 [20.01, 300.951, 26.031, 52.115] {} 280.994
+echo_worker_class_loads 0 examples []
+210 219914 392.786 [18.09, 252.954, 74.342, 47.39] {'tick': 0.63, 'alloc': 22.211, 'write': 6.83, 'tail': 1.38} 61.18
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(132291, 'Safepoint "ICBufferFull", Time since last: 1117776422 ns, Reaching safepoint: 3141 ns, Cleanup: 106731 ns, At safepoint: 1010 ns, Leaving safepoint: 14511 ns, Total: 125393 ns'), (1132535, 'Safepoint "Cleanup", Time since last: 1000164287 ns, Reaching safepoint: 4690 ns, Cleanup: 71751 ns, At safepoint: 1300 ns, Leaving safepoint: 1000 ns, Total: 78741 ns')]
+sched_switch 12038 anchor_drift_ns -5
+run 18 Dq n=1820 p50=145.823µs p99=247.304µs max=3.242083ms
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1 0 3242.083 [24.001, 3126.391, 44.591, 47.09] {'setup': 3040.19} 1771.852
+echo_worker_class_loads 8 examples ['io.netty.buffer.UnpooledByteBufAllocator', 'io.netty.buffer.UnpooledUnsafeNoCleanerDirectByteBuf', 'io.netty.buffer.UnpooledByteBufAllocator$InstrumentedUnpooledUnsafeNoCleanerDirectByteBuf']
+2 3243 1445.145 [16.92, 1343.133, 30.241, 54.831] {'tick': 12.871, 'alloc': 864.294, 'write': 403.877, 'tail': 10.07} 198.0
+echo_worker_class_loads 2 examples ['io.netty.buffer.UnsafeByteBufUtil', 'lab.server.Pressure$Producer$$Lambda']
+vm events [end_us,event] [(259869, 'Safepoint "ICBufferFull", Time since last: 1325875279 ns, Reaching safepoint: 2741 ns, Cleanup: 80031 ns, At safepoint: 580 ns, Leaving safepoint: 610 ns, Total: 83962 ns'), (1260071, 'Safepoint "Cleanup", Time since last: 1000139358 ns, Reaching safepoint: 4350 ns, Cleanup: 54941 ns, At safepoint: 970 ns, Leaving safepoint: 1120 ns, Total: 61381 ns')]
+sched_switch 7628 anchor_drift_ns 0
+run 19 C n=1830 p50=144.906µs p99=296.555µs max=6.950101ms
+stats [tick,start_us,duration_us] [('500', 502759, 6530), ('1000', 1002400, 38), ('1500', 1502359, 44)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+465 502748 6950.101 [21.611, 6763.872, 69.111, 95.507] {'stats': 6519.658, 'print': 128.452} 246.0
+echo_worker_class_loads 29 examples ['java.lang.invoke.LambdaForm$MH', 'java.lang.invoke.LambdaForm$MH', 'java.lang.invoke.LambdaForm$MH']
+1 0 3268.645 [31.61, 3143.284, 45.911, 47.83] {'setup': 3046.393} 1798.0
+echo_worker_class_loads 8 examples ['io.netty.buffer.UnpooledByteBufAllocator', 'io.netty.buffer.UnpooledUnsafeNoCleanerDirectByteBuf', 'io.netty.buffer.UnpooledByteBufAllocator$InstrumentedUnpooledUnsafeNoCleanerDirectByteBuf']
+vm events [end_us,event] [(205541, 'Safepoint "ICBufferFull", Time since last: 1325727414 ns, Reaching safepoint: 2710 ns, Cleanup: 78892 ns, At safepoint: 590 ns, Leaving safepoint: 880 ns, Total: 83072 ns'), (1205844, 'Safepoint "Cleanup", Time since last: 1000133295 ns, Reaching safepoint: 5710 ns, Cleanup: 159213 ns, At safepoint: 1610 ns, Leaving safepoint: 1300 ns, Total: 167833 ns')]
+sched_switch 4508 anchor_drift_ns 0
+run 20 D2 n=1827 p50=150.542µs p99=255.825µs max=1.23222ms
+stats [tick,start_us,duration_us] [('500', 503999, 6718), ('1000', 1004220, 48), ('1500', 1503646, 41)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1173 1276420 1232.22 [35.321, 48.35, 26.61, 1121.939] {'tick': 0.73} 28.989
+echo_worker_class_loads 0 examples []
+212 221254 622.111 [29.721, 475.317, 64.641, 52.432] {} 32.877
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(5280, 'Safepoint "Cleanup", Time since last: 1126463405 ns, Reaching safepoint: 2821 ns, Cleanup: 66461 ns, At safepoint: 380 ns, Leaving safepoint: 15720 ns, Total: 85382 ns'), (1005489, 'Safepoint "Cleanup", Time since last: 1000126006 ns, Reaching safepoint: 5500 ns, Cleanup: 72971 ns, At safepoint: 1780 ns, Leaving safepoint: 1430 ns, Total: 81681 ns')]
+sched_switch 11906 anchor_drift_ns 10
+run 21 D n=1802 p50=148.312µs p99=261.108µs max=6.6753ms
+stats [tick,start_us,duration_us] [('500', 501927, 6430), ('1000', 1001879, 44), ('1500', 1502456, 38)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+455 501935 6675.3 [29.14, 6533.909, 39.68, 72.551] {'stats': 6392.886, 'print': 94.702} 201.0
+echo_worker_class_loads 29 examples ['java.lang.invoke.LambdaForm$MH', 'java.lang.invoke.LambdaForm$MH', 'java.lang.invoke.LambdaForm$MH']
+1 0 3051.67 [27.56, 2933.2, 43.39, 47.51] {'setup': 2844.188} 1598.0
+echo_worker_class_loads 9 examples ['lab.server.Pressure$Producer', 'io.netty.buffer.UnpooledByteBufAllocator', 'io.netty.buffer.UnpooledUnsafeNoCleanerDirectByteBuf']
+vm events [end_us,event] [(228878, 'Safepoint "ICBufferFull", Time since last: 1305416428 ns, Reaching safepoint: 3520 ns, Cleanup: 104322 ns, At safepoint: 680 ns, Leaving safepoint: 890 ns, Total: 109412 ns'), (1229080, 'Safepoint "Cleanup", Time since last: 1000137231 ns, Reaching safepoint: 4310 ns, Cleanup: 57881 ns, At safepoint: 950 ns, Leaving safepoint: 1260 ns, Total: 64401 ns')]
+sched_switch 7330 anchor_drift_ns 0
+run 22 Cq n=1836 p50=145.673µs p99=365.796µs max=4.24485ms
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1 0 4244.85 [28.76, 4099.549, 58.361, 58.18] {'setup': 3979.477} 1935.473
+echo_worker_class_loads 9 examples ['lab.server.Pressure$Producer', 'io.netty.buffer.UnpooledByteBufAllocator', 'io.netty.buffer.UnpooledUnsafeNoCleanerDirectByteBuf']
+2 4248 2274.974 [19.981, 2114.625, 45.901, 94.467] {'tick': 7.0, 'alloc': 1407.884, 'write': 572.399, 'tail': 24.551} 372.0
+echo_worker_class_loads 2 examples ['io.netty.buffer.UnsafeByteBufUtil', 'lab.server.Pressure$Producer$$Lambda']
+vm events [end_us,event] [(4720, 'Safepoint "Cleanup", Time since last: 1107469821 ns, Reaching safepoint: 2250 ns, Cleanup: 55561 ns, At safepoint: 390 ns, Leaving safepoint: 14130 ns, Total: 72331 ns'), (1004946, 'Safepoint "Cleanup", Time since last: 1000126759 ns, Reaching safepoint: 5510 ns, Cleanup: 89962 ns, At safepoint: 1280 ns, Leaving safepoint: 1000 ns, Total: 97752 ns')]
+sched_switch 7622 anchor_drift_ns -5
+run 23 Cw n=1828 p50=142.603µs p99=284.914µs max=4.048896ms
+stats [tick,start_us,duration_us] [('500', 502862, 38), ('1000', 1003232, 41), ('1500', 1503885, 42)]
+stats500 worker_loads 0 LambdaForm 0
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1 0 4048.896 [37.21, 3906.725, 45.791, 59.16] {'setup': 3801.513} 1801.0
+echo_worker_class_loads 9 examples ['lab.server.Pressure$Producer', 'io.netty.buffer.UnpooledByteBufAllocator', 'io.netty.buffer.UnpooledUnsafeNoCleanerDirectByteBuf']
+2 4051 1991.364 [31.731, 1858.631, 40.351, 60.631] {'tick': 8.15, 'alloc': 1133.369, 'write': 600.799, 'tail': 28.53} 231.0
+echo_worker_class_loads 2 examples ['io.netty.buffer.UnsafeByteBufUtil', 'lab.server.Pressure$Producer$$Lambda']
+vm events [end_us,event] [(115759, 'Safepoint "ICBufferFull", Time since last: 1178964966 ns, Reaching safepoint: 90332 ns, Cleanup: 88391 ns, At safepoint: 750 ns, Leaving safepoint: 14500 ns, Total: 193973 ns'), (1116008, 'Safepoint "Cleanup", Time since last: 1000170450 ns, Reaching safepoint: 4300 ns, Cleanup: 70871 ns, At safepoint: 1040 ns, Leaving safepoint: 1330 ns, Total: 77541 ns')]
+sched_switch 4502 anchor_drift_ns -10
+run 24 idle n=1864 p50=153.192µs p99=290.145µs max=660.931µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+212 222692 660.931 [22.531, 384.556, 197.823, 56.011] {} 85.602
+echo_worker_class_loads 0 examples []
+99 104754 478.698 [20.48, 338.005, 62.461, 57.752] {} 30.313
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(332611, 'Safepoint "Cleanup", Time since last: 1474493008 ns, Reaching safepoint: 20230 ns, Cleanup: 265195 ns, At safepoint: 1090 ns, Leaving safepoint: 1350 ns, Total: 287865 ns'), (1332800, 'Safepoint "Cleanup", Time since last: 1000149830 ns, Reaching safepoint: 4300 ns, Cleanup: 63581 ns, At safepoint: 1120 ns, Leaving safepoint: 980 ns, Total: 69981 ns')]
