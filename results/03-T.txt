@@ -1,0 +1,29 @@
+sched_switch 7460 anchor_drift_ns -10
+run 1 Ccold n=1849 p50=137.242µs p99=313.156µs max=4.768395ms
+setup us 3574.471 off_us 1938.0 loads 9
+schedule us 31.2 off_us 0.0 loads 0
+format us 2058.345 off_us 40.0 loads 7
+output us 62.921 off_us 0.0 loads 0
+id 1 dispatch_us 3041.092 setup_us 2914.96 format_us 0.0
+id 6 dispatch_us 1128.799 setup_us 0.0 format_us 1013.837
+sched_switch 7820 anchor_drift_ns 10
+run 2 Cwarm n=1871 p50=123.372µs p99=282.295µs max=6.794225ms
+setup us 8.88 off_us 0.0 loads 0
+schedule us 26.89 off_us 0.0 loads 0
+format us 9.25 off_us 0.0 loads 0
+output us 37.461 off_us 0.0 loads 0
+id 4 dispatch_us 150.249 setup_us 0.0 format_us 9.25
+sched_switch 7800 anchor_drift_ns -5
+run 3 Cwarm n=1869 p50=128.573µs p99=255.44µs max=7.524508ms
+setup us 9.171 off_us 0.0 loads 0
+schedule us 25.51 off_us 0.0 loads 0
+format us 10.58 off_us 0.0 loads 0
+output us 38.27 off_us 0.0 loads 0
+sched_switch 7624 anchor_drift_ns 5
+run 4 Ccold n=1855 p50=133.458µs p99=303.416µs max=5.734378ms
+setup us 3634.832 off_us 1983.0 loads 9
+schedule us 29.191 off_us 0.0 loads 0
+format us 2097.456 off_us 0.0 loads 7
+output us 67.152 off_us 0.0 loads 0
+id 1 dispatch_us 3083.823 setup_us 2972.731 format_us 0.0
+id 6 dispatch_us 1238.762 setup_us 0.0 format_us 1054.458

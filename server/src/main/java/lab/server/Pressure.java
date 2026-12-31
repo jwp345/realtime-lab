@@ -18,6 +18,9 @@ public final class Pressure extends ChannelInboundHandlerAdapter {
         System.out.println(System.currentTimeMillis() + " " + message);
     }
 
+    static String stateText(boolean value) { return "writable=" + value; }
+    static final String INIT = System.getenv("LAB_INIT");
+
     static String statsText(int ticks, int sent, int completed, long bytes, long pending) {
         return "ticks=" + ticks + " sent=" + sent + " completed=" + completed
             + " direct=" + bytes + " pending=" + pending;
@@ -30,6 +33,10 @@ public final class Pressure extends ChannelInboundHandlerAdapter {
             ? new NioEventLoopGroup(1) : worker;
         try {
             if (TRACE != null) {
+                if ("warm".equals(INIT)) {
+                    stateText(false);
+                    new Producer(null);
+                }
                 if ("1".equals(System.getenv("LAB_PRELINK"))) statsText(0, 0, 0, 0, 0);
                 worker.submit(() -> TRACE.thread("echo")).sync();
                 bulk.submit(() -> TRACE.thread("bulk")).sync();
@@ -69,7 +76,9 @@ public final class Pressure extends ChannelInboundHandlerAdapter {
         log("sndbuf=" + ctx.channel().config().getOption(ChannelOption.SO_SNDBUF));
         if ("03-C".equals(TRIAL) || "03-D".equals(TRIAL)) {
             if (TRACE != null) TRACE.next("setup");
-            new Producer(ctx).start();
+            var producer = new Producer(ctx);
+            if (TRACE != null && INIT != null) TRACE.next("schedule");
+            producer.start();
             if (TRACE != null) TRACE.stop();
             return;
         }
@@ -149,7 +158,12 @@ public final class Pressure extends ChannelInboundHandlerAdapter {
 
     @Override
     public void channelWritabilityChanged(ChannelHandlerContext ctx) {
-        log("writable=" + ctx.channel().isWritable());
+        boolean measure = TRACE != null && INIT != null && !ctx.channel().isWritable();
+        if (measure) TRACE.next("format");
+        String state = stateText(ctx.channel().isWritable());
+        if (measure) TRACE.next("output");
+        log(state);
+        if (measure) TRACE.next("write");
         ctx.fireChannelWritabilityChanged();
     }
 }

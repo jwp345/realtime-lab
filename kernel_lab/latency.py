@@ -124,6 +124,8 @@ def report(d, echo, bulk, off, mode, run_id, output, offset):
             packets.append((int(l.split()[0].replace('.','')), '.9002 >' in l))
     assert len(reads) == len(ping) == len(packets)//2 and len(packets)%2 == 0, (len(reads),len(ping),len(packets))
     names = ['active','setup','tick','alloc','write','tail','stats','print']
+    if mode in ('Ccold','Cwarm'):
+        names += ['schedule','format','output']
     samples = []
     ti = oi = 0
     origin = ping[300][0]
@@ -156,6 +158,17 @@ def report(d, echo, bulk, off, mode, run_id, output, offset):
             samples.append((rtt,i,a,b,phases,overlap,away))
     vm = [(int(l.split(']')[0][1:-2])+offset,l) for l in (d/'vm').read_text().splitlines()]
     assert vm[0][0] < origin < vm[0][0]+10**10
+    if mode in ('Ccold','Cwarm'):
+        for name in ('setup','schedule','format','output'):
+            s,e = next((s,e) for k,s,e in tasks if k==name)
+            ns = sum(max(0,min(e,b)-max(s,a)) for a,b in off)
+            loads = sum(s<=t<=e and 'class,load' in l and int(l.split(']')[1][1:])==bulk for t,l in vm)
+            print(name,'us',round((e-s)/1000,3),'off_us',round(ns/1000,3),'loads',loads)
+        for _,i,a,b,phases,overlap,away in samples[:10]:
+            if overlap['format'] or overlap['setup']:
+                print('id',i-299,'dispatch_us',phases[1]/1000,'setup_us',overlap['setup']/1000,
+                      'format_us',overlap['format']/1000)
+        return
     print('stats [tick,start_us,duration_us]',[(k[5:],(s-origin)//1000,(e-s)//1000)
           for k,s,e in tasks if k.startswith('stats') and s < ping[-1][1]])
     for k,s,e in tasks:

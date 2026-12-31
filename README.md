@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-T · Producer 생성과 첫 WaterMark 콜백
+
+[실험 보고서](docs/03-T.md) · [실측 로그](results/03-T.txt)
+
+공유 Worker에서 초기화와 상태 문자열을 미리 실행하자 Producer 생성은 약 3.6 ms에서 9 µs로, 최초 상태 문자열 구성은 약 2.1 ms에서 10 µs로 줄었다.
+
 ## 03-S · 두 번째 ACK와 SRTT의 관계
 
 [실험 보고서](docs/03-S.md) · [실측 로그](results/03-S.txt)
