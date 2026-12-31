@@ -1,0 +1,30 @@
+retry 1 before Send-Q tb f w 12288 16384 256 16128
+send port=9001 f=256 w=16128 request=1
+schedule port=9001 f=256 w=16128 deficit=1024 kind=0
+empty port=9001 f=4352 w=16128 base=1280
+push port=9001 f=3071 w=17409
+after Send-Q tb f w 12289 16384 3071 17409 delta(f+w) 4096
+PASS bytes 20481
+retry 3072 before Send-Q tb f w 12288 16384 256 16128
+send port=9001 f=256 w=16128 request=3072
+schedule port=9001 f=256 w=16128 deficit=1024 kind=0
+empty port=9001 f=4352 w=16128 base=1280
+push port=9001 f=0 w=20480
+after Send-Q tb f w 15360 16384 0 20480 delta(f+w) 4096
+PASS bytes 23552
+retry 3073 before Send-Q tb f w 12288 16384 256 16128
+send port=9001 f=256 w=16128 request=3073
+schedule port=9001 f=256 w=16128 deficit=1024 kind=0
+empty port=9001 f=4352 w=16128 base=1280
+schedule port=9001 f=3072 w=17408 deficit=1 kind=0
+push port=9001 f=4095 w=20481
+after Send-Q tb f w 15361 16384 4095 20481 delta(f+w) 8192
+PASS bytes 23553
+retry 4096 before Send-Q tb f w 12288 16384 256 16128
+send port=9001 f=256 w=16128 request=4096
+schedule port=9001 f=256 w=16128 deficit=1024 kind=0
+empty port=9001 f=4352 w=16128 base=1280
+schedule port=9001 f=3072 w=17408 deficit=1024 kind=0
+push port=9001 f=3072 w=21504
+after Send-Q tb f w 16384 16384 3072 21504 delta(f+w) 8192
+PASS bytes 24576
