@@ -1,0 +1,21 @@
+5.15.167.4-microsoft-standard-WSL2
+1798706852461
+State  Recv-Q   Send-Q     Local Address:Port      Peer Address:Port   Process
+ESTAB  0        122880         127.0.0.1:9001         127.0.0.1:20003
+ESTAB  8192     0              127.0.0.1:20003        127.0.0.1:9001
+1798706851202 READY
+1798706851531 connected; holding reads
+1798706851545 sndbuf=212992
+1798706851569 queued done=false
+1798706851571 future success=true
+1798706851571 flush returned done=true
+1798706853533 first read
+1798706853533 bytes read 131072
+first zero window: 1798706851.618056 IP 127.0.0.1.20003 > 127.0.0.1.9001: Flags [.], ack 8193, win 0, options [nop,nop,TS val 619207732 ecr 619207684], length 0
+last data: 1798706853.533591 IP 127.0.0.1.9001 > 127.0.0.1.20003: Flags [P.], seq 126977:131073, ack 1, win 512, options [nop,nop,TS val 619209647 ecr 619209647], length 4096
+last client ACK: 1798706853.535357 IP 127.0.0.1.20003 > 127.0.0.1.9001: Flags [.], ack 131074, win 8191, options [nop,nop,TS val 619209649 ecr 619209649], length 0
+tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
+listening on lo, link-type EN10MB (Ethernet), capture size 262144 bytes
+62 packets captured
+124 packets received by filter
+0 packets dropped by kernel

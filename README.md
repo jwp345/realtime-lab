@@ -2,6 +2,27 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-A · Future가 성공하면 상대가 읽었을까?
+
+[실측 로그](results/03-A.txt) · 128 KiB를 한 번 쓰고 Go 수신자는 2초간 읽지 않았다. 로그의 앱 시각은 Unix ms, tcpdump는 Unix 초다. 같은 호스트에서 측정했다.
+
+- write 직후 미완료였고 flush 중 Future가 성공했다. 약 47ms 뒤 수신자가 ack 8193, win 0을 보냈다. 이때 확인된 데이터는 8 KiB다.
+- 약 1초에 수신 Recv-Q는 8 KiB, 송신 Send-Q는 120 KiB였다. Send-Q에는 아직 보내지 못한 데이터도 포함된다.
+- 성공 약 1.962초 뒤 첫 읽기가 시작됐고 총 131072바이트를 받았다. 마지막 데이터 패킷도 Future 성공 뒤에 관측됐다.
+
+이 TCP 채널에서는 [NioSocketChannel](https://netty.io/4.1/xref/io/netty/channel/socket/nio/NioSocketChannel.html)이 소켓에 쓴 만큼 [ChannelOutboundBuffer](https://netty.io/4.1/xref/io/netty/channel/ChannelOutboundBuffer.html)에서 차감하고 메시지를 다 쓰면 promise를 성공시킨다. 전체 TCP ACK나 상대 앱 처리를 보장하지 않는다. 완료 지점을 구분하려고 write와 flush를 분리했다.
+
+### 03 시리즈 재현
+
+Linux에서 JDK 21, Go, iproute2, tcpdump, unshare가 필요하다. 새 네트워크 네임스페이스의 루프백만 사용한다. 빌드 후 실험 번호를 바꿔 실행한다.
+
+```bash
+./gradlew :server:test :server:installDist
+mkdir -p bin
+(cd loadgen && go build -o ../bin/pressure ./cmd/pressure)
+sudo bash pressure.sh 03-A
+```
+
 ## 실험 02-B — 클라이언트만 연결을 완료할 수 있을까?
 
 **가설** · 서버가 SYN을 받고 최종 ACK를 처리하기 전에 큐가 가득 차면 클라이언트의 연결과 쓰기가 성공해도 서버는 SYN-RECV에 머무를 수 있다.
