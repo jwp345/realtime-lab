@@ -5,7 +5,9 @@ import (
 	"io"
 	"log"
 	"net"
+	"os"
 	"os/exec"
+	"strings"
 	"time"
 )
 
@@ -31,7 +33,17 @@ func command(name string, args ...string) string {
 func snapshot() {
 	event("listener and probe (state, Recv-Q, Send-Q, local, peer)")
 	fmt.Print(command("ss", "-Hltn", "sport = :9000"))
-	fmt.Print(command("ss", "-Hnt", "sport = :20002 or dport = :20002"))
+	fmt.Print(probeRows())
+}
+
+func probeRows() string {
+	var rows strings.Builder
+	for _, line := range strings.Split(command("ss", "-Hant"), "\n") {
+		if strings.Contains(line, ":20002") {
+			fmt.Fprintln(&rows, line)
+		}
+	}
+	return rows.String()
 }
 func fill() func() {
 	var held []net.Conn
@@ -83,10 +95,24 @@ func main() {
 	}
 	start = time.Now()
 	event("boss pause acknowledged")
-	release := fill()
-	defer release()
 	done := make(chan struct{})
-	go func() { probe(); close(done) }()
+	launch := func() { go func() { probe(); close(done) }() }
+	if os.Getenv("TRIAL") == "02-B" {
+		launch()
+		for !strings.Contains(probeRows(), "SYN-RECV") {
+			if time.Since(start) > time.Second {
+				log.Fatal("no half-open request observed")
+			}
+		}
+		snapshot()
+		release := fill()
+		defer release()
+		event("queue ready")
+	} else {
+		release := fill()
+		defer release()
+		launch()
+	}
 	for _, s := range []int{2, 8, 11} {
 		time.Sleep(time.Until(start.Add(time.Duration(s) * time.Second)))
 		snapshot()

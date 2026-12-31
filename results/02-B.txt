@@ -1,0 +1,70 @@
+READY 127.0.0.1:9000
+5.15.167.4-microsoft-standard-WSL2
+tcp_abort_on_overflow=0
+TcpExtListenOverflows 0
+TcpExtListenDrops 0
+t=0.000001s boss pause acknowledged
+t=0.003568s listener and probe (state, Recv-Q, Send-Q, local, peer)
+LISTEN      0           10               127.0.0.1:9000           0.0.0.0:*
+SYN-SENT    0         1              127.0.0.1:20002         127.0.0.1:9000
+SYN-RECV    0         0              127.0.0.1:9000          127.0.0.1:20002
+t=0.007410s 11 filler connections
+t=0.007426s listener and probe (state, Recv-Q, Send-Q, local, peer)
+LISTEN      11          10               127.0.0.1:9000           0.0.0.0:*
+SYN-SENT    0         1              127.0.0.1:20002         127.0.0.1:9000
+SYN-RECV    0         0              127.0.0.1:9000          127.0.0.1:20002
+t=0.010204s queue ready
+Chain INPUT (policy ACCEPT 41 packets, 2334 bytes)
+    pkts      bytes target     prot opt in     out     source               destination
+       1       60 DROP       tcp  --  lo     *       0.0.0.0/0            0.0.0.0/0            tcp spt:9000 dpt:20002 flags:0x12/0x12
+SYN+ACK gate removed
+t=1.048013s connect returned after 1.046575468s
+t=1.048072s write returned (1 byte)
+t=2.000113s listener and probe (state, Recv-Q, Send-Q, local, peer)
+LISTEN      11          10               127.0.0.1:9000           0.0.0.0:*
+ESTAB       0         1              127.0.0.1:20002         127.0.0.1:9000
+SYN-RECV    0         0              127.0.0.1:9000          127.0.0.1:20002
+t=8.002931s listener and probe (state, Recv-Q, Send-Q, local, peer)
+LISTEN      11          10               127.0.0.1:9000           0.0.0.0:*
+ESTAB       0         1              127.0.0.1:20002         127.0.0.1:9000
+SYN-RECV    0         0              127.0.0.1:9000          127.0.0.1:20002
+t=11.002620s listener and probe (state, Recv-Q, Send-Q, local, peer)
+LISTEN      0           10               127.0.0.1:9000           0.0.0.0:*
+ESTAB       0         1              127.0.0.1:20002         127.0.0.1:9000
+SYN-RECV    0         0              127.0.0.1:9000          127.0.0.1:20002
+t=13.129273s echo verified
+t=13.129307s listener and probe (state, Recv-Q, Send-Q, local, peer)
+LISTEN      0           10               127.0.0.1:9000           0.0.0.0:*
+ESTAB      0          0              127.0.0.1:20002         127.0.0.1:9000
+ESTAB      0          0              127.0.0.1:9000          127.0.0.1:20002
+TcpExtListenOverflows 7
+TcpExtListenDrops 7
+Boss task: 10007 ms
+Worker active: /127.0.0.1:20002
+ 00:00:00.000000 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [S], seq 3077399659, win 65495, options [mss 65495,sackOK,TS val 2444156885 ecr 0,nop,wscale 7], length 0
+ 00:00:00.000008 IP 127.0.0.1.9000 > 127.0.0.1.20002: Flags [S.], seq 3455452752, ack 3077399660, win 65483, options [mss 65495,sackOK,TS val 2444156885 ecr 2444156885,nop,wscale 7], length 0
+ 00:00:01.046374 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [S], seq 3077399659, win 65495, options [mss 65495,sackOK,TS val 2444157932 ecr 0,nop,wscale 7], length 0
+ 00:00:01.046382 IP 127.0.0.1.9000 > 127.0.0.1.20002: Flags [S.], seq 3455452752, ack 3077399660, win 65483, options [mss 65495,sackOK,TS val 2444157932 ecr 2444156885,nop,wscale 7], length 0
+ 00:00:01.046397 IP 127.0.0.1.9000 > 127.0.0.1.20002: Flags [S.], seq 3455452752, ack 3077399660, win 65483, options [mss 65495,sackOK,TS val 2444157932 ecr 2444156885,nop,wscale 7], length 0
+ 00:00:01.046400 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [.], ack 1, win 512, options [nop,nop,TS val 2444157932 ecr 2444157932], length 0
+ 00:00:01.046401 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [.], ack 1, win 512, options [nop,nop,TS val 2444157932 ecr 2444157932], length 0
+ 00:00:01.046527 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [P.], seq 1:2, ack 1, win 512, options [nop,nop,TS val 2444157932 ecr 2444157932], length 1
+ 00:00:03.126387 IP 127.0.0.1.9000 > 127.0.0.1.20002: Flags [S.], seq 3455452752, ack 3077399660, win 65483, options [mss 65495,sackOK,TS val 2444160012 ecr 2444157932,nop,wscale 7], length 0
+ 00:00:03.126396 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [.], ack 1, win 512, options [nop,nop,TS val 2444160012 ecr 2444157932], length 0
+ 00:00:03.366358 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [P.], seq 1:2, ack 1, win 512, options [nop,nop,TS val 2444160252 ecr 2444157932], length 1
+ 00:00:06.566463 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [P.], seq 1:2, ack 1, win 512, options [nop,nop,TS val 2444163452 ecr 2444157932], length 1
+ 00:00:07.206376 IP 127.0.0.1.9000 > 127.0.0.1.20002: Flags [S.], seq 3455452752, ack 3077399660, win 65483, options [mss 65495,sackOK,TS val 2444164092 ecr 2444163452,nop,wscale 7], length 0
+ 00:00:07.206384 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [.], ack 1, win 512, options [nop,nop,TS val 2444164092 ecr 2444157932], length 0
+ 00:00:13.126379 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [P.], seq 1:2, ack 1, win 512, options [nop,nop,TS val 2444170012 ecr 2444157932], length 1
+ 00:00:13.126438 IP 127.0.0.1.9000 > 127.0.0.1.20002: Flags [.], ack 2, win 512, options [nop,nop,TS val 2444170012 ecr 2444170012], length 0
+ 00:00:13.127632 IP 127.0.0.1.9000 > 127.0.0.1.20002: Flags [P.], seq 1:2, ack 2, win 512, options [nop,nop,TS val 2444170013 ecr 2444170012], length 1
+ 00:00:13.127664 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [.], ack 2, win 512, options [nop,nop,TS val 2444170013 ecr 2444170013], length 0
+ 00:00:13.131327 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [F.], seq 2, ack 2, win 512, options [nop,nop,TS val 2444170017 ecr 2444170013], length 0
+ 00:00:13.131808 IP 127.0.0.1.9000 > 127.0.0.1.20002: Flags [F.], seq 2, ack 3, win 512, options [nop,nop,TS val 2444170017 ecr 2444170017], length 0
+ 00:00:13.131819 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [.], ack 3, win 512, options [nop,nop,TS val 2444170017 ecr 2444170017], length 0
+
+tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
+listening on lo, link-type EN10MB (Ethernet), capture size 262144 bytes
+21 packets captured
+42 packets received by filter
+0 packets dropped by kernel

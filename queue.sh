@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
+export TRIAL=${1:-02-A}
+[[ $TRIAL == 02-A || $TRIAL == 02-B ]] || exit 2
 # Always isolate loopback and TCP counters from the host.
 exec unshare --net bash -eu -o pipefail <<'LAB'
 ip link set lo up
@@ -26,7 +28,21 @@ for i in {1..50}; do
     sleep .05
 done
 grep -q 'listening on' "$tmp/stats"
-timeout 45 bin/queue
+if [[ $TRIAL == 02-B ]]; then
+    # Only in this unshare namespace. Let the initial SYN reach the server.
+    rule=(INPUT -i lo -p tcp --sport 9000 --dport 20002 --tcp-flags SYN,ACK SYN,ACK -j DROP)
+    iptables -A "${rule[@]}"
+    timeout 45 bin/queue | while IFS= read -r line; do
+        echo "$line"
+        if [[ $line == *"queue ready" ]]; then
+            iptables -nvxL INPUT
+            iptables -D "${rule[@]}"
+            echo "SYN+ACK gate removed"
+        fi
+    done
+else
+    timeout 45 bin/queue
+fi
 sleep 2
 kill -INT "$capture"
 wait "$capture"
