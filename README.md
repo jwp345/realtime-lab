@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-S · 두 번째 ACK와 SRTT의 관계
+
+[실험 보고서](docs/03-S.md) · [실측 로그](results/03-S.txt)
+
+첫 4096 B에는 quick=1, 다음에는 quick=0이었다. 두 번째 ACK가 지연되면 SRTT가 6~7.5 ms까지 올랐다. 즉시 읽은 대조군은 13~14 µs였다.
+
 ## 03-R · FIN 뒤 8192가 왜 8191로 바뀌나
 
 [실험 보고서](docs/03-R.md) · [실측 로그](results/03-R.txt)

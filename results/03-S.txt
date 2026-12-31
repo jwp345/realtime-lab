@@ -1,0 +1,80 @@
+default data_to_ack_us [14.61, 59737.086]
+now quick 1 ato_ticks 4 mss 4096
+delay quick 0 ato_ticks 4 mss 4096
+srtt8_before 96 sample_us 34 srtt8_after 118
+timer quick 0 ato_ticks 4 mss 4096
+pending 7
+now quick 0 ato_ticks 8 mss 4096
+srtt8_before 118 sample_us 59746 srtt8_after 59850
+cleanup quick 0 ato_ticks 8 mss 4096
+rmem 0
+now quick 0 ato_ticks 8 mss 4096
+TCP_INFO srtt_us 7481 rto_us 210000
+PASS bytes=8192
+quick data_to_ack_us [18.27, 49895.246]
+now quick 1 ato_ticks 4 mss 4096
+delay quick 0 ato_ticks 4 mss 4096
+srtt8_before 72 sample_us 40 srtt8_after 103
+cleanup quick 0 ato_ticks 4 mss 4096
+rmem 10752
+timer quick 0 ato_ticks 4 mss 4096
+pending 7
+now quick 0 ato_ticks 8 mss 4096
+srtt8_before 103 sample_us 49903 srtt8_after 49994
+cleanup quick 0 ato_ticks 8 mss 4096
+rmem 0
+now quick 0 ato_ticks 8 mss 4096
+TCP_INFO srtt_us 6249 rto_us 210000
+PASS bytes=8192
+read data_to_ack_us [14.01, 24.81]
+now quick 1 ato_ticks 4 mss 4096
+delay quick 0 ato_ticks 4 mss 4096
+srtt8_before 72 sample_us 30 srtt8_after 93
+cleanup quick 0 ato_ticks 4 mss 4096
+rmem 0
+now quick 0 ato_ticks 4 mss 4096
+srtt8_before 93 sample_us 26 srtt8_after 108
+timer quick 0 ato_ticks 4 mss 4096
+pending 0
+TCP_INFO srtt_us 13 rto_us 210000
+PASS bytes=8192
+default data_to_ack_us [17.231, 49777.513]
+now quick 1 ato_ticks 4 mss 4096
+delay quick 0 ato_ticks 4 mss 4096
+srtt8_before 64 sample_us 35 srtt8_after 91
+timer quick 0 ato_ticks 4 mss 4096
+pending 7
+now quick 0 ato_ticks 8 mss 4096
+srtt8_before 91 sample_us 49785 srtt8_after 49865
+cleanup quick 0 ato_ticks 8 mss 4096
+rmem 0
+now quick 0 ato_ticks 8 mss 4096
+TCP_INFO srtt_us 6233 rto_us 210000
+PASS bytes=8192
+quick data_to_ack_us [14.75, 59716.022]
+now quick 1 ato_ticks 4 mss 4096
+delay quick 0 ato_ticks 4 mss 4096
+srtt8_before 72 sample_us 34 srtt8_after 97
+cleanup quick 0 ato_ticks 4 mss 4096
+rmem 10752
+timer quick 0 ato_ticks 4 mss 4096
+pending 7
+now quick 0 ato_ticks 8 mss 4096
+srtt8_before 97 sample_us 59722 srtt8_after 59807
+cleanup quick 0 ato_ticks 8 mss 4096
+rmem 0
+now quick 0 ato_ticks 8 mss 4096
+TCP_INFO srtt_us 7475 rto_us 210000
+PASS bytes=8192
+read data_to_ack_us [14.59, 28.7]
+now quick 1 ato_ticks 4 mss 4096
+delay quick 0 ato_ticks 4 mss 4096
+srtt8_before 72 sample_us 30 srtt8_after 93
+cleanup quick 0 ato_ticks 4 mss 4096
+rmem 0
+now quick 0 ato_ticks 4 mss 4096
+srtt8_before 93 sample_us 30 srtt8_after 112
+timer quick 0 ato_ticks 4 mss 4096
+pending 0
+TCP_INFO srtt_us 14 rto_us 210000
+PASS bytes=8192
