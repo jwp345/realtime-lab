@@ -34,3 +34,19 @@ tasks.register('installProbe', Sync) {
     from configurations.probeRuntimeClasspath
 }
 
+// Isolate the two transport versions from the application and the other probes.
+sourceSets { spin }
+def spinVersion = providers.gradleProperty('spinVersion').getOrElse('4.1.142.Final')
+if (!(spinVersion in ['4.1.142.Final', '4.2.22.Final'])) {
+    throw new GradleException("Unsupported 03-K version: $spinVersion")
+}
+dependencies {
+    spinImplementation "io.netty:netty-transport-classes-epoll:$spinVersion"
+    spinRuntimeOnly "io.netty:netty-transport-native-epoll:$spinVersion:linux-x86_64"
+}
+tasks.register('installSpin', Sync) {
+    into layout.buildDirectory.dir("spin/$spinVersion")
+    from sourceSets.spin.output
+    from configurations.spinRuntimeClasspath
+}
+

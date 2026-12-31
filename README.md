@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-K · WRITE_SPIN_COUNT의 의미는 Transport마다 같을까?
+
+[버전 비교·변경 이력·Javadoc 수정안](docs/03-K.md) · [실측 로그](results/03-K.txt) · [실험 코드](server/src/spin/java/lab/spin/Spin.java)
+
+4.1.142.Final과 4.2.22.Final의 NIO·epoll TCP는 spin=16이어도 첫 전송에 0을 주입하자 한 번만 시도했다. NIO 메시지 대조군은 spin=3에서 두 메시지에 총 6번 시도했다.
+
 ## 03-J · 쓰기 재시도, OP_WRITE와 EPOLLOUT
 
 [커널·JDK·Netty 경로](docs/03-J.md) · [실측 타임라인](results/03-J.txt) · [계측 서버](server/src/probe/java/lab/probe/WriteReadiness.java)
