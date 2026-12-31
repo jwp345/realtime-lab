@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-Q · 데이터가 모두 도착해도 왜 ss에 d2가 보일까
+
+[실험 보고서](docs/03-Q.md) · [실측 로그](results/03-Q.txt)
+
+두 번째 Zero Window Probe까지 수신 소켓 d가 2로 증가했다. ACK 제한을 해제해도 d는 그대로였고 전체 128 KiB를 읽었다.
+
 ## 03-P · 정상 연결의 6 ms 지연은 어디에서 생겼나
 
 [실험 보고서](docs/03-P.md) · [실측 로그](results/03-P.txt)

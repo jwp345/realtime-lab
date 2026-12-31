@@ -1,0 +1,16 @@
+limit_ms 500 at_ms Recv-Q d probes replies skipped
+194 8192 0 0 0 0
+513 8192 1 1 1 0
+1103 8192 2 2 1 1
+2004 8192 3 3 2 1
+ms_from_zero src seq ack len [(219.987, 9001, 8192, 1, 0), (220.006, 20003, 1, 8193, 0), (649.997, 9001, 8192, 1, 0), (1569.987, 9001, 8192, 1, 0), (1570.004, 20003, 1, 8193, 0)]
+receiver entry sk_drops [('inbound', 0), ('inbound', 0), ('inbound', 0), ('reply', 0), ('inbound', 1), ('inbound', 2), ('reply', 2)]
+PASS bytes=131072
+limit_ms 0 at_ms Recv-Q d probes replies skipped
+194 8192 0 0 0 0
+513 8192 1 1 1 0
+1104 8192 2 2 2 0
+2004 8192 3 3 3 0
+ms_from_zero src seq ack len [(220.017, 9001, 8192, 1, 0), (220.035, 20003, 1, 8193, 0), (650.018, 9001, 8192, 1, 0), (650.053, 20003, 1, 8193, 0), (1510.029, 9001, 8192, 1, 0), (1510.048, 20003, 1, 8193, 0)]
+receiver entry sk_drops [('inbound', 0), ('inbound', 0), ('inbound', 0), ('reply', 0), ('inbound', 1), ('reply', 1), ('inbound', 2), ('reply', 2)]
+PASS bytes=131072
