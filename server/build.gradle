@@ -18,3 +18,19 @@ dependencies {
 
 test { useJUnitPlatform() }
 
+// Keep the layout probe and its Java agent out of the application distribution.
+sourceSets { probe }
+configurations.probeImplementation.extendsFrom configurations.implementation
+dependencies { probeImplementation 'org.openjdk.jol:jol-core:0.17' }
+
+def probeJar = tasks.register('probeJar', Jar) {
+    archiveFileName = 'probe.jar'
+    from sourceSets.probe.output
+    manifest { attributes 'Premain-Class': 'lab.probe.Fragmentation' }
+}
+tasks.register('installProbe', Sync) {
+    into layout.buildDirectory.dir('probe')
+    from probeJar
+    from configurations.probeRuntimeClasspath
+}
+

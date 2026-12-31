@@ -1,0 +1,172 @@
+5.15.167.4-microsoft-standard-WSL2
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+mode=layout chunk=131072
+State    Recv-Q    Send-Q       Local Address:Port        Peer Address:Port     Process
+ESTAB    0         12288            127.0.0.1:9001           127.0.0.1:20003
+	 skmem:(r0,rb131072,t0,tb16384,f256,w16128,o0,bl0,d0)
+ESTAB    8192      0                127.0.0.1:20003          127.0.0.1:9001
+	 skmem:(r10752,rb16384,t0,tb2626560,f1536,w0,o0,bl0,d2)
+1798707639145 connected; holding reads
+1798707641147 first read
+1798707641147 bytes read 131072
+# WARNING: Unable to get Instrumentation. Dynamic Attach failed. You may add this JAR as -javaagent manually, or supply -Djdk.attach.allowAttachSelf
+# WARNING: Unable to attach Serviceability Agent. Unable to attach even with module exceptions: [org.openjdk.jol.vm.sa.SASupportException: Sense failed., org.openjdk.jol.vm.sa.SASupportException: Sense failed., org.openjdk.jol.vm.sa.SASupportException: Sense failed.]
+io.netty.channel.ChannelOutboundBuffer$Entry object internals:
+OFF  SZ                                           TYPE DESCRIPTION               VALUE
+  0   8                                                (object header: mark)     N/A
+  8   4                                                (object header: class)    N/A
+ 12   4                                            int Entry.pendingSize         N/A
+ 16   8                                           long Entry.progress            N/A
+ 24   8                                           long Entry.total               N/A
+ 32   4                                            int Entry.count               N/A
+ 36   1                                        boolean Entry.cancelled           N/A
+ 37   3                                                (alignment/padding gap)
+ 40   4          io.netty.util.Recycler.EnhancedHandle Entry.handle              N/A
+ 44   4   io.netty.channel.ChannelOutboundBuffer.Entry Entry.next                N/A
+ 48   4                               java.lang.Object Entry.msg                 N/A
+ 52   4                          java.nio.ByteBuffer[] Entry.bufs                N/A
+ 56   4                            java.nio.ByteBuffer Entry.buf                 N/A
+ 60   4                io.netty.channel.ChannelPromise Entry.promise             N/A
+Instance size: 64 bytes
+Space losses: 3 bytes internal + 0 bytes external = 3 bytes total
+
+READY chunk=131072 cost=96
+entryShallow=64 firstUnwritable=1 sndbuf=8192
+queued completed=0 entries=1 progress=0 unread=131072 direct=131072 pending=131168
+verified queued
+stalled completed=0 entries=1 progress=20480 unread=110592 direct=131072 pending=131168
+verified stalled
+lastCallback direct=0 pending=131168
+drained completed=1 entries=0 progress=0 unread=0 direct=0 pending=0
+verified drained
+mode=standard chunk=16384
+State    Recv-Q    Send-Q       Local Address:Port        Peer Address:Port     Process
+ESTAB    8192      0                127.0.0.1:20003          127.0.0.1:9001
+	 skmem:(r10752,rb16384,t0,tb2626560,f1536,w0,o0,bl0,d2)
+ESTAB    0         12288            127.0.0.1:9001           127.0.0.1:20003
+	 skmem:(r0,rb131072,t0,tb16384,f256,w16128,o0,bl0,d0)
+1798707643081 connected; holding reads
+1798707645083 first read
+1798707645085 bytes read 131072
+READY chunk=16384 cost=96
+entryShallow=64 firstUnwritable=4 sndbuf=8192
+queued completed=0 entries=8 progress=0 unread=131072 direct=131072 pending=131840
+verified queued
+stalled completed=1 entries=7 progress=4096 unread=110592 direct=114688 pending=115360
+verified stalled
+lastCallback direct=0 pending=16480
+drained completed=8 entries=0 progress=0 unread=0 direct=0 pending=0
+verified drained
+mode=standard chunk=1024
+State    Recv-Q    Send-Q       Local Address:Port        Peer Address:Port     Process
+ESTAB    0         12288            127.0.0.1:9001           127.0.0.1:20003
+	 skmem:(r0,rb131072,t0,tb16384,f256,w16128,o0,bl0,d0)
+ESTAB    8192      0                127.0.0.1:20003          127.0.0.1:9001
+	 skmem:(r10752,rb16384,t0,tb2626560,f1536,w0,o0,bl0,d2)
+1798707647091 connected; holding reads
+1798707649092 first read
+1798707649095 bytes read 131072
+READY chunk=1024 cost=96
+entryShallow=64 firstUnwritable=59 sndbuf=8192
+queued completed=0 entries=128 progress=0 unread=131072 direct=131072 pending=143360
+verified queued
+stalled completed=20 entries=108 progress=0 unread=110592 direct=110592 pending=120960
+verified stalled
+lastCallback direct=0 pending=1120
+drained completed=128 entries=0 progress=0 unread=0 direct=0 pending=0
+verified drained
+mode=standard chunk=128
+State    Recv-Q    Send-Q       Local Address:Port        Peer Address:Port     Process
+ESTAB    0         12288            127.0.0.1:9001           127.0.0.1:20003
+	 skmem:(r0,rb131072,t0,tb16384,f256,w16128,o0,bl0,d0)
+ESTAB    8192      0                127.0.0.1:20003          127.0.0.1:9001
+	 skmem:(r10752,rb16384,t0,tb2626560,f1536,w0,o0,bl0,d2)
+1798707651036 connected; holding reads
+1798707653038 first read
+1798707653044 bytes read 131072
+READY chunk=128 cost=96
+entryShallow=64 firstUnwritable=293 sndbuf=8192
+queued completed=0 entries=1024 progress=0 unread=131072 direct=131072 pending=229376
+verified queued
+stalled completed=160 entries=864 progress=0 unread=110592 direct=110592 pending=193536
+verified stalled
+lastCallback direct=0 pending=224
+drained completed=1024 entries=0 progress=0 unread=0 direct=0 pending=0
+verified drained
+mode=standard chunk=32
+State    Recv-Q    Send-Q       Local Address:Port        Peer Address:Port     Process
+ESTAB    0         12288            127.0.0.1:9001           127.0.0.1:20003
+	 skmem:(r0,rb131072,t0,tb16384,f256,w16128,o0,bl0,d0)
+ESTAB    8192      0                127.0.0.1:20003          127.0.0.1:9001
+	 skmem:(r10752,rb16384,t0,tb2626560,f1536,w0,o0,bl0,d2)
+1798707654870 connected; holding reads
+1798707656872 first read
+1798707656881 bytes read 131072
+READY chunk=32 cost=96
+entryShallow=64 firstUnwritable=513 sndbuf=8192
+queued completed=0 entries=4096 progress=0 unread=131072 direct=131072 pending=524288
+verified queued
+stalled completed=640 entries=3456 progress=0 unread=110592 direct=110592 pending=442368
+verified stalled
+lastCallback direct=0 pending=128
+drained completed=4096 entries=0 progress=0 unread=0 direct=0 pending=0
+verified drained
+mode=zero chunk=128
+State    Recv-Q    Send-Q       Local Address:Port        Peer Address:Port     Process
+ESTAB    8192      0                127.0.0.1:20003          127.0.0.1:9001
+	 skmem:(r10752,rb16384,t0,tb2626560,f1536,w0,o0,bl0,d2)
+ESTAB    0         12288            127.0.0.1:9001           127.0.0.1:20003
+	 skmem:(r0,rb131072,t0,tb16384,f256,w16128,o0,bl0,d0)
+1798707658763 connected; holding reads
+1798707660764 first read
+1798707660772 bytes read 131072
+READY chunk=128 cost=0
+entryShallow=64 firstUnwritable=513 sndbuf=8192
+queued completed=0 entries=1024 progress=0 unread=131072 direct=131072 pending=131072
+verified queued
+stalled completed=160 entries=864 progress=0 unread=110592 direct=110592 pending=110592
+verified stalled
+lastCallback direct=0 pending=128
+drained completed=1024 entries=0 progress=0 unread=0 direct=0 pending=0
+verified drained
+mode=wide chunk=128
+State    Recv-Q    Send-Q       Local Address:Port        Peer Address:Port     Process
+ESTAB    8192      0                127.0.0.1:20003          127.0.0.1:9001
+	 skmem:(r10752,rb16384,t0,tb2626560,f1536,w0,o0,bl0,d2)
+ESTAB    0         12288            127.0.0.1:9001           127.0.0.1:20003
+	 skmem:(r0,rb131072,t0,tb16384,f256,w16128,o0,bl0,d0)
+1798707664001 connected; holding reads
+1798707666002 first read
+1798707666008 bytes read 131072
+# WARNING: Unable to get Instrumentation. Dynamic Attach failed. You may add this JAR as -javaagent manually, or supply -Djdk.attach.allowAttachSelf
+# WARNING: Unable to attach Serviceability Agent. Unable to attach even with module exceptions: [org.openjdk.jol.vm.sa.SASupportException: Sense failed., org.openjdk.jol.vm.sa.SASupportException: Sense failed., org.openjdk.jol.vm.sa.SASupportException: Sense failed.]
+io.netty.channel.ChannelOutboundBuffer$Entry object internals:
+OFF  SZ                                           TYPE DESCRIPTION               VALUE
+  0   8                                                (object header: mark)     N/A
+  8   8                                                (object header: class)    N/A
+ 16   8                                           long Entry.progress            N/A
+ 24   8                                           long Entry.total               N/A
+ 32   4                                            int Entry.pendingSize         N/A
+ 36   4                                            int Entry.count               N/A
+ 40   1                                        boolean Entry.cancelled           N/A
+ 41   7                                                (alignment/padding gap)
+ 48   8          io.netty.util.Recycler.EnhancedHandle Entry.handle              N/A
+ 56   8   io.netty.channel.ChannelOutboundBuffer.Entry Entry.next                N/A
+ 64   8                               java.lang.Object Entry.msg                 N/A
+ 72   8                          java.nio.ByteBuffer[] Entry.bufs                N/A
+ 80   8                            java.nio.ByteBuffer Entry.buf                 N/A
+ 88   8                io.netty.channel.ChannelPromise Entry.promise             N/A
+Instance size: 96 bytes
+Space losses: 7 bytes internal + 0 bytes external = 7 bytes total
+
+READY chunk=128 cost=96
+entryShallow=96 firstUnwritable=293 sndbuf=8192
+queued completed=0 entries=1024 progress=0 unread=131072 direct=131072 pending=229376
+verified queued
+stalled completed=160 entries=864 progress=0 unread=110592 direct=110592 pending=193536
+verified stalled
+lastCallback direct=0 pending=224
+drained completed=1024 entries=0 progress=0 unread=0 direct=0 pending=0
+verified drained

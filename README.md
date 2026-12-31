@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-F · 108 KiB가 남았는데 왜 pending은 131,168 B일까?
+
+[상세 분석과 재현 절차](docs/03-F.md) · [측정 원본](results/03-F.txt) · [계측 코드](server/src/probe/java/lab/probe/Fragmentation.java)
+
+같은 128 KiB를 다섯 크기로 나눠 썼다. 수신 정지 중 남은 데이터는 모두 110,592 B였지만 Netty의 pending은 115,360~442,368 B였다. 실제 Entry는 기본 JVM에서 64 B, 압축 참조와 압축 클래스 포인터를 끄면 96 B였다. Netty는 두 경우 모두 기본 비용 96 B를 적용했다.
+
 ## 03-E · 느린 연결 하나가 같은 Worker의 정상 연결에 미친 영향
 
 [9회 측정 로그](results/03-E.txt) · 03-A의 빌드 후 `sudo bash pressure.sh 03-E`. 매번 새 JVM에서 9002번 에코 연결과 9001번 느린 연결이 같은 NIO Worker 한 개를 공유한다. 기준군은 에코 연결만 사용한다. 300회 워밍업 후 2초 동안 1ms 주기로 1바이트 에코의 쓰기 시작부터 읽기 완료까지 측정했다. 조건 순서를 회전했다.
