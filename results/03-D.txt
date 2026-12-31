@@ -1,0 +1,18 @@
+5.15.167.4-microsoft-standard-WSL2
+1798706985191 READY
+1798706985285 connected; holding reads
+1798706985297 sndbuf=8192
+1798706985318 writable=false
+1798706985806 ticks=500 sent=5 completed=1 direct=65536 pending=65920
+1798706986301 ticks=1000 sent=5 completed=1 direct=65536 pending=65920
+1798706986801 ticks=1500 sent=5 completed=1 direct=65536 pending=65920
+1798706987301 ticks=2000 sent=5 completed=1 direct=65536 pending=65920
+1798706987788 first read
+1798706987789 writable=true
+1798706987801 ticks=2500 sent=18 completed=18 direct=0 pending=0
+1798706988300 ticks=3000 sent=518 completed=518 direct=0 pending=0
+1798706988801 ticks=3500 sent=1018 completed=1018 direct=0 pending=0
+1798706989301 ticks=4000 sent=1518 completed=1518 direct=0 pending=0
+1798706989784 ticks=4482 sent=2000 completed=2000 direct=0 pending=0
+1798706989788 drained=2000 peakDirect=65536 maxPending=65920 finalDirect=0
+1798706989788 bytes read 32768000

@@ -35,7 +35,7 @@ func main() {
 	defer c.Close()
 	check(c.SetDeadline(time.Now().Add(15 * time.Second)))
 	fmt.Println(time.Now().UnixMilli(), "connected; holding reads")
-	bulk := os.Getenv("TRIAL") == "03-C"
+	bulk := os.Getenv("TRIAL") == "03-C" || os.Getenv("TRIAL") == "03-D"
 	if bulk {
 		time.Sleep(2500 * time.Millisecond)
 	} else {

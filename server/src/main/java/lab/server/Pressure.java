@@ -36,7 +36,7 @@ public final class Pressure extends ChannelInboundHandlerAdapter {
     @Override
     public void channelActive(ChannelHandlerContext ctx) {
         log("sndbuf=" + ctx.channel().config().getOption(ChannelOption.SO_SNDBUF));
-        if ("03-C".equals(TRIAL)) {
+        if ("03-C".equals(TRIAL) || "03-D".equals(TRIAL)) {
             new Producer(ctx).start();
             return;
         }
@@ -77,7 +77,7 @@ public final class Pressure extends ChannelInboundHandlerAdapter {
                 return;
             }
             ticks++;
-            send();
+            if (!"03-D".equals(TRIAL) || ctx.channel().isWritable()) send();
             long bytes = alloc.metric().usedDirectMemory();
             long pending = ctx.channel().unsafe().outboundBuffer().totalPendingWriteBytes();
             peak = Math.max(peak, bytes);
