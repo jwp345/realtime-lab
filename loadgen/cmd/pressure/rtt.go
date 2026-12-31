@@ -3,17 +3,41 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"io"
 	"log"
 	"net"
 	"os"
+	"runtime/trace"
 	"sort"
 	"strconv"
 	"time"
 )
 
 func measure() {
+	var compete chan struct{}
+	if file := os.Getenv("LAB_TRACE"); file != "" {
+		f, err := os.Create(file)
+		check(err)
+		defer f.Close()
+		check(trace.Start(f))
+		defer trace.Stop()
+		trace.Log(context.Background(), "lab", "reader")
+		if os.Getenv("LAB_COMPETE") == "1" {
+			compete = make(chan struct{}, 1)
+			defer close(compete)
+			go func() {
+				for range compete {
+					trace.WithRegion(context.Background(), "spin", func() {
+						start := time.Now()
+						for time.Since(start) < time.Millisecond {
+						}
+					})
+				}
+			}()
+		}
+	}
 	path := os.Getenv("LAB_TIMELINE")
 	type stamp struct{ start, end, rtt int64 }
 	var stamps []stamp
@@ -24,10 +48,21 @@ func measure() {
 	check(err)
 	defer c.Close()
 	check(c.SetDeadline(time.Now().Add(15 * time.Second)))
+	warmCount := 300
+	if s := os.Getenv("LAB_WARM"); s != "" {
+		warmCount, err = strconv.Atoi(s)
+		check(err)
+		if warmCount < 0 || warmCount > 4000 {
+			log.Fatal("invalid warmup")
+		}
+	}
 	ping := func() time.Duration {
 		start := time.Now()
 		_, err := c.Write([]byte{42})
 		check(err)
+		if compete != nil && len(stamps) >= warmCount && (len(stamps)-warmCount+1)%20 == 0 {
+			compete <- struct{}{}
+		}
 		var buf [1]byte
 		_, err = io.ReadFull(c, buf[:])
 		check(err)
@@ -42,15 +77,7 @@ func measure() {
 		}
 		return time.Since(start)
 	}
-	warm := 300
-	if s := os.Getenv("LAB_WARM"); s != "" {
-		warm, err = strconv.Atoi(s)
-		check(err)
-		if warm < 0 || warm > 4000 {
-			log.Fatal("invalid warmup")
-		}
-	}
-	for i := 0; i < warm; i++ {
+	for i := 0; i < warmCount; i++ {
 		ping()
 	}
 	if os.Getenv("TRIAL") != "idle" {

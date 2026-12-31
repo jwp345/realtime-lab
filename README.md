@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-V · 응답이 캡처된 뒤 Go는 어디서 기다렸나
+
+[실험 보고서](docs/03-V.md) · [실측 로그](results/03-V.txt)
+
+1ms CPU 경쟁을 넣자 GOMAXPROCS=1에서 수신 중앙값이 954µs로 늘었다. 대부분은 수신 고루틴이 Runnable로 바뀌기 전이었다.
+
 ## 03-U · 워밍업을 바꿔도 누적 512번째가 느릴까
 
 [실험 보고서](docs/03-U.md) · [실측 로그](results/03-U.txt)

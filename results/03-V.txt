@@ -1,0 +1,61 @@
+sched_switch 4478 anchor_drift_ns -5
+run idle-1-0 idle n=1836 p50=157.034µs p99=261.825µs max=613.701µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+212 222597 613.701 [18.971, 456.518, 100.532, 37.67] {} 100.953
+echo_worker_class_loads 0 examples []
+211 221064 458.687 [21.58, 346.646, 38.77, 51.691] {} 78.168
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(434856, 'Safepoint "Cleanup", Time since last: 1476594969 ns, Reaching safepoint: 3850 ns, Cleanup: 93281 ns, At safepoint: 900 ns, Leaving safepoint: 1030 ns, Total: 99061 ns'), (1435087, 'Safepoint "Cleanup", Time since last: 1000155949 ns, Reaching safepoint: 4571 ns, Cleanup: 51730 ns, At safepoint: 1400 ns, Leaving safepoint: 16901 ns, Total: 74602 ns')]
+sched_switch 4508 anchor_drift_ns -5
+run idle-1-1 idle n=1834 p50=155.483µs p99=1.064077ms max=1.119988ms
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+280 303673 1119.988 [30.13, 113.052, 36.551, 940.255] {} 83.326
+echo_worker_class_loads 0 examples []
+1620 1770413 1089.928 [41.39, 47.901, 33.011, 967.626] {} 34.168
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(371287, 'Safepoint "Cleanup", Time since last: 1459476756 ns, Reaching safepoint: 89632 ns, Cleanup: 80991 ns, At safepoint: 1330 ns, Leaving safepoint: 32161 ns, Total: 204114 ns'), (1371487, 'Safepoint "Cleanup", Time since last: 1000136676 ns, Reaching safepoint: 4480 ns, Cleanup: 55501 ns, At safepoint: 1440 ns, Leaving safepoint: 1490 ns, Total: 62911 ns')]
+sched_switch 4606 anchor_drift_ns -10
+run idle-2-1 idle n=1885 p50=154.902µs p99=248.133µs max=810.444µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+596 631269 810.444 [22.451, 566.569, 168.473, 52.951] {} 40.424
+echo_worker_class_loads 0 examples []
+212 226114 502.667 [21.03, 228.724, 189.843, 63.07] {} 9.0
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(311878, 'Safepoint "Cleanup", Time since last: 1476405628 ns, Reaching safepoint: 4380 ns, Cleanup: 92751 ns, At safepoint: 1280 ns, Leaving safepoint: 1740 ns, Total: 100151 ns'), (1312130, 'Safepoint "Cleanup", Time since last: 1000184296 ns, Reaching safepoint: 4570 ns, Cleanup: 60881 ns, At safepoint: 1640 ns, Leaving safepoint: 1280 ns, Total: 68371 ns')]
+sched_switch 4480 anchor_drift_ns 0
+run D2-2-0 D2 n=1814 p50=154.142µs p99=266.654µs max=542.229µs
+stats [tick,start_us,duration_us] [('500', 505095, 6513), ('1000', 1005677, 36), ('1500', 1505143, 45)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+212 221708 542.229 [25.39, 415.408, 56.081, 45.34] {} 70.054
+echo_worker_class_loads 0 examples []
+340 356535 433.813 [21.75, 328.936, 29.53, 53.597] {'tick': 2.85} 92.85
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(6171, 'Safepoint "Cleanup", Time since last: 1090741488 ns, Reaching safepoint: 2390 ns, Cleanup: 57581 ns, At safepoint: 410 ns, Leaving safepoint: 13281 ns, Total: 73662 ns'), (1006368, 'Safepoint "Cleanup", Time since last: 1000118040 ns, Reaching safepoint: 4240 ns, Cleanup: 72091 ns, At safepoint: 1400 ns, Leaving safepoint: 1020 ns, Total: 78751 ns')]
+D2-2-0 target 0 n 1724 one_wait_covering_response 1723 overlap 0 rx_ge_800us 0
+median [rtt rx spin ready_after_packet runnable tail] ns [154343, 53261, 0, 33404, 384, 20257]
+max_rx_valid [id rtt rx spin waits park_rel ready_rel runnable tail] [725, 366596, 166629, 0, 1, -31952, 142192, 384, 24053]
+D2-2-0 target 1 n 90 one_wait_covering_response 90 overlap 0 rx_ge_800us 0
+median [rtt rx spin ready_after_packet runnable tail] ns [151622.0, 52691.5, 0.0, 32481.5, 384.0, 20193.5]
+max_rx_valid [id rtt rx spin waits park_rel ready_rel runnable tail] [180, 336419, 211983, 0, 1, -72844, 43636, 448, 167899]
+idle-1-0 target 0 n 1745 one_wait_covering_response 1745 overlap 0 rx_ge_800us 0
+median [rtt rx spin ready_after_packet runnable tail] ns [157062, 52701, 0, 33123, 384, 19737]
+max_rx_valid [id rtt rx spin waits park_rel ready_rel runnable tail] [596, 413094, 188540, 0, 1, -178781, 164515, 512, 23513]
+idle-1-0 target 1 n 91 one_wait_covering_response 91 overlap 0 rx_ge_800us 0
+median [rtt rx spin ready_after_packet runnable tail] ns [155813, 53385, 0, 33156, 384, 20261]
+max_rx_valid [id rtt rx spin waits park_rel ready_rel runnable tail] [820, 183173, 95402, 0, 1, -45585, 90287, 384, 4731]
+idle-1-1 target 0 n 1743 one_wait_covering_response 1742 overlap 0 rx_ge_800us 0
+median [rtt rx spin ready_after_packet runnable tail] ns [154383.0, 52090.5, 0.0, 32676.5, 384.0, 19864.5]
+max_rx_valid [id rtt rx spin waits park_rel ready_rel runnable tail] [1275, 291065, 177887, 0, 1, -52333, 154067, 384, 23436]
+idle-1-1 target 1 n 91 one_wait_covering_response 91 overlap 91 rx_ge_800us 89
+median [rtt rx spin ready_after_packet runnable tail] ns [1057747, 954306, 947630, 951284, 192, 3095]
+max_rx_valid [id rtt rx spin waits park_rel ready_rel runnable tail] [760, 1048867, 976166, 968285, 1, -35043, 971997, 320, 3849]
+idle-2-1 target 0 n 1791 one_wait_covering_response 1790 overlap 11 rx_ge_800us 0
+median [rtt rx spin ready_after_packet runnable tail] ns [155402.0, 53000.5, 0.0, 32667.0, 384.0, 20279.5]
+max_rx_valid [id rtt rx spin waits park_rel ready_rel runnable tail] [26, 326852, 202280, 0, 1, -76182, 180330, 384, 21566]
+idle-2-1 target 1 n 94 one_wait_covering_response 94 overlap 94 rx_ge_800us 0
+median [rtt rx spin ready_after_packet runnable tail] ns [142889.5, 38653.0, 38653.0, 33820.0, 384.0, 4373.5]
+max_rx_valid [id rtt rx spin waits park_rel ready_rel runnable tail] [1080, 169174, 64215, 64215, 1, -35384, 58888, 384, 4943]
