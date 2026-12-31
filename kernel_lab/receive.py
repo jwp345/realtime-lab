@@ -20,6 +20,8 @@ def trial(path, mode, procs, work):
         d = Path(tmp)
         before = anchor()
         run(d, mode, path.name, path/'data')
+        if (d/'poll').exists():
+            (path/'poll').write_bytes((d/'poll').read_bytes())
         after = anchor()
         assert abs(before-after) < 50000
         (path/'offset').write_text(str((before+after)//2))

@@ -93,7 +93,11 @@ def run(d, mode, run_id, output, jvm=()):
                         'tcp port 9002'], stdout=(d/'packets').open('w'), stderr=stats.open('w'))
         wait_for(stats, 'listening on', cap)
         with switches(echo, off) as offset:
-            client = sp.check_output(['bin/pressure'], env=env, text=True, timeout=16)
+            if os.getenv('LAB_POLL') == '1':
+                with (d/'poll').open('w') as stream:
+                    client = sp.check_output(['bin/poll'], env=env, text=True, timeout=16, stderr=stream)
+            else:
+                client = sp.check_output(['bin/pressure'], env=env, text=True, timeout=16)
             wait_for(log, 'SAVED', server)
         if mode != 'idle':
             assert 'bytes read 32768000' in client and 'drained=2000' in log.read_text()
