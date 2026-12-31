@@ -2,6 +2,7 @@ package lab.server;
 
 import io.netty.bootstrap.ServerBootstrap;
 import io.netty.buffer.ByteBuf;
+import io.netty.buffer.UnpooledByteBufAllocator;
 import io.netty.channel.*;
 import io.netty.channel.nio.NioEventLoopGroup;
 import io.netty.channel.socket.nio.NioServerSocketChannel;
@@ -35,6 +36,10 @@ public final class Pressure extends ChannelInboundHandlerAdapter {
     @Override
     public void channelActive(ChannelHandlerContext ctx) {
         log("sndbuf=" + ctx.channel().config().getOption(ChannelOption.SO_SNDBUF));
+        if ("03-C".equals(TRIAL)) {
+            new Producer(ctx).start();
+            return;
+        }
         ByteBuf data = ctx.alloc().directBuffer(SIZE).writeZero(SIZE);
         ChannelFuture future = ctx.write(data);
         log("queued done=" + future.isDone());
@@ -50,6 +55,55 @@ public final class Pressure extends ChannelInboundHandlerAdapter {
         }, 800, TimeUnit.MILLISECONDS);
         ctx.flush();
         log("flush returned done=" + future.isDone());
+    }
+
+    // Dedicated allocator isolates the slow channel's payloads from pooled caches.
+    static final class Producer implements Runnable {
+        final UnpooledByteBufAllocator alloc = new UnpooledByteBufAllocator(true);
+        final ChannelHandlerContext ctx;
+        java.util.concurrent.ScheduledFuture<?> timer;
+        int ticks, sent, completed;
+        long peak, maxPending;
+
+        Producer(ChannelHandlerContext ctx) { this.ctx = ctx; }
+
+        void start() {
+            timer = ctx.executor().scheduleAtFixedRate(this, 0, 1, TimeUnit.MILLISECONDS);
+        }
+
+        @Override public void run() {
+            if (!ctx.channel().isActive()) {
+                timer.cancel(false);
+                return;
+            }
+            ticks++;
+            send();
+            long bytes = alloc.metric().usedDirectMemory();
+            long pending = ctx.channel().unsafe().outboundBuffer().totalPendingWriteBytes();
+            peak = Math.max(peak, bytes);
+            maxPending = Math.max(maxPending, pending);
+            if (ticks % 500 == 0 || sent == 2000) {
+                log("ticks=" + ticks + " sent=" + sent + " completed=" + completed
+                    + " direct=" + bytes + " pending=" + pending);
+            }
+            if (sent == 2000) timer.cancel(false);
+        }
+
+        void send() {
+            sent++;
+            var buf = alloc.directBuffer(16384, 16384).writeZero(16384);
+            ctx.writeAndFlush(buf).addListener(f -> {
+                if (!f.isSuccess()) {
+                    ctx.close();
+                } else if (++completed == 2000) {
+                    ctx.executor().execute(() -> {
+                        log("drained=" + completed + " peakDirect=" + peak
+                            + " maxPending=" + maxPending + " finalDirect=" + alloc.metric().usedDirectMemory());
+                        ctx.close();
+                    });
+                }
+            });
+        }
     }
 
     @Override

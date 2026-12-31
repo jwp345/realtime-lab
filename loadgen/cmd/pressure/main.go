@@ -7,6 +7,7 @@ import (
 	"io"
 	"log"
 	"net"
+	"os"
 	"syscall"
 	"time"
 )
@@ -34,8 +35,22 @@ func main() {
 	defer c.Close()
 	check(c.SetDeadline(time.Now().Add(15 * time.Second)))
 	fmt.Println(time.Now().UnixMilli(), "connected; holding reads")
-	time.Sleep(2 * time.Second)
+	bulk := os.Getenv("TRIAL") == "03-C"
+	if bulk {
+		time.Sleep(2500 * time.Millisecond)
+	} else {
+		time.Sleep(2 * time.Second)
+	}
 	fmt.Println(time.Now().UnixMilli(), "first read")
+	if bulk {
+		n, err := io.Copy(io.Discard, c)
+		check(err)
+		fmt.Println(time.Now().UnixMilli(), "bytes read", n)
+		if n != 2000*16384 {
+			log.Fatal("unexpected payload size")
+		}
+		return
+	}
 	n, err := io.CopyN(io.Discard, c, 128*1024)
 	check(err)
 	fmt.Println(time.Now().UnixMilli(), "bytes read", n)

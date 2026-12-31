@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 export TRIAL=${1:-03-A}
-[[ $TRIAL =~ ^03-[AB]$ ]] || exit 2
+[[ $TRIAL =~ ^03-[ABC]$ ]] || exit 2
 exec unshare -n bash -euo pipefail <<'LAB'
 ip link set lo up
 tmp=$(mktemp -d)
@@ -15,6 +15,13 @@ for i in {1..120}; do
     sleep .05
 done
 grep -q READY "$tmp/server" || { cat "$tmp/server"; exit 1; }
+if [[ $TRIAL == 03-C ]]; then
+    uname -r
+    bin/pressure >"$tmp/client"
+    sort -sn "$tmp/server" "$tmp/client" | grep '^[0-9]'
+    grep -q 'drained=2000' "$tmp/server"
+    exit
+fi
 tcpdump -i lo -nn -tt -K -l 'tcp port 20003 and port 9001' >"$tmp/packets" 2>"$tmp/stats" &
 cap=$!
 for i in {1..60}; do
