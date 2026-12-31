@@ -1,0 +1,382 @@
+sched_switch 4545 anchor_drift_ns 5
+run base1 idle n=1878 p50=152.578µs p99=348.886µs max=923.755µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+468 487776 923.755 [21.91, 735.242, 117.972, 48.631] {} 26.802
+echo_worker_class_loads 0 examples []
+596 619798 785.103 [23.74, 561.449, 152.423, 47.471] {} 24.606
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(409357, 'Safepoint "Cleanup", Time since last: 1490963570 ns, Reaching safepoint: 7150 ns, Cleanup: 121832 ns, At safepoint: 1210 ns, Leaving safepoint: 12181 ns, Total: 142373 ns'), (1409548, 'Safepoint "Cleanup", Time since last: 1000131932 ns, Reaching safepoint: 4900 ns, Cleanup: 52291 ns, At safepoint: 1160 ns, Leaving safepoint: 990 ns, Total: 59341 ns')]
+case count rtt_ns dispatch_ns echo_ns median41_ns queued installed
+base1 508 180702 74401 34160 174223 3 3
+base1 509 201214 89241 60561 172487 3 10
+base1 510 174223 65660 34431 172487 0 2
+base1 511 258815 160223 29340 170793 10 1
+base1 512 528198 343286 114262 174223 10 8
+window_us 1936166 1936694
+queue 1936000 1035 512 3 io.netty.channel.nio.NioEventLoop processSelectedKeysOptimized
+queue 1936000 1036 512 3 io.netty.channel.nio.NioEventLoop processSelectedKey
+queue 1936000 1037 512 3 sun.nio.ch.SelectionKeyImpl readyOps
+queue 1936000 1038 512 3 io.netty.channel.DefaultMaxMessagesRecvByteBufAllocator$MaxMessageHandle$1 get
+queue 1936000 1039 512 3 io.netty.channel.DefaultChannelPipeline$TailContext channelReadComplete
+queue 1936000 1040 512 3 io.netty.channel.DefaultChannelPipeline onUnhandledInboundChannelReadComplete
+queue 1936000 1041 512 3 sun.nio.ch.SocketAdaptor isInputShutdown
+queue 1936000 1042 512 3 sun.nio.ch.SocketChannelImpl isInputOpen
+queue 1936000 1043 512 3 io.netty.buffer.AbstractByteBufAllocator validate
+queue 1936000 1044 512 3 io.netty.buffer.AbstractByteBuf discardMarks
+base1 513 158032 69321 28691 174223 0 2
+base1 514 349466 243549 27221 174223 3 0
+sched_switch 4444 anchor_drift_ns 10
+run flat1 idle n=1826 p50=145.879µs p99=245.905µs max=497.538µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1055 1147154 497.538 [18.01, 45.937, 71.861, 361.72] {} 28.927
+echo_worker_class_loads 0 examples []
+201 218667 433.896 [19.83, 132.432, 237.814, 43.82] {} 25.513
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(218973, 'Safepoint "ICBufferFull", Time since last: 1297786287 ns, Reaching safepoint: 3830 ns, Cleanup: 86802 ns, At safepoint: 740 ns, Leaving safepoint: 1130 ns, Total: 92502 ns'), (1219163, 'Safepoint "Cleanup", Time since last: 1000148663 ns, Reaching safepoint: 5270 ns, Cleanup: 33791 ns, At safepoint: 1530 ns, Leaving safepoint: 1000 ns, Total: 41591 ns')]
+case count rtt_ns dispatch_ns echo_ns median41_ns queued installed
+flat1 508 126972 42121 22690 148353 0 0
+flat1 509 143162 48700 27211 148353 0 0
+flat1 510 141773 44667 33671 148289 0 0
+flat1 511 139752 45991 26180 148353 0 0
+flat1 512 144352 44350 25931 148353 0 0
+window_us 1942272 1942416
+flat1 513 162012 48006 27141 148353 0 0
+flat1 514 166643 52482 29260 148412 0 0
+sched_switch 4579 anchor_drift_ns 10
+run exclude1 idle n=1909 p50=175.894µs p99=329.176µs max=863.265µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+212 225852 863.265 [19.2, 410.137, 380.267, 53.661] {} 30.364
+echo_worker_class_loads 0 examples []
+669 704002 637.411 [20.671, 209.279, 31.601, 375.86] {} 77.018
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(359738, 'Safepoint "Cleanup", Time since last: 1489164604 ns, Reaching safepoint: 4620 ns, Cleanup: 72411 ns, At safepoint: 1060 ns, Leaving safepoint: 1040 ns, Total: 79131 ns')]
+case count rtt_ns dispatch_ns echo_ns median41_ns queued installed
+exclude1 508 297546 199664 33221 182543 3 2
+exclude1 509 124511 34360 29941 182543 3 2
+exclude1 510 173203 74612 38190 182543 0 1
+exclude1 511 302195 186174 37560 181313 0 0
+exclude1 512 863265 410137 380267 181313 8 1
+window_us 1983106 1983970
+queue 1983000 893 512 3 sun.nio.ch.IOUtil readIntoNativeBuffer
+queue 1983000 894 512 3 sun.nio.ch.SocketDispatcher read
+queue 1984000 895 512 3 lab.server.Pressure$1 channelRead
+queue 1984000 896 512 3 lab.server.Timeline echo
+queue 1984000 897 512 3 sun.nio.ch.IOUtil writeFromNativeBuffer
+queue 1984000 898 512 3 sun.nio.ch.SocketDispatcher write
+queue 1984000 899 513 3 sun.nio.ch.IOUtil read
+queue 1984000 900 513 3 sun.nio.ch.SocketChannelImpl endRead
+exclude1 513 499998 387706 44221 181313 6 1
+exclude1 514 182543 79221 40801 181313 6 5
+sched_switch 4558 anchor_drift_ns -5
+run exclude2 idle n=1891 p50=177.363µs p99=290.362µs max=806.193µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+212 227749 806.193 [17.711, 372.036, 363.336, 53.1] {} 29.771
+echo_worker_class_loads 0 examples []
+84 89838 725.742 [16.72, 617.221, 44.57, 47.241] {} 80.163
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(423664, 'Safepoint "Cleanup", Time since last: 1495544610 ns, Reaching safepoint: 4890 ns, Cleanup: 81891 ns, At safepoint: 1271 ns, Leaving safepoint: 1110 ns, Total: 89162 ns')]
+case count rtt_ns dispatch_ns echo_ns median41_ns queued installed
+exclude2 508 166784 67060 32051 181094 0 3
+exclude2 509 271015 159118 39201 180022 2 2
+exclude2 510 193793 73401 55641 180022 0 2
+exclude2 511 207414 103472 38361 179869 0 0
+exclude2 512 806193 372036 363336 180022 9 2
+window_us 1943213 1944019
+queue 1943000 879 512 3 sun.nio.ch.IOUtil readIntoNativeBuffer
+queue 1944000 880 512 3 sun.nio.ch.SocketDispatcher read
+queue 1944000 881 512 3 lab.server.Pressure$1 channelRead
+queue 1944000 882 512 3 lab.server.Timeline echo
+queue 1944000 883 512 3 sun.nio.ch.SocketChannelImpl write
+queue 1944000 884 512 3 sun.nio.ch.SocketChannelImpl beginWrite
+queue 1944000 885 512 3 sun.nio.ch.IOUtil write
+queue 1944000 886 512 3 sun.nio.ch.IOUtil write
+queue 1944000 887 512 3 sun.nio.ch.IOUtil writeFromNativeBuffer
+exclude2 513 181094 70202 32530 180033 8 2
+exclude2 514 237134 101081 57651 181094 1 6
+sched_switch 4500 anchor_drift_ns 0
+run flat2 idle n=1841 p50=142.333µs p99=264.465µs max=413.977µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+22 21562 413.977 [17.78, 317.815, 28.611, 49.761] {} 218.088
+echo_worker_class_loads 0 examples []
+799 861871 389.866 [30.45, 50.497, 253.914, 55.005] {} 32.756
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(21811, 'Safepoint "ICBufferFull", Time since last: 1102175408 ns, Reaching safepoint: 3350 ns, Cleanup: 97152 ns, At safepoint: 640 ns, Leaving safepoint: 20930 ns, Total: 122072 ns'), (1022018, 'Safepoint "Cleanup", Time since last: 1000155204 ns, Reaching safepoint: 5120 ns, Cleanup: 44421 ns, At safepoint: 1180 ns, Leaving safepoint: 990 ns, Total: 51711 ns')]
+case count rtt_ns dispatch_ns echo_ns median41_ns queued installed
+flat2 508 147128 42651 24240 142182 0 0
+flat2 509 128562 46030 24690 142402 0 0
+flat2 510 134913 50551 27160 142402 0 0
+flat2 511 141712 46051 25841 142402 0 0
+flat2 512 152004 48682 27340 142402 0 0
+window_us 1931872 1932024
+flat2 513 128222 42011 22880 144953 0 0
+flat2 514 148422 52241 23990 144953 0 0
+sched_switch 4494 anchor_drift_ns -10
+run base2 idle n=1855 p50=150.813µs p99=379.087µs max=16.310173ms
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1518 1624880 16310.173 [177.253, 16001.702, 60.381, 70.837] {} 15931.553
+echo_worker_class_loads 0 examples []
+1505 1604293 8232.008 [432.127, 7701.493, 51.091, 47.297] {} 7639.117
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(386858, 'Safepoint "Cleanup", Time since last: 1570563875 ns, Reaching safepoint: 5030 ns, Cleanup: 110522 ns, At safepoint: 1190 ns, Leaving safepoint: 1360 ns, Total: 118102 ns'), (1387055, 'Safepoint "Cleanup", Time since last: 1000135759 ns, Reaching safepoint: 5970 ns, Cleanup: 52831 ns, At safepoint: 1760 ns, Leaving safepoint: 1070 ns, Total: 61631 ns')]
+case count rtt_ns dispatch_ns echo_ns median41_ns queued installed
+base2 508 432428 262315 31991 178583 11 4
+base2 509 184909 72162 37850 181362 0 5
+base2 510 231664 71771 78141 181362 1 3
+base2 511 336406 227779 36141 181362 9 1
+base2 512 1045034 723689 243188 181362 11 10
+window_us 2056746 2057791
+queue 2057000 1039 512 3 sun.nio.ch.SocketAdaptor isInputShutdown
+queue 2057000 1040 512 3 sun.nio.ch.SocketChannelImpl isInputOpen
+queue 2057000 1041 512 3 io.netty.buffer.PooledByteBufAllocator newDirectBuffer
+queue 2057000 1042 512 3 io.netty.buffer.AbstractByteBuf writableBytes
+queue 2057000 1043 512 3 sun.nio.ch.IOUtil read
+queue 2058000 1044 512 3 io.netty.channel.AbstractChannelHandlerContext invokeWriteAndFlush
+queue 2058000 1045 512 3 io.netty.channel.AbstractChannel$AbstractUnsafe flush
+queue 2058000 1046 512 3 sun.nio.ch.SocketChannelImpl endWrite
+queue 2058000 1047 512 3 io.netty.channel.ChannelOutboundBuffer progress
+queue 2058000 1048 514 3 sun.nio.ch.SocketChannelImpl socket
+queue 2058000 1049 514 3 io.netty.channel.DefaultMaxMessagesRecvByteBufAllocator$MaxMessageHandle continueReading
+base2 513 295708 119876 32881 181377 6 5
+base2 514 128843 34681 30010 181377 6 5
+sched_switch 4194 anchor_drift_ns -5
+run baseearly idle n=1866 p50=152.953µs p99=347.11µs max=681.121µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+28 33171 681.121 [15.72, 292.451, 322.499, 50.431] {} 31.0
+echo_worker_class_loads 0 examples []
+796 845891 679.162 [21.46, 213.694, 393.867, 50.121] {} 66.427
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(423470, 'Safepoint "Cleanup", Time since last: 1545917652 ns, Reaching safepoint: 4100 ns, Cleanup: 79171 ns, At safepoint: 950 ns, Leaving safepoint: 930 ns, Total: 85151 ns'), (1423692, 'Safepoint "Cleanup", Time since last: 1000141592 ns, Reaching safepoint: 23410 ns, Cleanup: 53671 ns, At safepoint: 1350 ns, Leaving safepoint: 1310 ns, Total: 79741 ns')]
+case count rtt_ns dispatch_ns echo_ns median41_ns queued installed
+baseearly 256 523829 133775 333017 193654 13 8
+window_us 2169149 2169672
+queue 2169000 950 256 3 io.netty.channel.nio.SelectedSelectionKeySet contains
+queue 2169000 951 256 3 sun.nio.ch.SelectionKeyImpl translateAndSetReadyOps
+queue 2169000 952 256 3 io.netty.util.internal.PlatformDependent directBufferAddress
+queue 2169000 953 256 3 io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe read
+queue 2169000 954 1290 4 io.netty.channel.DefaultChannelPipeline$HeadContext handler
+queue 2169000 955 512 3 io.netty.buffer.AbstractByteBuf checkRangeBounds
+queue 2169000 956 512 3 io.netty.util.internal.MathUtil isOutOfBounds
+queue 2169000 957 512 3 io.netty.buffer.PooledByteBuf _internalNioBuffer
+queue 2170000 958 512 3 io.netty.buffer.PooledByteBuf idx
+queue 2170000 959 512 3 io.netty.buffer.PooledByteBuf internalNioBuffer
+queue 2170000 960 512 3 io.netty.channel.ChannelOutboundBuffer isFlushedEntry
+queue 2170000 961 512 3 sun.nio.ch.SocketChannelImpl ensureOpenAndConnected
+queue 2170000 962 512 3 sun.nio.ch.SocketChannelImpl configureSocketNonBlockingIfVirtualThread
+baseearly 384 171963 82645 33821 181033 13 2
+window_us 2304149 2304321
+queue 2304000 1002 384 3 io.netty.channel.nio.SelectedSelectionKeySet add
+queue 2304000 1003 384 3 io.netty.channel.nio.SelectedSelectionKeySet add
+queue 2304000 1004 384 3 io.netty.channel.nio.NioEventLoop processSelectedKeys
+queue 2304000 1005 384 3 io.netty.channel.nio.NioEventLoop processSelectedKeysOptimized
+queue 2304000 1006 384 3 io.netty.channel.nio.NioEventLoop processSelectedKey
+queue 2304000 1007 384 3 sun.nio.ch.SelectionKeyImpl readyOps
+queue 2304000 1008 384 3 io.netty.channel.DefaultMaxMessagesRecvByteBufAllocator$MaxMessageHandle$1 get
+queue 2304000 1009 768 3 io.netty.util.internal.shaded.org.jctools.util.UnsafeRefArrayAccess calcCircularRefElementOffset
+queue 2304000 1010 768 3 java.util.concurrent.atomic.AtomicLongFieldUpdater$CASUpdater addAndGet
+queue 2304000 1011 768 3 java.util.concurrent.atomic.AtomicLongFieldUpdater$CASUpdater getAndAdd
+queue 2304000 1012 768 3 java.util.concurrent.atomic.AtomicLongFieldUpdater$CASUpdater accessCheck
+queue 2304000 1013 768 3 io.netty.channel.ChannelOutboundBuffer current
+queue 2304000 1014 768 3 io.netty.channel.nio.AbstractNioChannel selectionKey
+baseearly 512 573459 385906 119122 162542 11 2
+window_us 2435887 2436461
+queue 2436000 1034 512 3 sun.nio.ch.SocketChannelImpl translateAndSetReadyOps
+queue 2436000 1035 512 3 sun.nio.ch.SocketChannelImpl translateReadyOps
+queue 2436000 1036 512 3 sun.nio.ch.SocketAdaptor isInputShutdown
+queue 2436000 1037 512 3 sun.nio.ch.SocketChannelImpl isInputOpen
+queue 2436000 1038 512 3 io.netty.buffer.PoolArena allocate
+queue 2436000 1039 512 3 io.netty.buffer.PoolArena$DirectArena newByteBuf
+queue 2436000 1040 512 3 io.netty.buffer.PoolArena access$000
+queue 2436000 1041 512 3 io.netty.buffer.PooledUnsafeDirectByteBuf newInstance
+queue 2436000 1042 512 3 io.netty.buffer.PooledByteBuf reuse
+queue 2436000 1043 512 3 io.netty.buffer.PoolChunk incrementPinnedMemory
+queue 2436000 1044 512 3 io.netty.util.internal.shaded.org.jctools.queues.unpadded.MpscUnpaddedArrayQueueProducerIndexField casProducerIndex
+baseearly 640 560760 429367 56021 162293 13 1
+window_us 2571038 2571599
+queue 2571000 1053 640 3 io.netty.buffer.PoolArena allocate
+queue 2571000 1054 640 3 io.netty.buffer.PoolArena tcacheAllocateSmall
+queue 2571000 1055 640 3 io.netty.buffer.PoolThreadCache allocateSmall
+queue 2571000 1056 640 3 io.netty.buffer.PoolThreadCache allocate
+queue 2571000 1057 640 3 io.netty.buffer.PoolThreadCache$MemoryRegionCache allocate
+queue 2571000 1058 640 3 io.netty.util.internal.shaded.org.jctools.queues.unpadded.MpscUnpaddedArrayQueue poll
+queue 2571000 1059 640 3 io.netty.util.internal.shaded.org.jctools.queues.unpadded.MpscUnpaddedArrayQueueConsumerIndexField lpConsumerIndex
+queue 2571000 1060 640 3 io.netty.buffer.PooledUnsafeDirectByteBuf init
+queue 2571000 1061 640 3 io.netty.buffer.PooledByteBuf init
+queue 2571000 1062 640 3 io.netty.buffer.PooledByteBuf init0
+queue 2571000 1063 640 3 io.netty.buffer.PooledUnsafeDirectByteBuf initMemoryAddress
+queue 2571000 1064 640 3 io.netty.buffer.AbstractByteBufAllocator toLeakAwareBuffer
+queue 2571000 1065 640 3 io.netty.channel.AbstractChannelHandlerContext invokeWriteAndFlush
+sched_switch 4118 anchor_drift_ns 0
+run flatearly idle n=1830 p50=145.403µs p99=312.77µs max=2.605072ms
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+56 58232 2605.072 [17.31, 2453.211, 66.161, 68.38] {} 1055.743
+echo_worker_class_loads 3 examples ['io.netty.util.ResourceLeakDetector$DefaultResourceLeak', 'io.netty.util.ResourceLeakDetector$TraceRecord', 'io.netty.util.ResourceLeakDetector$TraceRecord$1']
+156 164013 2145.735 [20.0, 1077.868, 1003.096, 44.761] {} 217.0
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(248959, 'Safepoint "ICBufferFull", Time since last: 1296593175 ns, Reaching safepoint: 4490 ns, Cleanup: 84022 ns, At safepoint: 1000 ns, Leaving safepoint: 1280 ns, Total: 90792 ns'), (1249229, 'Safepoint "Cleanup", Time since last: 1000190186 ns, Reaching safepoint: 22140 ns, Cleanup: 54611 ns, At safepoint: 1280 ns, Leaving safepoint: 1550 ns, Total: 79581 ns')]
+case count rtt_ns dispatch_ns echo_ns median41_ns queued installed
+flatearly 256 2145735 1077868 1003096 195913 149 12
+window_us 1849448 1851594
+queue 1849000 1102 256 3 io.netty.channel.nio.SelectedSelectionKeySet contains
+queue 1849000 1103 256 3 sun.nio.ch.SelectionKeyImpl translateAndSetReadyOps
+queue 1849000 1104 256 3 io.netty.channel.nio.SelectedSelectionKeySet add
+queue 1849000 1105 256 3 io.netty.channel.nio.SelectedSelectionKeySet add
+queue 1849000 1106 256 3 io.netty.channel.nio.NioEventLoop processSelectedKeys
+queue 1849000 1107 256 3 io.netty.channel.nio.NioEventLoop processSelectedKeysOptimized
+queue 1849000 1108 256 3 io.netty.channel.nio.NioEventLoop processSelectedKey
+queue 1849000 1109 256 3 sun.nio.ch.SelectionKeyImpl readyOps
+queue 1849000 1110 256 3 sun.nio.ch.SocketChannelImpl socket
+queue 1849000 1111 256 3 io.netty.channel.DefaultMaxMessagesRecvByteBufAllocator$MaxMessageHandle reset
+queue 1849000 1112 256 3 io.netty.util.internal.PlatformDependent directBufferAddress
+queue 1849000 1113 256 3 io.netty.util.internal.PlatformDependent0 directBufferAddress
+queue 1849000 1114 256 3 io.netty.util.internal.PlatformDependent0 getLong
+queue 1849000 1115 256 3 io.netty.channel.DefaultMaxMessagesRecvByteBufAllocator$MaxMessageHandle incMessagesRead
+queue 1849000 1116 256 3 io.netty.channel.DefaultChannelPipeline fireChannelRead
+queue 1849000 1117 256 3 io.netty.channel.DefaultMaxMessagesRecvByteBufAllocator$MaxMessageHandle continueReading
+queue 1849000 1118 256 3 io.netty.channel.DefaultMaxMessagesRecvByteBufAllocator$MaxMessageHandle continueReading
+queue 1849000 1119 256 3 io.netty.channel.DefaultMaxMessagesRecvByteBufAllocator$MaxMessageHandle$1 get
+queue 1849000 1120 256 3 io.netty.channel.DefaultChannelPipeline fireChannelReadComplete
+queue 1849000 1121 256 3 io.netty.channel.DefaultChannelPipeline$TailContext channelReadComplete
+queue 1849000 1122 256 3 io.netty.channel.DefaultChannelPipeline onUnhandledInboundChannelReadComplete
+queue 1849000 1123 259 3 io.netty.channel.DefaultChannelPipeline$HeadContext readIfIsAutoRead
+queue 1850000 1124 256 3 sun.nio.ch.SocketChannelImpl translateAndSetReadyOps
+queue 1850000 1125 256 3 sun.nio.ch.SocketChannelImpl translateReadyOps
+queue 1850000 1126 256 3 io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe read
+queue 1850000 1127 256 3 io.netty.channel.nio.AbstractNioByteChannel shouldBreakReadReady
+queue 1850000 1128 256 3 io.netty.channel.socket.nio.NioSocketChannel isInputShutdown0
+queue 1850000 1129 256 3 io.netty.channel.socket.nio.NioSocketChannel isInputShutdown
+queue 1850000 1130 256 3 sun.nio.ch.SocketAdaptor isInputShutdown
+queue 1850000 1131 256 3 sun.nio.ch.SocketChannelImpl isInputOpen
+queue 1850000 1132 256 3 io.netty.channel.DefaultMaxMessagesRecvByteBufAllocator$MaxMessageHandle allocate
+queue 1850000 1133 256 3 io.netty.buffer.AbstractByteBufAllocator ioBuffer
+queue 1850000 1134 256 3 io.netty.buffer.AbstractByteBufAllocator directBuffer
+queue 1850000 1135 256 3 io.netty.buffer.AbstractByteBufAllocator directBuffer
+queue 1850000 1136 256 3 io.netty.buffer.AbstractByteBufAllocator validate
+queue 1850000 1137 256 3 io.netty.buffer.PooledByteBufAllocator newDirectBuffer
+queue 1850000 1138 256 3 io.netty.buffer.PoolArena allocate
+queue 1850000 1139 256 3 io.netty.buffer.PoolArena$DirectArena newByteBuf
+queue 1850000 1140 256 3 io.netty.buffer.PoolArena access$000
+queue 1850000 1141 256 3 io.netty.buffer.PooledUnsafeDirectByteBuf newInstance
+queue 1850000 1142 256 3 io.netty.buffer.PooledByteBuf reuse
+queue 1850000 1143 256 3 io.netty.buffer.AbstractReferenceCountedByteBuf resetRefCnt
+queue 1850000 1144 256 3 io.netty.util.internal.ReferenceCountUpdater resetRefCnt
+queue 1850000 1145 256 3 io.netty.buffer.AbstractByteBuf setIndex0
+queue 1850000 1146 256 3 io.netty.buffer.AbstractByteBuf discardMarks
+queue 1850000 1147 256 3 io.netty.buffer.PoolArena allocate
+queue 1850000 1148 256 3 io.netty.buffer.PoolArena tcacheAllocateSmall
+queue 1850000 1149 256 3 io.netty.buffer.PoolThreadCache allocateSmall
+queue 1850000 1150 256 3 io.netty.buffer.PoolThreadCache allocate
+queue 1850000 1151 256 3 io.netty.buffer.PoolThreadCache$MemoryRegionCache allocate
+queue 1850000 1152 256 3 io.netty.util.internal.shaded.org.jctools.queues.unpadded.MpscUnpaddedArrayQueue poll
+queue 1850000 1153 256 3 io.netty.util.internal.shaded.org.jctools.queues.unpadded.MpscUnpaddedArrayQueueConsumerIndexField lpConsumerIndex
+queue 1850000 1154 256 3 io.netty.buffer.PoolChunk initBufWithSubpage
+queue 1850000 1155 256 3 io.netty.buffer.PoolChunk bitmapIdx
+queue 1850000 1156 256 3 io.netty.buffer.PooledUnsafeDirectByteBuf init
+queue 1850000 1157 256 3 io.netty.buffer.PooledByteBuf init
+queue 1850000 1158 256 3 io.netty.buffer.PooledByteBuf init0
+queue 1850000 1159 256 3 io.netty.buffer.PoolChunk incrementPinnedMemory
+queue 1850000 1160 256 3 io.netty.buffer.PooledUnsafeDirectByteBuf initMemoryAddress
+queue 1850000 1161 256 3 io.netty.buffer.AbstractByteBufAllocator toLeakAwareBuffer
+queue 1850000 1162 256 3 io.netty.util.ResourceLeakDetector track
+queue 1850000 1163 256 3 io.netty.util.ResourceLeakDetector track0
+queue 1850000 1164 256 3 java.util.concurrent.ThreadLocalRandom nextInt
+queue 1850000 1165 256 3 java.util.Random nextInt
+queue 1850000 1166 256 3 java.util.concurrent.ThreadLocalRandom next
+queue 1850000 1167 256 3 io.netty.channel.socket.nio.NioSocketChannel doReadBytes
+queue 1850000 1168 256 3 io.netty.buffer.AbstractByteBuf writableBytes
+queue 1850000 1169 256 3 io.netty.buffer.AbstractByteBuf writeBytes
+queue 1850000 1170 256 3 io.netty.buffer.AbstractByteBuf ensureWritable
+queue 1850000 1171 256 3 io.netty.buffer.AbstractByteBuf ensureWritable0
+queue 1850000 1172 256 3 io.netty.buffer.PooledByteBuf setBytes
+queue 1850000 1173 256 3 sun.nio.ch.SocketChannelImpl read
+queue 1850000 1174 256 3 sun.nio.ch.SocketChannelImpl beginRead
+queue 1850000 1175 256 3 sun.nio.ch.IOUtil read
+queue 1850000 1176 256 3 sun.nio.ch.IOUtil read
+queue 1850000 1177 256 3 sun.nio.ch.IOUtil readIntoNativeBuffer
+queue 1850000 1178 256 3 sun.nio.ch.SocketDispatcher read
+queue 1851000 1179 256 3 sun.nio.ch.SocketChannelImpl endRead
+queue 1851000 1180 256 3 io.netty.channel.AdaptiveRecvByteBufAllocator$HandleImpl lastBytesRead
+queue 1851000 1181 256 3 io.netty.channel.DefaultMaxMessagesRecvByteBufAllocator$MaxMessageHandle lastBytesRead
+queue 1851000 1182 256 3 lab.server.Pressure$1 channelRead
+queue 1851000 1183 256 3 lab.server.Timeline echo
+queue 1851000 1184 256 3 io.netty.channel.AbstractChannelHandlerContext writeAndFlush
+queue 1851000 1185 256 3 io.netty.channel.AbstractChannelHandlerContext newPromise
+queue 1851000 1186 256 3 io.netty.channel.AbstractChannelHandlerContext writeAndFlush
+queue 1851000 1187 256 3 io.netty.channel.AbstractChannelHandlerContext write
+queue 1851000 1188 256 3 io.netty.channel.AbstractChannelHandlerContext invokeWriteAndFlush
+queue 1851000 1189 256 3 io.netty.channel.AbstractChannelHandlerContext invokeWrite0
+queue 1851000 1190 256 3 io.netty.channel.DefaultChannelPipeline$HeadContext write
+queue 1851000 1191 256 3 io.netty.channel.AbstractChannel$AbstractUnsafe write
+queue 1851000 1192 256 3 io.netty.channel.nio.AbstractNioByteChannel filterOutboundMessage
+queue 1851000 1193 256 3 io.netty.channel.DefaultChannelPipeline estimatorHandle
+queue 1851000 1194 256 3 io.netty.channel.DefaultMessageSizeEstimator$HandleImpl size
+queue 1851000 1195 256 3 io.netty.channel.ChannelOutboundBuffer addMessage
+queue 1851000 1196 256 3 io.netty.channel.ChannelOutboundBuffer total
+queue 1851000 1197 256 3 io.netty.channel.ChannelOutboundBuffer$Entry newInstance
+queue 1851000 1198 256 3 io.netty.channel.ChannelOutboundBuffer incrementPendingOutboundBytes
+queue 1851000 1199 256 3 io.netty.channel.DefaultChannelConfig getWriteBufferHighWaterMark
+queue 1851000 1200 256 3 io.netty.channel.AbstractChannelHandlerContext invokeFlush0
+queue 1851000 1201 256 3 io.netty.channel.DefaultChannelPipeline$HeadContext flush
+queue 1851000 1202 256 3 io.netty.channel.AbstractChannel$AbstractUnsafe flush
+queue 1851000 1203 256 3 io.netty.channel.ChannelOutboundBuffer addFlush
+queue 1851000 1204 256 3 io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe flush0
+queue 1851000 1205 256 3 io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe isFlushPending
+queue 1851000 1206 256 3 io.netty.channel.AbstractChannel$AbstractUnsafe flush0
+queue 1851000 1207 256 3 io.netty.channel.socket.nio.NioSocketChannel doWrite
+queue 1851000 1208 256 3 io.netty.channel.ChannelOutboundBuffer nioBuffers
+queue 1851000 1209 256 3 io.netty.util.concurrent.FastThreadLocal get
+queue 1851000 1210 256 3 sun.nio.ch.SocketChannelImpl write
+queue 1851000 1211 256 3 sun.nio.ch.SocketChannelImpl beginWrite
+queue 1851000 1212 256 3 sun.nio.ch.IOUtil write
+queue 1851000 1213 256 3 sun.nio.ch.IOUtil write
+queue 1851000 1214 256 3 sun.nio.ch.IOUtil writeFromNativeBuffer
+queue 1852000 1215 256 3 sun.nio.ch.SocketDispatcher write
+queue 1852000 1216 256 3 sun.nio.ch.SocketChannelImpl endWrite
+queue 1852000 1217 256 3 io.netty.channel.socket.nio.NioSocketChannel adjustMaxBytesPerGatheringWrite
+queue 1852000 1218 256 3 io.netty.channel.ChannelOutboundBuffer removeBytes
+queue 1852000 1219 256 3 io.netty.channel.ChannelOutboundBuffer progress
+queue 1852000 1220 256 3 io.netty.channel.ChannelOutboundBuffer remove
+queue 1852000 1221 256 3 io.netty.channel.ChannelOutboundBuffer removeEntry
+queue 1852000 1222 256 3 io.netty.buffer.AbstractReferenceCountedByteBuf release
+queue 1852000 1223 256 3 io.netty.util.internal.ReferenceCountUpdater release
+queue 1852000 1224 256 3 io.netty.util.internal.ReferenceCountUpdater nonVolatileRawCnt
+queue 1852000 1225 256 3 io.netty.util.internal.ReferenceCountUpdater tryFinalRelease0
+queue 1852000 1226 256 3 io.netty.buffer.AbstractReferenceCountedByteBuf handleRelease
+queue 1852000 1227 256 3 io.netty.buffer.PooledByteBuf deallocate
+queue 1852000 1228 256 3 io.netty.buffer.PoolArena free
+queue 1852000 1229 256 3 io.netty.buffer.PoolChunk decrementPinnedMemory
+queue 1852000 1230 256 3 io.netty.buffer.PoolArena sizeClass
+queue 1852000 1231 256 3 io.netty.buffer.PoolThreadCache add
+queue 1852000 1232 256 3 io.netty.buffer.PoolThreadCache cache
+queue 1852000 1233 256 3 java.util.concurrent.atomic.AtomicBoolean get
+queue 1852000 1234 256 3 io.netty.buffer.PoolThreadCache$MemoryRegionCache add
+queue 1852000 1235 256 3 io.netty.buffer.PoolThreadCache$MemoryRegionCache newEntry
+queue 1852000 1236 256 3 io.netty.util.internal.shaded.org.jctools.queues.unpadded.MpscUnpaddedArrayQueue offer
+queue 1852000 1237 256 3 io.netty.util.internal.shaded.org.jctools.queues.unpadded.MpscUnpaddedArrayQueueProducerIndexField casProducerIndex
+queue 1852000 1238 256 3 io.netty.channel.ChannelOutboundBuffer safeSuccess
+queue 1852000 1239 256 3 io.netty.util.internal.PromiseNotificationUtil trySuccess
+queue 1852000 1240 256 3 io.netty.channel.ChannelOutboundBuffer decrementPendingOutboundBytes
+queue 1852000 1241 256 3 io.netty.channel.DefaultChannelConfig getWriteBufferLowWaterMark
+queue 1852000 1242 256 3 io.netty.channel.ChannelOutboundBuffer setWritable
+queue 1852000 1243 256 3 io.netty.channel.ChannelOutboundBuffer$Entry unguardedRecycle
+queue 1852000 1244 256 3 io.netty.channel.ChannelOutboundBuffer clearNioBuffers
+queue 1852000 1245 256 3 io.netty.channel.nio.AbstractNioByteChannel clearOpWrite
+queue 1852000 1246 256 3 io.netty.channel.AdaptiveRecvByteBufAllocator$HandleImpl readComplete
+queue 1852000 1247 256 3 io.netty.channel.DefaultMaxMessagesRecvByteBufAllocator$MaxMessageHandle totalBytesRead
+queue 1852000 1248 256 3 io.netty.channel.AdaptiveRecvByteBufAllocator$HandleImpl record
+queue 1852000 1249 1293 4 io.netty.channel.DefaultChannelPipeline$HeadContext handler
+queue 1852000 1250 256 3 io.netty.buffer.AbstractReferenceCountedByteBuf touch
+flatearly 384 161272 47650 32420 141742 0 0
+window_us 1987254 1987415
+flatearly 512 135132 45521 22630 145843 0 0
+window_us 2124607 2124742
+flatearly 640 241114 50441 120072 146297 1 1
+window_us 2265918 2266159
+queue 2266000 1262 1280 4 io.netty.buffer.AbstractByteBuf readableBytes
