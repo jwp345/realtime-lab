@@ -3,6 +3,7 @@ from contextlib import contextmanager, redirect_stdout
 import csv
 import sys
 import time
+import os
 from pathlib import Path
 from dispatch import instrument,report
 from cpuplace import trial
@@ -22,6 +23,22 @@ def paired(inst,exe):
     with instrument(inst,exe):
         print('probes',file=pipe,flush=True)
         assert input()=='go'
+        if os.getenv('LAB_ETW'):
+            # Alternate two guest CPUs before measuring echoes.
+            mask = os.sched_getaffinity(0)
+            try:
+                with open('bin/'+sys.argv[1]+'.cal','w') as f:
+                    for cpu in (10,11,10,11,10,11):
+                        os.sched_setaffinity(0,{cpu})
+                        t = time.time_ns()
+                        stop = time.monotonic()+.16
+                        while time.monotonic()<stop:
+                            pass
+                        print(cpu,t,time.time_ns(),file=f)
+            finally:
+                os.sched_setaffinity(0,mask)
+            (exe.parent/'go').touch()
+            time.sleep(.04)
         yield
 
 

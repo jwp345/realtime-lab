@@ -18,8 +18,11 @@ def trial(case,dest,instrument=None,report=None):
         cpu,other = sorted(mask)[-2:]
         target = cpu if case.startswith(('same','detail')) else other
         print('client cpu',cpu,'competitor cpu',target)
+        gate = str(Path(env['LAB_TIMELINE'])/'go')
         with sp.Popen(['taskset','-c',str(target),sys.executable,'-c',
-                       'import time; open("/proc/self/comm","w").write("rtpeer"); end=time.monotonic()+20; print("ready",flush=True)\nwhile time.monotonic()<end: pass'],
+                       'import os,sys,time; open("/proc/self/comm","w").write("rtpeer"); end=time.monotonic()+25; print("ready",flush=True)\n'
+                       'while os.getenv("LAB_ETW") and not os.path.exists(sys.argv[1]) and time.monotonic()<end: time.sleep(.01)\n'
+                       'while time.monotonic()<end: pass',gate],
                       stdout=sp.PIPE,text=True) as busy:
             try:
                 assert busy.stdout.readline().strip()=='ready'

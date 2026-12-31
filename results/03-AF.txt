@@ -1,0 +1,311 @@
+apart103 switches 431579 WSL 69384 lost 0 buffers_lost 0 sync_ns [[-50046, 67776], [-50861, 69435]] padded -51861 70435
+unique CPU10 match percentages [99.17, 0.0, 99.5, 0.02, 99.61, 0.0]
+requests 1852 matched 1846 lower bound >100us 0
+peak [gap,id,ep_exit,segments,lower,upper,host switch intervals] (194000, 853, 30863, [2000, 16000, 2000, 2000, 2000, 2000, 60000, 4000, 104000], 0, 30300, [(-25883, 4417, 6, 0, 5, 0)])
+peak [gap,id,ep_exit,segments,lower,upper,host switch intervals] (193000, 612, 30962, [2000, 4000, 1000, 2000, 2000, 3000, 2000, 2000, 175000], 0, 44318, [(-7483, 6617, 0, 0, 5, 0), (233217, 290117, 0, 6, 5, 0)])
+client cpu 10 competitor cpu 11
+entries 107107 107107 drift 0
+entries 85035 85035 drift 0
+sched_switch 4962 anchor_drift_ns 5
+run apart103 D2 n=1852 p50=174.553µs p99=295.225µs max=570.95µs
+stats [tick,start_us,duration_us] [('500', 509240, 5535), ('1000', 1009260, 36), ('1500', 1510155, 49)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+335 357309 570.95 [25.8, 66.081, 405.527, 73.552] {} 35.747
+echo_worker_class_loads 0 examples []
+207 220760 483.723 [22.681, 337.999, 77.812, 45.231] {} 66.614
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(295871, 'Safepoint "Cleanup", Time since last: 2000248481 ns, Reaching safepoint: 94222 ns, Cleanup: 56201 ns, At safepoint: 1320 ns, Leaving safepoint: 19000 ns, Total: 170743 ns'), (1296073, 'Safepoint "Cleanup", Time since last: 1000131024 ns, Reaching safepoint: 5570 ns, Cleanup: 63731 ns, At safepoint: 1100 ns, Leaving safepoint: 1510 ns, Total: 71911 ns')]
+calls 2152 2153 5978 wakes 29245
+apart103 n 1852 rx_median 73981.5 ge800 0 matched_wake 1843
+peak apart103 120 383593 265071 -67208 79792 239792 25279 1 -46208 44792 1 30792 42792
+peak apart103 602 317602 232170 -49403 228597 231597 573 1 -35403 190597 1 184597 187597
+peak apart103 853 323041 228250 -50137 224863 227863 387 1 -23137 30863 1 25863 28863
+timeline apart103 120 rx_ns 265071 start_ns -118522
+-118208 T1 write bytes 1
+-71208 T2 wake
+-67208 T1 exit 1 1
+-66208 T1 out R to client
+-66208 T2 in from client
+-60208 T2 out S to client
+-60208 T1 in from client
+-54208 T1 read bytes 1
+-53208 T1 exit 0 -11
+-52208 T1 epoll_pwait timeout_ms 0
+-51208 T1 exit 281 0
+-46208 T1 epoll_pwait timeout_ms 1
+-43208 T1 out S to other
+30792 T1 wake
+32792 T2 wake
+36792 T2 in from other
+42792 T2 out S to client
+42792 T1 in from client
+44792 T1 exit 281 1
+65792 T2 wake
+67792 T1 out R to client
+67792 T2 in from client
+71792 T2 out S to client
+71792 T1 in from client
+73792 T2 wake
+74792 T1 out R to client
+74792 T2 in from client
+78792 T2 out S to client
+78792 T1 in from client
+79792 T1 read bytes 1
+234792 T2 wake
+239792 T1 exit 0 1
+241792 T1 out R to client
+241792 T2 in from client
+246792 T3 wake
+250792 T2 out S to client
+250792 T3 in from client
+258792 T3 epoll_pwait timeout_ms 1
+260792 T3 out S to client
+260792 T1 in from client
+long apart103 304 rx 198699 gap 156000 steps [(41925, 'epback'), (44925, 'ready'), (45925, 'pollback'), (47925, 'getp'), (49925, 'acquire'), (52925, 'execute'), (54925, 'waitback'), (56925, 'retry')]
+long apart103 612 rx 226670 gap 193000 steps [(32962, 'epback'), (36962, 'ready'), (37962, 'pollback'), (39962, 'getp'), (41962, 'acquire'), (44962, 'execute'), (46962, 'waitback'), (48962, 'retry')]
+long apart103 853 rx 228250 gap 194000 steps [(32863, 'epback'), (48863, 'ready'), (50863, 'pollback'), (52863, 'getp'), (54863, 'acquire'), (56863, 'execute'), (116863, 'waitback'), (120863, 'retry')]
+long apart103 1313 rx 190510 gap 153000 steps [(35836, 'epback'), (39836, 'ready'), (40836, 'pollback'), (43836, 'getp'), (45836, 'acquire'), (47836, 'execute'), (50836, 'waitback'), (52836, 'retry')]
+linked apart103 1846 1852
+median [rx gap exit and segments] [73984.5, 35000.0, 33154.0, 2000.0, 4000.0, 1000.0, 2000.0, 2000.0, 2000.0, 2000.0, 2000.0, 16000.0]
+maxgap apart103 [853, 228250, 194000, 30863, 2000, 16000, 2000, 2000, 2000, 2000, 60000, 4000, 104000]
+same104 switches 411232 WSL 34689 lost 0 buffers_lost 0 sync_ns [[-31600, 67782], [-53019, 68361]] padded -54019 69361
+unique CPU10 match percentages [99.9, 0.91, 99.65, 0.81, 99.74, 0.75]
+requests 1896 matched 1894 lower bound >100us 0
+peak [gap,id,ep_exit,segments,lower,upper,host switch intervals] (123000, 12, 17250, [82000, 4000, 1000, 21000, 3000, 3000, 2000, 2000, 5000], 0, 5500, [(1620, 3820, 4, 0, 3, 31), (112620, 115920, 0, 3, 3, 31)])
+peak [gap,id,ep_exit,segments,lower,upper,host switch intervals] (57000, 1414, 10508, [1000, 2000, 1000, 3000, 2000, 2000, 2000, 2000, 42000], 0, 0, [])
+client cpu 10 competitor cpu 10
+entries 109560 109560 drift -5
+entries 75725 75725 drift -5
+sched_switch 5020 anchor_drift_ns -5
+run same104 D2 n=1896 p50=124.652µs p99=275.765µs max=766.382µs
+stats [tick,start_us,duration_us] [('500', 511384, 5473), ('1000', 1011376, 50), ('1500', 1511168, 41)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+207 217378 766.382 [121.482, 455.427, 130.403, 59.07] {} 236.255
+echo_worker_class_loads 0 examples []
+468 493429 763.453 [25.66, 660.721, 35.76, 41.302] {'tick': 3.05} 81.999
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(219058, 'Safepoint "Cleanup", Time since last: 2000222718 ns, Reaching safepoint: 2620 ns, Cleanup: 37961 ns, At safepoint: 750 ns, Leaving safepoint: 960 ns, Total: 42291 ns'), (1219256, 'Safepoint "Cleanup", Time since last: 1000126585 ns, Reaching safepoint: 3440 ns, Cleanup: 65441 ns, At safepoint: 1160 ns, Leaving safepoint: 1190 ns, Total: 71231 ns')]
+calls 2196 2197 6100 wakes 27215
+same104 n 1896 rx_median 28790.5 ge800 0 matched_wake 1893
+peak same104 1587 358976 176267 -139032 172968 175968 299 1 -116032 149968 1 9968 147968
+peak same104 1494 272015 172383 -63057 168943 171943 440 1 -51057 146943 1 76943 144943
+peak same104 1828 317171 165578 -108050 161950 164950 628 1 -86050 137950 1 9950 133950
+timeline same104 1587 rx_ns 176267 start_ns -182709
+-182032 T1 write bytes 1
+-139032 T1 exit 1 1
+-129032 T2 wake
+-126032 T1 read bytes 1
+-124032 T1 exit 0 -11
+-123032 T1 epoll_pwait timeout_ms 0
+-122032 T1 exit 281 0
+-116032 T1 epoll_pwait timeout_ms 1
+-114032 T1 out S to client
+-114032 T2 in from client
+-111032 T2 out S to peer
+9968 T1 wake
+147968 T1 in from peer
+149968 T1 exit 281 1
+171968 T2 wake
+172968 T1 read bytes 1
+175968 T1 exit 0 1
+linked same104 1894 1896
+median [rx gap exit and segments] [28790.5, 16000.0, 10916.0, 1000.0, 2000.0, 1000.0, 2000.0, 2000.0, 2000.0, 2000.0, 2000.0, 3000.0]
+maxgap same104 [12, 143812, 123000, 17250, 82000, 4000, 1000, 21000, 3000, 3000, 2000, 2000, 5000]
+same105 switches 410715 WSL 36417 lost 0 buffers_lost 0 sync_ns [[-54347, 72580], [-53520, 66852]] padded -55347 73580
+unique CPU10 match percentages [99.74, 0.9, 99.81, 0.77, 99.82, 0.84]
+requests 1892 matched 1889 lower bound >100us 1
+peak [gap,id,ep_exit,segments,lower,upper,host switch intervals] (732000, 517, 46311, [2000, 711000, 1000, 4000, 2000, 3000, 3000, 2000, 4000], 600647, 722600, [(-54573, 5227, 11, 3, 1, 31), (26227, 674227, 3, 4, 1, 31), (691427, 702327, 4, 8, 1, 31), (713727, 717627, 8, 8, 1, 31)])
+peak [gap,id,ep_exit,segments,lower,upper,host switch intervals] (155000, 1392, 10426, [1000, 2000, 1000, 2000, 2000, 3000, 122000, 19000, 3000], 26073, 92300, [(35627, 126727, 5, 9, 1, 31), (158027, 159227, 9, 4, 1, 31)])
+client cpu 10 competitor cpu 10
+entries 109136 109136 drift 0
+entries 75168 75168 drift 0
+sched_switch 5016 anchor_drift_ns 0
+run same105 D2 n=1892 p50=127.492µs p99=272.624µs max=897.064µs
+stats [tick,start_us,duration_us] [('500', 509942, 6321), ('1000', 1009305, 41), ('1500', 1509906, 38)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+517 552472 897.064 [22.91, 60.421, 32.3, 781.433] {} 32.032
+echo_worker_class_loads 0 examples []
+19 18237 535.969 [21.02, 406.937, 73.971, 34.041] {} 33.499
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(972618, 'Safepoint "Cleanup", Time since last: 1000115416 ns, Reaching safepoint: 4670 ns, Cleanup: 87061 ns, At safepoint: 1270 ns, Leaving safepoint: 16201 ns, Total: 109202 ns'), (1972802, 'Safepoint "Cleanup", Time since last: 1000118356 ns, Reaching safepoint: 4680 ns, Cleanup: 43461 ns, At safepoint: 1060 ns, Leaving safepoint: 16550 ns, Total: 65751 ns')]
+calls 2192 2193 6077 wakes 27065
+same105 n 1892 rx_median 31232.5 ge800 0 matched_wake 1885
+peak same105 517 897064 781433 -72689 778311 780311 1122 1 -57689 46311 1 16311 43311
+peak same105 539 335615 186387 -78635 183365 185365 1022 1 -60635 160365 1 133365 151365
+peak same105 1392 253204 168953 -43574 165426 168426 527 1 -29574 10426 1 6426 8426
+timeline same105 517 rx_ns 781433 start_ns -115631
+-114689 T1 write bytes 1
+-72689 T1 exit 1 1
+-65689 T1 read bytes 1
+-64689 T1 exit 0 -11
+-63689 T1 epoll_pwait timeout_ms 0
+-62689 T1 exit 281 0
+-57689 T1 epoll_pwait timeout_ms 1
+-53689 T1 out S to client
+-53689 T2 in from client
+-48689 T2 out S to peer
+16311 T1 wake
+43311 T1 in from peer
+46311 T1 exit 281 1
+753311 T2 wake
+778311 T1 read bytes 1
+780311 T1 exit 0 1
+long same105 517 rx 781433 gap 732000 steps [(48311, 'epback'), (759311, 'ready'), (760311, 'pollback'), (764311, 'getp'), (766311, 'acquire'), (769311, 'execute'), (772311, 'waitback'), (774311, 'retry')]
+long same105 1392 rx 168953 gap 155000 steps [(11426, 'epback'), (13426, 'ready'), (14426, 'pollback'), (16426, 'getp'), (18426, 'acquire'), (21426, 'execute'), (143426, 'waitback'), (162426, 'retry')]
+linked same105 1889 1892
+median [rx gap exit and segments] [31235, 18000, 10940, 1000, 2000, 1000, 2000, 2000, 2000, 2000, 2000, 4000]
+maxgap same105 [517, 781433, 732000, 46311, 2000, 711000, 1000, 4000, 2000, 3000, 3000, 2000, 4000]
+apart106 switches 521784 WSL 72999 lost 0 buffers_lost 0 sync_ns [[-55450, 66683], [-48329, 61071]] padded -56450 67683
+unique CPU10 match percentages [99.43, 0.44, 99.27, 0.0, 99.63, 0.03]
+requests 1864 matched 1862 lower bound >100us 0
+peak [gap,id,ep_exit,segments,lower,upper,host switch intervals] (230000, 1857, 29738, [2000, 80000, 2000, 2000, 3000, 3000, 3000, 2000, 133000], 0, 70366, [(-30583, 3917, 6, 0, 5, 0), (261817, 328417, 0, 11, 5, 0)])
+peak [gap,id,ep_exit,segments,lower,upper,host switch intervals] (121000, 1774, 33817, [2000, 20000, 1000, 3000, 3000, 3000, 3000, 2000, 84000], 0, 68166, [(-34383, -1183, 7, 0, 5, 0), (153717, 220217, 0, 11, 5, 0)])
+client cpu 10 competitor cpu 11
+entries 107770 107770 drift 0
+entries 86440 86440 drift 0
+sched_switch 4996 anchor_drift_ns 5
+run apart106 D2 n=1864 p50=170.343µs p99=294.965µs max=3.343027ms
+stats [tick,start_us,duration_us] [('500', 510677, 5515), ('1000', 1011174, 37), ('1500', 1510609, 40)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+2 1293 3343.027 [20.02, 3137.247, 76.761, 108.999] {'setup': 3137.247} 1588.597
+echo_worker_class_loads 3 examples ['io.netty.util.ResourceLeakDetector$DefaultResourceLeak', 'io.netty.util.ResourceLeakDetector$TraceRecord', 'io.netty.util.ResourceLeakDetector$TraceRecord$1']
+207 222496 471.878 [22.01, 256.695, 124.892, 68.291] {} 39.945
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(12135, 'Safepoint "Cleanup", Time since last: 1810956958 ns, Reaching safepoint: 2710 ns, Cleanup: 26800 ns, At safepoint: 400 ns, Leaving safepoint: 15640 ns, Total: 45550 ns'), (1012346, 'Safepoint "Cleanup", Time since last: 1000108986 ns, Reaching safepoint: 7150 ns, Cleanup: 91122 ns, At safepoint: 1100 ns, Leaving safepoint: 1380 ns, Total: 100752 ns')]
+calls 2164 2165 6021 wakes 29640
+apart106 n 1864 rx_median 71031.0 ge800 0 matched_wake 1862
+peak apart106 1857 352242 263650 -49262 259738 262738 912 1 -24262 29738 1 25738 27738
+peak apart106 492 367692 229301 -100781 226219 228219 1082 1 -87781 210219 1 197219 208219
+peak apart106 1496 303621 204809 -55784 202216 204216 593 1 -30784 170216 1 157216 169216
+timeline apart106 1857 rx_ns 263650 start_ns -88582
+-87262 T1 write bytes 1
+-49262 T1 exit 1 1
+-43262 T1 read bytes 1
+-42262 T1 exit 0 -11
+-41262 T1 epoll_pwait timeout_ms 0
+-40262 T1 exit 281 0
+-35262 T2 wake
+-32262 T1 out R to client
+-32262 T2 in from client
+-27262 T2 out S to client
+-27262 T1 in from client
+-24262 T1 epoll_pwait timeout_ms 1
+-22262 T1 out S to other
+25738 T1 wake
+27738 T1 in from other
+29738 T1 exit 281 1
+95738 T2 wake
+99738 T1 out R to client
+99738 T2 in from client
+106738 T2 out S to client
+106738 T1 in from client
+239738 T2 wake
+242738 T1 out R to client
+242738 T2 in from client
+249738 T2 out S to client
+249738 T1 in from client
+251738 T2 wake
+252738 T1 out R to client
+252738 T2 in from client
+257738 T2 out S to client
+257738 T1 in from client
+259738 T1 read bytes 1
+262738 T1 exit 0 1
+long apart106 1510 rx 195359 gap 163000 steps [(28159, 'epback'), (32159, 'ready'), (33159, 'pollback'), (35159, 'getp'), (37159, 'acquire'), (39159, 'execute'), (41159, 'waitback'), (43159, 'retry'), (182159, 'acquire')]
+long apart106 1857 rx 263650 gap 230000 steps [(31738, 'epback'), (111738, 'ready'), (113738, 'pollback'), (115738, 'getp'), (118738, 'acquire'), (121738, 'execute'), (124738, 'waitback'), (126738, 'retry')]
+linked apart106 1862 1864
+median [rx gap exit and segments] [71031.0, 35000.0, 30529.0, 2000.0, 4000.0, 1000.0, 2000.0, 2000.0, 2000.0, 2000.0, 2000.0, 16000.0]
+maxgap apart106 [1857, 263650, 230000, 29738, 2000, 80000, 2000, 2000, 3000, 3000, 3000, 2000, 133000]
+same107 switches 423589 WSL 36422 lost 0 buffers_lost 0 sync_ns [[-37390, 65951], [-37300, 66243]] padded -38390 67243
+unique CPU10 match percentages [99.7, 0.97, 99.7, 1.06, 99.69, 0.89]
+requests 1878 matched 1872 lower bound >100us 1
+peak [gap,id,ep_exit,segments,lower,upper,host switch intervals] (378000, 1637, 11924, [2000, 4000, 1000, 2000, 71000, 289000, 3000, 2000, 4000], 251867, 314000, [(30215, 86415, 6, 4, 1, 31), (99015, 110115, 4, 4, 1, 31), (118015, 364715, 4, 11, 1, 31)])
+peak [gap,id,ep_exit,segments,lower,upper,host switch intervals] (178000, 974, 10837, [1000, 3000, 156000, 4000, 2000, 3000, 2000, 2000, 5000], 72367, 177400, [(23215, 168015, 7, 7, 1, 31), (206315, 238915, 7, 8, 1, 31)])
+client cpu 10 competitor cpu 10
+entries 108523 108523 drift -5
+entries 74150 74150 drift -5
+sched_switch 4994 anchor_drift_ns -10
+run same107 D2 n=1878 p50=129.782µs p99=398.216µs max=820.683µs
+stats [tick,start_us,duration_us] [('500', 511795, 7601), ('1000', 1011907, 43), ('1500', 1511562, 39)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+289 301889 820.683 [20.69, 736.032, 29.02, 34.921] {} 24.777
+echo_worker_class_loads 0 examples []
+1693 1802165 817.374 [23.011, 694.371, 25.091, 74.891] {'tick': 0.39} 24.471
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(13046, 'Safepoint "Cleanup", Time since last: 1932422849 ns, Reaching safepoint: 1850 ns, Cleanup: 24220 ns, At safepoint: 550 ns, Leaving safepoint: 13091 ns, Total: 39711 ns'), (1013258, 'Safepoint "Cleanup", Time since last: 1000118893 ns, Reaching safepoint: 6550 ns, Cleanup: 81732 ns, At safepoint: 1770 ns, Leaving safepoint: 1900 ns, Total: 91952 ns')]
+calls 2178 2179 6035 wakes 26776
+same107 n 1878 rx_median 32725.5 ge800 0 matched_wake 1861
+peak same107 1637 556889 393027 -118076 389924 391924 1103 1 -98076 11924 1 7924 9924
+peak same107 1735 492648 385307 -53031 379969 383969 1338 1 -40031 290969 1 8969 9969
+peak same107 1731 398216 290294 -19272 286728 289728 566 1 243728 245728 1
+timeline same107 1637 rx_ns 393027 start_ns -163862
+-163076 T1 write bytes 1
+-118076 T1 exit 1 1
+-113076 T2 wake
+-106076 T1 read bytes 1
+-105076 T1 exit 0 -11
+-103076 T1 epoll_pwait timeout_ms 0
+-103076 T1 exit 281 0
+-98076 T1 epoll_pwait timeout_ms 1
+-95076 T1 out S to client
+-95076 T2 in from client
+-90076 T2 out S to peer
+7924 T1 wake
+9924 T1 in from peer
+11924 T1 exit 281 1
+371924 T2 wake
+389924 T1 read bytes 1
+391924 T1 exit 0 1
+long same107 974 rx 192114 gap 178000 steps [(11837, 'epback'), (14837, 'ready'), (170837, 'pollback'), (174837, 'getp'), (176837, 'acquire'), (179837, 'execute'), (181837, 'waitback'), (183837, 'retry')]
+long same107 1637 rx 393027 gap 378000 steps [(13924, 'epback'), (17924, 'ready'), (18924, 'pollback'), (20924, 'getp'), (91924, 'acquire'), (380924, 'execute'), (383924, 'waitback'), (385924, 'retry')]
+linked same107 1872 1878
+median [rx gap exit and segments] [32725.5, 19000.0, 11125.5, 1000.0, 2000.0, 1000.0, 2000.0, 2000.0, 2000.0, 2000.0, 2000.0, 4000.0]
+maxgap same107 [1637, 393027, 378000, 11924, 2000, 4000, 1000, 2000, 71000, 289000, 3000, 2000, 4000]
+same108 switches 687283 WSL 45784 lost 0 buffers_lost 0 sync_ns [[-56240, 63114], [-55061, 67601]] padded -57240 68601
+unique CPU10 match percentages [99.6, 1.05, 99.66, 0.83, 99.84, 0.61]
+requests 1887 matched 1882 lower bound >100us 0
+peak [gap,id,ep_exit,segments,lower,upper,host switch intervals] (130000, 1834, 12262, [1000, 2000, 1000, 106000, 6000, 2000, 3000, 2000, 7000], 4159, 86976, [(26625, 100425, 7, 5, 1, 31), (112225, 117925, 5, 9, 3, 31), (191125, 199725, 9, 9, 1, 31)])
+peak [gap,id,ep_exit,segments,lower,upper,host switch intervals] (100000, 1249, 10923, [1000, 2000, 1000, 2000, 2000, 4000, 3000, 2000, 83000], 0, 22000, [(38325, 60325, 6, 10, 1, 31)])
+client cpu 10 competitor cpu 10
+entries 108973 108973 drift 5
+entries 75491 75491 drift 5
+sched_switch 5000 anchor_drift_ns 5
+run same108 D2 n=1887 p50=124.552µs p99=290.304µs max=807.894µs
+stats [tick,start_us,duration_us] [('500', 510673, 4509), ('1000', 1010165, 40), ('1500', 1510887, 38)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1752 1855915 807.894 [19.911, 173.839, 25.45, 588.694] {} 72.099
+echo_worker_class_loads 0 examples []
+207 221747 413.657 [19.46, 223.964, 136.692, 33.541] {} 67.556
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(242539, 'Safepoint "Cleanup", Time since last: 2000235535 ns, Reaching safepoint: 3480 ns, Cleanup: 43521 ns, At safepoint: 660 ns, Leaving safepoint: 830 ns, Total: 48491 ns'), (1242717, 'Safepoint "Cleanup", Time since last: 1000112639 ns, Reaching safepoint: 4900 ns, Cleanup: 57821 ns, At safepoint: 1020 ns, Leaving safepoint: 1150 ns, Total: 64891 ns')]
+calls 2187 2188 6039 wakes 27109
+same108 n 1887 rx_median 28681 ge800 0 matched_wake 1878
+peak same108 1752 807894 588694 -180193 585807 587807 887 1 -167193 559807 1 7807 557807
+peak same108 1700 370652 219820 -113729 217271 219271 549 1 -80729 140271 1 8271 10271
+peak same108 1834 257854 145346 -58738 142262 144262 1084 1 -43738 12262 1 8262 10262
+timeline same108 1752 rx_ns 588694 start_ns -219200
+-218193 T1 write bytes 1
+-180193 T1 exit 1 1
+-175193 T1 read bytes 1
+-174193 T1 exit 0 -11
+-173193 T1 epoll_pwait timeout_ms 0
+-172193 T1 exit 281 0
+-167193 T1 epoll_pwait timeout_ms 642
+-165193 T1 out S to client
+-165193 T2 in from client
+-161193 T2 out S to peer
+7807 T1 wake
+557807 T1 in from other
+559807 T1 exit 281 1
+584807 T2 wake
+585807 T1 read bytes 1
+587807 T1 exit 0 1
+linked same108 1882 1887
+median [rx gap exit and segments] [28681.0, 16000.0, 10940.0, 1000.0, 2000.0, 1000.0, 2000.0, 2000.0, 2000.0, 2000.0, 2000.0, 3000.0]
+maxgap same108 [1834, 145346, 130000, 12262, 1000, 2000, 1000, 106000, 6000, 2000, 3000, 2000, 7000]

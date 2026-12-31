@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AF · Windows가 WSL 가상 CPU를 실행하지 않은 구간을 ETW로 확인
+
+[실험 보고서](docs/03-AF.md) · [실측 로그](results/03-AF.txt)
+
+동시 추적 11,245건 중 가장 긴 epoll→read 공백은 732µs였다. 시계 오차를 반영해도 최소 600.647µs가 Windows에서 해당 가상 CPU 스레드가 실행되지 않은 시간과 겹쳤다.
+
 ## 03-AE · netpoll 복귀 뒤 sched.lock 경합 검사
 
 [실험 보고서](docs/03-AE.md) · [실측 로그](results/03-AE.txt)

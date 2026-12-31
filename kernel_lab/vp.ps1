@@ -1,5 +1,6 @@
 # 03-AD. Sample one Hyper-V VP, never publish instance names.
-param([int]$Seconds=2,[int]$VP=10,[string]$OutFile='bin/vp.csv',[string]$Trial='')
+param([int]$Seconds=2,[int]$VP=10,[string]$OutFile='bin/vp.csv',[string]$Trial='',
+      [string]$EtwDir='', [int]$Index=0)
 $ErrorActionPreference = 'Stop'
 $names = @(Get-CimInstance Win32_PerfRawData_HvStats_HyperVHypervisorVirtualProcessor |
     Where-Object Name -Like "*:Hv VP $VP" | Select-Object -ExpandProperty Name)
@@ -76,7 +77,7 @@ $p.UseShellExecute=$false
 $p.WorkingDirectory=$PWD.Path
 $p.CreateNoWindow=$true
 foreach ($arg in @('-u','root','--exec','unshare','-n','bash','-c',
-    'export PATH="$PWD/../../work/jre/bin:$PATH"; exec python3 -Bu kernel_lab/hostrun.py "$1"','lab',$Trial)) {
+    'export PATH="$PWD/../../work/jre/bin:$PATH" LAB_ETW="$2"; exec python3 -Bu kernel_lab/hostrun.py "$1"','lab',$Trial,$EtwDir)) {
     $p.ArgumentList.Add($arg)
 }
 $guest=[Diagnostics.Process]::Start($p)
@@ -90,7 +91,23 @@ try {
     $before=[LabVP]::Sync($guest)
     $guest.StandardInput.WriteLine('go')
     if ($guest.StandardOutput.ReadLine() -ne 'probes') { throw 'Probes unavailable' }
-    [LabVP]::Run($names[0],4,"$PWD/bin/$Trial.vp",$guest)
+    if ($EtwDir) {
+        try {
+            New-Item -ItemType File "$EtwDir/start$Index" | Out-Null
+            $limit=[Diagnostics.Stopwatch]::StartNew()
+            while (!(Test-Path "$EtwDir/active$Index")) {
+                if ($limit.Elapsed.TotalSeconds -gt 5) {throw 'No ETW session'}
+                Start-Sleep -Milliseconds 50
+            }
+            (Get-Process VmmemWSL).Threads.Id | Set-Content -Encoding ascii "bin/$Trial.tids"
+            $guest.StandardInput.WriteLine('go')
+            Start-Sleep -Seconds 6
+        } finally {
+            New-Item -ItemType File "$EtwDir/stop$Index" | Out-Null
+        }
+    } else {
+        [LabVP]::Run($names[0],4,"$PWD/bin/$Trial.vp",$guest)
+    }
     if ($guest.StandardOutput.ReadLine() -ne 'done') { throw 'Trial failed' }
     $after=[LabVP]::Sync($guest)
     $guest.WaitForExit()
