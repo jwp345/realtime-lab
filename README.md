@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-I · 읽기 재개와 창 갱신 ACK 유실
+
+[커널 경로와 시각 검산](docs/03-I.md) · [결과](results/03-I.txt) · [실험](kernel_lab/resume.py)
+
+4095 B까지는 수신 SKB 두 개가 유지됐고 4096 B에서 하나가 해제되며 창이 열렸다. 8192 B 갱신 ACK를 하나 잃자 다음 프로브로 약 1.38초 뒤 데이터가 다시 도착했다.
+
 ## 03-H · 수신 메모리가 5632 B 남았을 때 왜 창은 0인가
 
 [계산 과정과 세 조건 비교](docs/03-H.md) · [원본](results/03-H.txt) · [헤더 검증](kernel_lab/window.py)

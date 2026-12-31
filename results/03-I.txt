@@ -1,0 +1,82 @@
+trial 1 HZ 100 invalid_ratelimit_ms 500
+TCPACKSkippedSeq 0
++0.000 ms ACK=8193 window=0
++219.995 ms probe seq=8192 len=0
++220.016 ms ACK=8193 window=0
+read(1) at +371.047..371.095 ms
+probe port=9001 backoff=0 rto_ticks=21 outstanding=0 wnd=0
+cleanup port=20003 copied=1 r=10752 queue=2 wnd=0
+initial probe gaps ms: [219.995]
+PASS: verified 131072 bytes
+trial 4095 HZ 100 invalid_ratelimit_ms 500
+TCPACKSkippedSeq 0
++0.000 ms ACK=8193 window=0
++220.026 ms probe seq=8192 len=0
++220.046 ms ACK=8193 window=0
+read(4095) at +370.965..371.010 ms
+probe port=9001 backoff=0 rto_ticks=21 outstanding=0 wnd=0
+cleanup port=20003 copied=4095 r=10752 queue=2 wnd=0
+initial probe gaps ms: [220.026]
+PASS: verified 131072 bytes
+trial 4096 HZ 100 invalid_ratelimit_ms 500
+TCPACKSkippedSeq 0
++0.000 ms ACK=8193 window=0
++220.042 ms probe seq=8192 len=0
++220.059 ms ACK=8193 window=0
++361.009 ms ACK=8193 window=4096
++361.021 ms data seq=8193 len=4096
++361.031 ms ACK=12289 window=0
+read(4096) at +360.918..361.062 ms
+probe port=9001 backoff=0 rto_ticks=21 outstanding=0 wnd=0
+cleanup port=20003 copied=4096 r=5376 queue=1 wnd=0
+initial probe gaps ms: [220.042]
+first update to resumed data ms=0.012
+PASS: verified 131072 bytes
+trial 8192 HZ 100 invalid_ratelimit_ms 500
+TCPACKSkippedSeq 1
++0.000 ms ACK=8193 window=0
++220.005 ms probe seq=8192 len=0
++220.039 ms ACK=8193 window=0
++650.012 ms probe seq=8192 len=0
++1539.995 ms probe seq=8192 len=0
++1540.012 ms ACK=8193 window=0
++1922.498 ms ACK=8193 window=8192
++1922.511 ms data seq=8193 len=4096
++1922.514 ms data seq=12289 len=4096
++1922.521 ms ACK=12289 window=4096
++1969.985 ms ACK=16385 window=0
+read(8192) at +1922.447..1922.554 ms
+probe port=9001 backoff=0 rto_ticks=21 outstanding=0 wnd=0
+probe port=9001 backoff=1 rto_ticks=21 outstanding=0 wnd=0
+probe port=9001 backoff=2 rto_ticks=21 outstanding=0 wnd=0
+cleanup port=20003 copied=8192 r=0 queue=0 wnd=0
+initial probe gaps ms: [220.005, 430.007, 889.984]
+first update to resumed data ms=0.012
+PASS: verified 131072 bytes
+trial lost HZ 100 invalid_ratelimit_ms 500
+INPUT dropped ACKs 1
+TCPACKSkippedSeq 2
++0.000 ms ACK=8193 window=0
++219.975 ms probe seq=8192 len=0
++219.989 ms ACK=8193 window=0
++650.002 ms probe seq=8192 len=0
++1539.970 ms probe seq=8192 len=0
++1539.998 ms ACK=8193 window=0
++1921.238 ms ACK=8193 window=8192
++3299.993 ms probe seq=8192 len=0
++3300.012 ms ACK=8193 window=8192
++3300.020 ms data seq=8193 len=4096
++3300.022 ms data seq=12289 len=4096
++3300.027 ms ACK=12289 window=4096
++3349.981 ms ACK=16385 window=0
++3579.977 ms probe seq=16384 len=0
+read(8192) at +1921.196..1921.244 ms
+probe port=9001 backoff=0 rto_ticks=21 outstanding=0 wnd=0
+probe port=9001 backoff=1 rto_ticks=21 outstanding=0 wnd=0
+probe port=9001 backoff=2 rto_ticks=21 outstanding=0 wnd=0
+cleanup port=20003 copied=8192 r=0 queue=0 wnd=0
+probe port=9001 backoff=3 rto_ticks=21 outstanding=0 wnd=0
+probe port=9001 backoff=0 rto_ticks=22 outstanding=0 wnd=0
+initial probe gaps ms: [219.975, 430.028, 889.967, 1760.023]
+first update to resumed data ms=1378.781
+PASS: verified 131072 bytes
