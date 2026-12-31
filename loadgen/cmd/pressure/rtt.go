@@ -9,6 +9,7 @@ import (
 	"net"
 	"os"
 	"sort"
+	"strconv"
 	"time"
 )
 
@@ -41,7 +42,15 @@ func measure() {
 		}
 		return time.Since(start)
 	}
-	for i := 0; i < 300; i++ {
+	warm := 300
+	if s := os.Getenv("LAB_WARM"); s != "" {
+		warm, err = strconv.Atoi(s)
+		check(err)
+		if warm < 0 || warm > 4000 {
+			log.Fatal("invalid warmup")
+		}
+	}
+	for i := 0; i < warm; i++ {
 		ping()
 	}
 	if os.Getenv("TRIAL") != "idle" {

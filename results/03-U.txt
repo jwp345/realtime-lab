@@ -1,0 +1,208 @@
+sched_switch 4212 anchor_drift_ns 0
+run int-100 idle n=1878 p50=184.597µs p99=270.134µs max=1.552716ms
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1710 1822040 1552.716 [24.391, 1394.783, 87.431, 46.111] {} 1107.984
+echo_worker_class_loads 0 examples []
+752 793892 406.361 [23.751, 289.819, 36.63, 56.151] {} 246.191
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] []
+vm warm count id start_ns rtt tx dispatch echo rx off local_median_rtt
+int 100 510 410 428190233 173042 18130 71891 32841 50160 31108 176307
+int 100 512 412 430762756 164871 18900 69981 32870 43120 27815 177723
+int 100 1024 924 977528620 178189 21410 69181 33661 53927 26441 178189
+sched_switch 4698 anchor_drift_ns 0
+run default-400 idle n=1851 p50=150.502µs p99=291.445µs max=917.961µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+496 515665 917.961 [22.44, 772.743, 68.741, 54.037] {} 33.784
+echo_worker_class_loads 0 examples []
+112 119107 569.099 [27.95, 283.585, 203.594, 53.97] {} 6.0
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(388226, 'Safepoint "Cleanup", Time since last: 1460518673 ns, Reaching safepoint: 2980 ns, Cleanup: 77941 ns, At safepoint: 600 ns, Leaving safepoint: 640 ns, Total: 82161 ns'), (1388492, 'Safepoint "Cleanup", Time since last: 1000150104 ns, Reaching safepoint: 69251 ns, Cleanup: 43181 ns, At safepoint: 1010 ns, Leaving safepoint: 1390 ns, Total: 114832 ns')]
+vm warm count id start_ns rtt tx dispatch echo rx off local_median_rtt
+default 400 510 110 117359364 193913 23920 84992 35460 49541 30156 170333
+default 400 512 112 119107263 569099 27950 283585 203594 53970 6000 170333
+default 400 1024 624 650757457 344596 20651 218943 52531 52471 124332 154463
+sched_switch 4638 anchor_drift_ns -5
+run freq-300 idle n=1891 p50=173.423µs p99=362.056µs max=778.797µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+724 778881 778.797 [17.67, 433.952, 271.981, 55.194] {} 100.0
+echo_worker_class_loads 0 examples []
+42 44152 654.476 [21.191, 490.792, 96.452, 46.041] {} 95.339
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(394828, 'Safepoint "Cleanup", Time since last: 1468680415 ns, Reaching safepoint: 93096 ns, Cleanup: 45091 ns, At safepoint: 1170 ns, Leaving safepoint: 13260 ns, Total: 152617 ns'), (1395021, 'Safepoint "Cleanup", Time since last: 1000139650 ns, Reaching safepoint: 6920 ns, Cleanup: 43400 ns, At safepoint: 1720 ns, Leaving safepoint: 1380 ns, Total: 53420 ns')]
+vm warm count id start_ns rtt tx dispatch echo rx off local_median_rtt
+freq 300 510 210 232704827 274015 25341 165738 34531 48405 28649 211104
+freq 300 512 212 234324424 483679 18931 213254 207283 44191 32462 210883
+freq 300 1024 724 778881858 778797 17670 433952 271981 55194 100000 201327
+sched_switch 4870 anchor_drift_ns -5
+run freq-400 idle n=1916 p50=170.359µs p99=307.566µs max=834.024µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+624 655852 834.024 [18.22, 549.75, 209.463, 56.581] {} 72.157
+echo_worker_class_loads 0 examples []
+112 115871 690.312 [28.311, 193.503, 415.747, 52.751] {} 29.763
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(429633, 'Safepoint "Cleanup", Time since last: 1523456223 ns, Reaching safepoint: 3741 ns, Cleanup: 48420 ns, At safepoint: 1030 ns, Leaving safepoint: 910 ns, Total: 54101 ns'), (1429808, 'Safepoint "Cleanup", Time since last: 1000117830 ns, Reaching safepoint: 3931 ns, Cleanup: 49700 ns, At safepoint: 1060 ns, Leaving safepoint: 1220 ns, Total: 55911 ns')]
+vm warm count id start_ns rtt tx dispatch echo rx off local_median_rtt
+freq 400 510 110 113082125 264755 17381 165473 40371 41530 34000 184473
+freq 400 512 112 115871044 690312 28311 193503 415747 52751 29763 184473
+freq 400 1024 624 655852741 834024 18220 549750 209463 56581 72157 191653
+sched_switch 4456 anchor_drift_ns -5
+run high-200 idle n=1899 p50=173.133µs p99=317.845µs max=429.196µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1858 1957202 429.196 [27.69, 53.397, 280.745, 67.354] {} 36.236
+echo_worker_class_loads 0 examples []
+350 373059 417.157 [21.181, 107.505, 35.441, 253.02] {} 71.531
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(406101, 'Safepoint "Cleanup", Time since last: 1476867213 ns, Reaching safepoint: 2860 ns, Cleanup: 45261 ns, At safepoint: 650 ns, Leaving safepoint: 930 ns, Total: 49701 ns'), (1406295, 'Safepoint "Cleanup", Time since last: 1000125156 ns, Reaching safepoint: 23901 ns, Cleanup: 42020 ns, At safepoint: 1331 ns, Leaving safepoint: 770 ns, Total: 68022 ns')]
+vm warm count id start_ns rtt tx dispatch echo rx off local_median_rtt
+high 200 510 310 331823158 208379 22070 90002 40371 55926 39310 194343
+high 200 512 312 333386184 290484 22030 144033 67171 57240 31324 194343
+high 200 1024 824 881257976 289095 21670 162699 51721 52985 34892 184393
+sched_switch 4244 anchor_drift_ns 5
+run high-100 idle n=1888 p50=174.944µs p99=319.986µs max=2.277233ms
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+80 87065 2277.233 [20.1, 2163.311, 41.691, 52.131] {} 835.381
+echo_worker_class_loads 3 examples ['io.netty.util.ResourceLeakDetector$DefaultResourceLeak', 'io.netty.util.ResourceLeakDetector$TraceRecord', 'io.netty.util.ResourceLeakDetector$TraceRecord$1']
+28 29380 643.926 [18.68, 292.469, 282.966, 49.801] {} 79.911
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(448978, 'Safepoint "Cleanup", Time since last: 1473840592 ns, Reaching safepoint: 88292 ns, Cleanup: 38710 ns, At safepoint: 1080 ns, Leaving safepoint: 35961 ns, Total: 164043 ns'), (1449166, 'Safepoint "Cleanup", Time since last: 1000129677 ns, Reaching safepoint: 4210 ns, Cleanup: 51391 ns, At safepoint: 1500 ns, Leaving safepoint: 940 ns, Total: 58041 ns')]
+vm warm count id start_ns rtt tx dispatch echo rx off local_median_rtt
+high 100 510 410 445946626 186473 19270 65701 42611 58881 0 185964
+high 100 512 412 448537925 264154 20580 136143 58221 49200 30596 185933
+high 100 1024 924 995745989 383433 18750 197063 106992 60598 28362 175543
+sched_switch 4336 anchor_drift_ns 0
+run default-200 idle n=1855 p50=153.239µs p99=318.205µs max=605.581µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+312 335571 605.581 [21.751, 268.71, 265.975, 49.145] {} 69.787
+echo_worker_class_loads 0 examples []
+56 59313 470.668 [23.0, 255.645, 98.022, 93.981] {} 29.054
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(432267, 'Safepoint "Cleanup", Time since last: 1468666028 ns, Reaching safepoint: 5110 ns, Cleanup: 104752 ns, At safepoint: 1250 ns, Leaving safepoint: 1790 ns, Total: 112902 ns'), (1432474, 'Safepoint "Cleanup", Time since last: 1000157143 ns, Reaching safepoint: 3360 ns, Cleanup: 44510 ns, At safepoint: 1240 ns, Leaving safepoint: 1020 ns, Total: 50130 ns')]
+vm warm count id start_ns rtt tx dispatch echo rx off local_median_rtt
+default 200 510 310 332912561 199993 28491 65127 57431 48934 23742 173441
+default 200 512 312 335571256 605581 21751 268710 265975 49145 69787 173441
+default 200 1024 824 872553281 235814 19330 54131 108482 53871 26183 152442
+sched_switch 4288 anchor_drift_ns -10
+run freq-100 idle n=1912 p50=174.509µs p99=308.745µs max=637.93µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+924 979499 637.93 [17.57, 389.767, 183.042, 47.531] {} 67.038
+echo_worker_class_loads 0 examples []
+412 441432 463.197 [23.14, 218.803, 168.139, 53.095] {} 29.553
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(471312, 'Safepoint "Cleanup", Time since last: 1477998416 ns, Reaching safepoint: 4410 ns, Cleanup: 65151 ns, At safepoint: 970 ns, Leaving safepoint: 1060 ns, Total: 71591 ns'), (1471490, 'Safepoint "Cleanup", Time since last: 1000136574 ns, Reaching safepoint: 4320 ns, Cleanup: 35171 ns, At safepoint: 1620 ns, Leaving safepoint: 900 ns, Total: 42011 ns')]
+vm warm count id start_ns rtt tx dispatch echo rx off local_median_rtt
+freq 100 510 410 439827956 237963 19230 128962 33591 56180 24970 191223
+freq 100 512 412 441432463 463197 23140 218803 168139 53095 29553 191472
+freq 100 1024 924 979499548 637930 17570 389767 183042 47531 67038 204219
+sched_switch 4630 anchor_drift_ns 0
+run high-300 idle n=1892 p50=168.383µs p99=316.415µs max=456.528µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1550 1630833 456.528 [23.55, 319.591, 45.271, 68.106] {} 285.779
+echo_worker_class_loads 0 examples []
+1364 1438486 454.287 [22.04, 178.083, 194.023, 60.131] {} 35.171
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(424254, 'Safepoint "Cleanup", Time since last: 1512973908 ns, Reaching safepoint: 4901 ns, Cleanup: 69691 ns, At safepoint: 930 ns, Leaving safepoint: 1440 ns, Total: 76962 ns'), (1424466, 'Safepoint "Cleanup", Time since last: 1000134991 ns, Reaching safepoint: 30680 ns, Cleanup: 44381 ns, At safepoint: 1380 ns, Leaving safepoint: 1080 ns, Total: 77521 ns')]
+vm warm count id start_ns rtt tx dispatch echo rx off local_median_rtt
+high 300 510 210 224606605 217827 19380 114317 35200 48920 37149 177793
+high 300 512 212 227235604 273494 17470 127128 73592 55294 30060 179943
+high 300 1024 724 769453768 237640 17670 125122 44611 50217 32696 183093
+sched_switch 4774 anchor_drift_ns 5
+run high-400 idle n=1883 p50=165.183µs p99=299.485µs max=430.668µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1264 1321873 430.668 [7.05, 262.265, 115.412, 45.941] {} 39.653
+echo_worker_class_loads 0 examples []
+386 407351 411.997 [20.74, 299.021, 37.231, 55.005] {} 260.839
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(436425, 'Safepoint "Cleanup", Time since last: 1568345293 ns, Reaching safepoint: 6040 ns, Cleanup: 66971 ns, At safepoint: 1550 ns, Leaving safepoint: 1110 ns, Total: 75671 ns'), (1436605, 'Safepoint "Cleanup", Time since last: 1000132792 ns, Reaching safepoint: 4800 ns, Cleanup: 39860 ns, At safepoint: 1210 ns, Leaving safepoint: 1201 ns, Total: 47071 ns')]
+vm warm count id start_ns rtt tx dispatch echo rx off local_median_rtt
+high 400 510 110 115519130 173903 25000 66062 34380 48451 29941 187943
+high 400 512 112 117074442 206227 21160 54585 75841 54641 0 187943
+high 400 1024 624 660884064 186113 18980 38481 85131 43511 0 175243
+sched_switch 4582 anchor_drift_ns -10
+run int-300 idle n=1876 p50=190.863µs p99=287.301µs max=433.688µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+318 339521 433.688 [22.141, 246.98, 105.552, 59.005] {} 156.91
+echo_worker_class_loads 0 examples []
+119 125993 406.381 [242.014, 68.955, 38.03, 57.372] {} 29.166
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] []
+vm warm count id start_ns rtt tx dispatch echo rx off local_median_rtt
+int 300 510 210 225610209 180403 21661 74221 37130 47391 30681 184793
+int 300 512 212 227111784 193554 20921 86031 35110 51472 29846 184793
+int 300 1024 724 770082812 188893 17621 73242 47010 51010 27118 184500
+sched_switch 4332 anchor_drift_ns 0
+run int-200 idle n=1857 p50=189.433µs p99=371.906µs max=810.373µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1589 1714827 810.373 [89.741, 575.375, 71.532, 73.725] {} 260.024
+echo_worker_class_loads 0 examples []
+1605 1732450 768.303 [20.55, 448.814, 254.814, 44.115] {} 212.164
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] []
+vm warm count id start_ns rtt tx dispatch echo rx off local_median_rtt
+int 200 510 310 337064270 210110 20891 95532 39340 54327 29365 196453
+int 200 512 312 339693814 207123 21810 76602 45661 63030 29902 193864
+int 200 1024 824 891586771 195593 22540 81840 38951 52252 32215 185949
+sched_switch 4556 anchor_drift_ns -5
+run default-300 idle n=1866 p50=148.442µs p99=269.545µs max=651.371µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+212 217749 651.371 [18.491, 435.997, 150.352, 46.521] {} 41.793
+echo_worker_class_loads 0 examples []
+367 376786 471.782 [23.57, 365.401, 30.52, 52.281] {} 346.097
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(447057, 'Safepoint "Cleanup", Time since last: 1499819097 ns, Reaching safepoint: 21750 ns, Cleanup: 108112 ns, At safepoint: 1500 ns, Leaving safepoint: 1280 ns, Total: 132642 ns'), (1447243, 'Safepoint "Cleanup", Time since last: 1000120075 ns, Reaching safepoint: 6140 ns, Cleanup: 56891 ns, At safepoint: 1520 ns, Leaving safepoint: 1410 ns, Total: 65961 ns')]
+vm warm count id start_ns rtt tx dispatch echo rx off local_median_rtt
+default 300 510 210 215103520 184974 22701 76371 34410 51492 29377 169738
+default 300 512 212 217749314 651371 18491 435997 150352 46521 41793 169553
+default 300 1024 724 750931413 419397 20911 55331 293635 49520 40274 143704
+sched_switch 4758 anchor_drift_ns 0
+run int-400 idle n=1865 p50=183.573µs p99=271.318µs max=769.013µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+858 919550 769.013 [19.38, 64.26, 642.951, 42.412] {} 25.251
+echo_worker_class_loads 0 examples []
+478 512547 422.857 [32.091, 185.183, 137.922, 67.651] {} 31.397
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] []
+vm warm count id start_ns rtt tx dispatch echo rx off local_median_rtt
+int 400 510 110 116870631 197033 22170 88371 35931 50561 43881 180283
+int 400 512 112 118384356 185323 19370 78082 40030 47841 29956 180283
+int 400 1024 624 670324871 169732 17430 69830 33581 48891 27381 180523
+sched_switch 4436 anchor_drift_ns 0
+run freq-200 idle n=1882 p50=179.78µs p99=402.437µs max=4.869562ms
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+853 908930 4869.562 [21.831, 4701.488, 81.992, 64.251] {} 0.0
+echo_worker_class_loads 0 examples []
+824 878876 832.314 [24.04, 463.508, 287.165, 57.591] {} 30.808
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(414037, 'Safepoint "Cleanup", Time since last: 1515972152 ns, Reaching safepoint: 31060 ns, Cleanup: 72212 ns, At safepoint: 1550 ns, Leaving safepoint: 1160 ns, Total: 105982 ns'), (1414221, 'Safepoint "Cleanup", Time since last: 1000122451 ns, Reaching safepoint: 5150 ns, Cleanup: 39291 ns, At safepoint: 1240 ns, Leaving safepoint: 15620 ns, Total: 61301 ns')]
+vm warm count id start_ns rtt tx dispatch echo rx off local_median_rtt
+freq 200 510 310 323589376 267044 20690 156573 45611 44150 27208 218797
+freq 200 512 312 326409193 814684 23460 283465 449158 58591 32621 218797
+freq 200 1024 824 878876426 832314 24040 463508 287165 57591 30808 237211
+sched_switch 4190 anchor_drift_ns -10
+run default-100 idle n=1856 p50=151.503µs p99=285.86µs max=800.233µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+924 977371 800.233 [20.9, 47.02, 688.252, 44.061] {} 30.505
+echo_worker_class_loads 0 examples []
+1516 1621666 670.152 [108.712, 475.588, 30.101, 55.751] {} 448.068
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(338406, 'Safepoint "Cleanup", Time since last: 1672886133 ns, Reaching safepoint: 4940 ns, Cleanup: 102962 ns, At safepoint: 1650 ns, Leaving safepoint: 1110 ns, Total: 110662 ns'), (1338710, 'Safepoint "Cleanup", Time since last: 1000140133 ns, Reaching safepoint: 93992 ns, Cleanup: 52151 ns, At safepoint: 1850 ns, Leaving safepoint: 15760 ns, Total: 163753 ns')]
+vm warm count id start_ns rtt tx dispatch echo rx off local_median_rtt
+default 100 510 410 428174065 205743 18820 58030 82831 46062 31747 161578
+default 100 512 412 430868340 592409 19970 435107 91491 45831 61322 161578
+default 100 1024 924 977371227 800233 20900 47020 688252 44061 30505 149672

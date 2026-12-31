@@ -69,14 +69,14 @@ def switches(tid, spans):
         inst.rmdir()
 
 
-def run(d, mode, run_id, output):
+def run(d, mode, run_id, output, jvm=()):
     assert os.stat('/proc/self/ns/net').st_ino != os.stat('/proc/1/ns/net').st_ino
     env = dict(os.environ, TRIAL='idle' if mode == 'idle' else '03-'+mode[0],
                MEASURE_RTT='1', LAB_TIMELINE=str(d), LAB_RCVBUF='8192',
                LAB_SEPARATE=str(int(mode.endswith('2'))), LAB_QUIET=str(int(mode.endswith('q'))),
                LAB_PRELINK=str(int(mode.endswith('w'))))
     log, stats = d/'log', d/'stats'
-    server = sp.Popen(['java','-Xmx128m','-XX:MaxDirectMemorySize=128m',
+    server = sp.Popen(['java',*jvm,'-Xmx128m','-XX:MaxDirectMemorySize=128m',
                        '-Djava.net.preferIPv4Stack=true',
                        f'-Xlog:gc,safepoint,class+load=info:file={d}/vm:timenanos,tid,tags',
                        '-cp','server/build/install/server/lib/*','lab.server.Pressure'],
@@ -89,7 +89,7 @@ def run(d, mode, run_id, output):
                       for key in ('echo','bulk'))
         assert (echo != bulk) == mode.endswith('2')
         assert Path(f'/proc/{server.pid}/task/{echo}/comm').read_text().strip() == 'rtEcho'+str(echo)
-        cap = sp.Popen(['tcpdump','--immediate-mode','-B','4096','-i','lo','-nn','-tt','-K','--time-stamp-precision=nano',
+        cap = sp.Popen(['tcpdump','--immediate-mode','-s','128','-B','4096','-i','lo','-nn','-tt','-K','--time-stamp-precision=nano',
                         'tcp port 9002'], stdout=(d/'packets').open('w'), stderr=stats.open('w'))
         wait_for(stats, 'listening on', cap)
         with switches(echo, off) as offset:
@@ -128,9 +128,10 @@ def report(d, echo, bulk, off, mode, run_id, output, offset):
         names += ['schedule','format','output']
     samples = []
     ti = oi = 0
-    origin = ping[300][0]
+    warm = int(os.getenv('LAB_WARM', '300'))
+    origin = ping[warm][0]
     with open(output, 'a') as f:
-        for i in range(300,len(ping)):
+        for i in range(warm,len(ping)):
             a,b,rtt = ping[i]
             (req,x),(resp,y) = packets[2*i:2*i+2]
             h = reads[i]
@@ -152,7 +153,7 @@ def report(d, echo, bulk, off, mode, run_id, output, offset):
                 s,e = off[j]
                 away += min(h,e)-max(req,s)
                 j += 1
-            row = [run_id,mode,'split' if mode.endswith('2') else 'shared',i-299,a-origin,rtt,
+            row = [run_id,mode,'split' if mode.endswith('2') else 'shared',i-warm+1,a-origin,rtt,
                    *phases,*overlap.values(),away]
             print(*row,sep=',',file=f)
             samples.append((rtt,i,a,b,phases,overlap,away))
@@ -166,7 +167,7 @@ def report(d, echo, bulk, off, mode, run_id, output, offset):
             print(name,'us',round((e-s)/1000,3),'off_us',round(ns/1000,3),'loads',loads)
         for _,i,a,b,phases,overlap,away in samples[:10]:
             if overlap['format'] or overlap['setup']:
-                print('id',i-299,'dispatch_us',phases[1]/1000,'setup_us',overlap['setup']/1000,
+                print('id',i-warm+1,'dispatch_us',phases[1]/1000,'setup_us',overlap['setup']/1000,
                       'format_us',overlap['format']/1000)
         return
     print('stats [tick,start_us,duration_us]',[(k[5:],(s-origin)//1000,(e-s)//1000)
@@ -177,7 +178,7 @@ def report(d, echo, bulk, off, mode, run_id, output, offset):
             print('stats500 worker_loads',len(loads),'LambdaForm',sum('LambdaForm' in l for l in loads))
     print('id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us')
     for rtt,i,a,b,phases,overlap,away in sorted(samples,reverse=True)[:2]:
-        print(i-299, (a-origin)//1000, round(rtt/1000,3), [round(x/1000,3) for x in phases],
+        print(i-warm+1, (a-origin)//1000, round(rtt/1000,3), [round(x/1000,3) for x in phases],
               {k:round(v/1000,3) for k,v in overlap.items() if v}, round(away/1000,3))
         stamps = [l for t,l in vm if a <= t <= b]
         loads = [l for l in stamps if 'class,load' in l and int(l.split(']')[1][1:]) == echo]
