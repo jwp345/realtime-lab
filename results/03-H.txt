@@ -1,0 +1,84 @@
+5.15.167.4-microsoft-standard-WSL2 SO_RCVBUF request 8192
+cacheline 64 sizeof(sk_buff) 224 sizeof(skb_shared_info) 320
+tcp_adv_win_scale 1
+State    Recv-Q    Send-Q       Local Address:Port        Peer Address:Port     Process
+ESTAB    0         12288            127.0.0.1:9001           127.0.0.1:20003
+skmem:(r0,rb131072,t0,tb16384,f256,w16128,o0,bl0,d0) cubic wscale:0,7 rto:210 backoff:2 rtt:6.053/12.071 mss:4096 pmtu:65535 rcvmss:536 advmss:65483 cwnd:10 bytes_sent:8192 bytes_acked:8192 segs_out:4 segs_in:5 data_segs_out:2 send 54135140bps lastsnd:1020 lastrcv:1060 lastack:750 pacing_rate 108270272bps delivery_rate 537180320bps delivered:3 app_limited busy:1020ms rwnd_limited:1020ms(100.0%) rcv_space:65483 rcv_ssthresh:65483 notsent:12288 minrtt:0.019
+ESTAB    8192      0                127.0.0.1:20003          127.0.0.1:9001
+skmem:(r10752,rb16384,t0,tb2626560,f1536,w0,o0,bl0,d2) cubic wscale:7,0 rto:210 rtt:0.077/0.038 ato:80 mss:32768 pmtu:65535 rcvmss:4096 advmss:65483 cwnd:10 bytes_acked:1 bytes_received:8192 segs_out:5 segs_in:5 data_segs_in:2 send 34044675325bps lastsnd:1060 lastrcv:1020 lastack:1020 pacing_rate 68033246752bps delivered:1 app_limited rcv_rtt:38 rcv_space:8192 rcv_ssthresh:8192 minrtt:0.077
+1798708563253 connected; holding reads
+1798708565255 first read
+1798708565255 bytes read 131072
+1798708563266 sndbuf=8192
+1798708563289 writable=false
+1798708563289 queued done=false
+1798708563291 flush returned done=false
+1798708564098 done=false writable=false pending=131168 progress=20480 remaining=110592
+1798708565257 future success=true
+1798708565257 writable=true
+header port=20003 selected=8192 advertised=8192
+selectwin port=20003 r=0 rb=16384 backlog=1280 mss=536 clamp=8192 sst=8192 wnd=8192 unused=8192 space=15104 free=7552 full=8192 early_zero=0 candidate=7504 predicted=8192
+header port=20003 selected=8192 advertised=8192
+selectwin port=20003 r=5376 rb=16384 backlog=0 mss=4096 clamp=8192 sst=8192 wnd=8192 unused=4096 space=11008 free=5504 full=8192 early_zero=0 candidate=4096 predicted=4096
+header port=20003 selected=4096 advertised=4096
+selectwin port=20003 r=10752 rb=16384 backlog=0 mss=4096 clamp=8192 sst=8192 wnd=4096 unused=0 space=5632 free=2816 full=8192 early_zero=1 candidate=0 predicted=0
+header port=20003 selected=0 advertised=0
+selectwin port=20003 r=10752 rb=16384 backlog=0 mss=4096 clamp=8192 sst=8192 wnd=0 unused=0 space=5632 free=2816 full=8192 early_zero=1 candidate=0 predicted=0
+header port=20003 selected=0 advertised=0
+PASS: calculated and observed windows agree, including zero
+5.15.167.4-microsoft-standard-WSL2 SO_RCVBUF request 4096
+cacheline 64 sizeof(sk_buff) 224 sizeof(skb_shared_info) 320
+tcp_adv_win_scale 1
+State    Recv-Q    Send-Q       Local Address:Port        Peer Address:Port     Process
+ESTAB    0         8192             127.0.0.1:9001           127.0.0.1:20003
+skmem:(r0,rb131072,t0,tb16384,f3072,w13312,o0,bl0,d0) cubic wscale:0,7 rto:210 backoff:2 rtt:6.038/12.049 mss:2048 pmtu:65535 rcvmss:536 advmss:65483 cwnd:10 bytes_sent:4096 bytes_acked:4096 segs_out:4 segs_in:5 data_segs_out:2 send 27134813bps lastsnd:1010 lastrcv:1050 lastack:740 pacing_rate 54269624bps delivery_rate 273066664bps delivered:3 app_limited busy:1010ms rwnd_limited:1010ms(100.0%) rcv_space:65483 rcv_ssthresh:65483 notsent:8192 minrtt:0.014
+ESTAB    4096      0                127.0.0.1:20003          127.0.0.1:9001
+skmem:(r6656,rb8192,t0,tb2626560,f1536,w0,o0,bl0,d2) cubic wscale:7,0 rto:210 rtt:0.032/0.016 ato:80 mss:32768 pmtu:65535 rcvmss:2048 advmss:65483 cwnd:10 bytes_acked:1 bytes_received:4096 segs_out:5 segs_in:5 data_segs_in:2 send 81920000000bps lastsnd:1050 lastrcv:1010 lastack:1010 pacing_rate 163705000000bps delivered:1 app_limited rcv_rtt:34 rcv_space:4096 rcv_ssthresh:4096 minrtt:0.032
+1798708567436 connected; holding reads
+1798708569438 first read
+1798708569438 bytes read 131072
+1798708567449 sndbuf=8192
+1798708567469 writable=false
+1798708567470 queued done=false
+1798708567471 flush returned done=false
+1798708568278 done=false writable=false pending=131168 progress=12288 remaining=118784
+1798708569440 future success=true
+1798708569440 writable=true
+header port=20003 selected=4096 advertised=4096
+selectwin port=20003 r=0 rb=8192 backlog=1280 mss=536 clamp=4096 sst=4096 wnd=4096 unused=4096 space=6912 free=3456 full=4096 early_zero=0 candidate=3216 predicted=4096
+header port=20003 selected=4096 advertised=4096
+selectwin port=20003 r=3328 rb=8192 backlog=0 mss=2048 clamp=4096 sst=4096 wnd=4096 unused=2048 space=4864 free=2432 full=4096 early_zero=0 candidate=2048 predicted=2048
+header port=20003 selected=2048 advertised=2048
+selectwin port=20003 r=6656 rb=8192 backlog=0 mss=2048 clamp=4096 sst=4096 wnd=2048 unused=0 space=1536 free=768 full=4096 early_zero=1 candidate=0 predicted=0
+header port=20003 selected=0 advertised=0
+selectwin port=20003 r=6656 rb=8192 backlog=0 mss=2048 clamp=4096 sst=4096 wnd=0 unused=0 space=1536 free=768 full=4096 early_zero=1 candidate=0 predicted=0
+header port=20003 selected=0 advertised=0
+PASS: calculated and observed windows agree, including zero
+5.15.167.4-microsoft-standard-WSL2 SO_RCVBUF request 16384
+cacheline 64 sizeof(sk_buff) 224 sizeof(skb_shared_info) 320
+tcp_adv_win_scale 1
+State    Recv-Q    Send-Q       Local Address:Port        Peer Address:Port     Process
+ESTAB    0         16384            127.0.0.1:9001           127.0.0.1:20003
+skmem:(r0,rb131072,t0,tb16384,f1536,w18944,o0,bl0,d0) cubic wscale:0,7 rto:210 backoff:2 rtt:5.2/10.373 mss:8192 pmtu:65535 rcvmss:536 advmss:65483 cwnd:10 bytes_sent:16384 bytes_acked:16384 segs_out:4 segs_in:5 data_segs_out:2 send 126030769bps lastsnd:1030 lastrcv:1060 lastack:760 pacing_rate 252031240bps delivery_rate 885621616bps delivered:3 app_limited busy:1030ms rwnd_limited:1030ms(100.0%) rcv_space:65483 rcv_ssthresh:65483 notsent:16384 minrtt:0.014
+ESTAB    16384     0                127.0.0.1:20003          127.0.0.1:9001
+skmem:(r18944,rb32768,t0,tb2626560,f1536,w0,o0,bl0,d2) cubic wscale:7,0 rto:210 rtt:0.03/0.015 ato:80 mss:32768 pmtu:65535 rcvmss:8192 advmss:65483 cwnd:10 bytes_acked:1 bytes_received:16384 segs_out:5 segs_in:5 data_segs_in:2 send 87381333333bps lastsnd:1060 lastrcv:1030 lastack:1030 pacing_rate 174618666664bps delivered:1 app_limited rcv_rtt:36 rcv_space:16384 rcv_ssthresh:16384 minrtt:0.03
+1798708571601 connected; holding reads
+1798708573602 first read
+1798708573603 bytes read 131072
+1798708571614 sndbuf=8192
+1798708571636 writable=false
+1798708571636 queued done=false
+1798708571638 flush returned done=false
+1798708572445 done=false writable=false pending=131168 progress=32768 remaining=98304
+1798708573605 future success=true
+1798708573605 writable=true
+header port=20003 selected=16384 advertised=16384
+selectwin port=20003 r=0 rb=32768 backlog=1280 mss=536 clamp=16384 sst=16384 wnd=16384 unused=16384 space=31488 free=15744 full=16384 early_zero=0 candidate=15544 predicted=16384
+header port=20003 selected=16384 advertised=16384
+selectwin port=20003 r=9472 rb=32768 backlog=0 mss=8192 clamp=16384 sst=16384 wnd=16384 unused=8192 space=23296 free=11648 full=16384 early_zero=0 candidate=8192 predicted=8192
+header port=20003 selected=8192 advertised=8192
+selectwin port=20003 r=18944 rb=32768 backlog=0 mss=8192 clamp=16384 sst=16384 wnd=8192 unused=0 space=13824 free=6912 full=16384 early_zero=1 candidate=0 predicted=0
+header port=20003 selected=0 advertised=0
+selectwin port=20003 r=18944 rb=32768 backlog=0 mss=8192 clamp=16384 sst=16384 wnd=0 unused=0 space=13824 free=6912 full=16384 early_zero=1 candidate=0 predicted=0
+header port=20003 selected=0 advertised=0
+PASS: calculated and observed windows agree, including zero

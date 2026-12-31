@@ -8,6 +8,7 @@ import (
 	"log"
 	"net"
 	"os"
+	"strconv"
 	"syscall"
 	"time"
 )
@@ -27,11 +28,20 @@ func main() {
 }
 
 func transfer(ready chan struct{}) {
+	rcv := 8192
+	if v := os.Getenv("LAB_RCVBUF"); v != "" {
+		var err error
+		rcv, err = strconv.Atoi(v)
+		check(err)
+		if rcv < 4096 || rcv > 16384 {
+			log.Fatal("outside the lab range")
+		}
+	}
 	d := net.Dialer{Timeout: 3 * time.Second, LocalAddr: &net.TCPAddr{IP: net.IPv4(127, 0, 0, 1), Port: 20003},
 		Control: func(_, _ string, c syscall.RawConn) error {
 			var sockErr error
 			err := c.Control(func(fd uintptr) {
-				sockErr = syscall.SetsockoptInt(int(fd), syscall.SOL_SOCKET, syscall.SO_RCVBUF, 8192)
+				sockErr = syscall.SetsockoptInt(int(fd), syscall.SOL_SOCKET, syscall.SO_RCVBUF, rcv)
 			})
 			if err != nil {
 				return err
