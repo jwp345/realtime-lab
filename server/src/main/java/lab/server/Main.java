@@ -14,10 +14,13 @@ public final class Main {
         var boss = new NioEventLoopGroup(1);
         var worker = new NioEventLoopGroup(1);
         try {
-            var server = new ServerBootstrap().group(boss, worker)
+            var bootstrap = new ServerBootstrap().group(boss, worker)
                 .channel(NioServerSocketChannel.class)
-                .childHandler(new Probe(boss.next()))
-                .bind("127.0.0.1", 9000).sync().channel();
+                .childHandler(new Probe(boss.next()));
+            if (args.length == 1) {
+                bootstrap.option(ChannelOption.SO_BACKLOG, Integer.parseInt(args[0]));
+            }
+            var server = bootstrap.bind("127.0.0.1", 9000).sync().channel();
             System.out.println("READY 127.0.0.1:9000");
             server.closeFuture().sync();
         } finally {

@@ -1,0 +1,49 @@
+READY 127.0.0.1:9000
+5.15.167.4-microsoft-standard-WSL2
+tcp_abort_on_overflow=0
+TcpExtListenOverflows 0
+TcpExtListenDrops 0
+t=0.000001s boss pause acknowledged
+t=0.001496s 11 filler connections
+t=0.001625s listener and probe (state, Recv-Q, Send-Q, local, peer)
+LISTEN      11          10               127.0.0.1:9000           0.0.0.0:*
+t=2.001035s listener and probe (state, Recv-Q, Send-Q, local, peer)
+LISTEN      11          10               127.0.0.1:9000           0.0.0.0:*
+SYN-SENT    0          1              127.0.0.1:20002         127.0.0.1:9000
+t=8.003062s listener and probe (state, Recv-Q, Send-Q, local, peer)
+LISTEN      11          10               127.0.0.1:9000           0.0.0.0:*
+SYN-SENT    0          1              127.0.0.1:20002         127.0.0.1:9000
+t=11.002168s listener and probe (state, Recv-Q, Send-Q, local, peer)
+LISTEN      0           10               127.0.0.1:9000           0.0.0.0:*
+SYN-SENT    0          1              127.0.0.1:20002         127.0.0.1:9000
+t=15.508885s connect returned after 15.503930287s
+t=15.509326s write returned (1 byte)
+t=15.510253s echo verified
+t=15.510405s listener and probe (state, Recv-Q, Send-Q, local, peer)
+LISTEN      0           10               127.0.0.1:9000           0.0.0.0:*
+ESTAB     0          0              127.0.0.1:20002         127.0.0.1:9000
+ESTAB     0          0              127.0.0.1:9000          127.0.0.1:20002
+TcpExtListenOverflows 4
+TcpExtListenDrops 4
+Boss task: 10008 ms
+Worker active: /127.0.0.1:20002
+ 00:00:00.000000 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [S], seq 1450253935, win 65495, options [mss 65495,sackOK,TS val 2444052748 ecr 0,nop,wscale 7], length 0
+ 00:00:01.023698 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [S], seq 1450253935, win 65495, options [mss 65495,sackOK,TS val 2444053772 ecr 0,nop,wscale 7], length 0
+ 00:00:03.103674 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [S], seq 1450253935, win 65495, options [mss 65495,sackOK,TS val 2444055852 ecr 0,nop,wscale 7], length 0
+ 00:00:07.183698 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [S], seq 1450253935, win 65495, options [mss 65495,sackOK,TS val 2444059932 ecr 0,nop,wscale 7], length 0
+ 00:00:15.503709 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [S], seq 1450253935, win 65495, options [mss 65495,sackOK,TS val 2444068252 ecr 0,nop,wscale 7], length 0
+ 00:00:15.503743 IP 127.0.0.1.9000 > 127.0.0.1.20002: Flags [S.], seq 2070552600, ack 1450253936, win 65483, options [mss 65495,sackOK,TS val 2444068252 ecr 2444068252,nop,wscale 7], length 0
+ 00:00:15.503790 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [.], ack 1, win 512, options [nop,nop,TS val 2444068252 ecr 2444068252], length 0
+ 00:00:15.504320 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [P.], seq 1:2, ack 1, win 512, options [nop,nop,TS val 2444068252 ecr 2444068252], length 1
+ 00:00:15.504329 IP 127.0.0.1.9000 > 127.0.0.1.20002: Flags [.], ack 2, win 512, options [nop,nop,TS val 2444068252 ecr 2444068252], length 0
+ 00:00:15.505203 IP 127.0.0.1.9000 > 127.0.0.1.20002: Flags [P.], seq 1:2, ack 2, win 512, options [nop,nop,TS val 2444068253 ecr 2444068252], length 1
+ 00:00:15.505228 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [.], ack 2, win 512, options [nop,nop,TS val 2444068253 ecr 2444068253], length 0
+ 00:00:15.509477 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [F.], seq 2, ack 2, win 512, options [nop,nop,TS val 2444068257 ecr 2444068253], length 0
+ 00:00:15.509927 IP 127.0.0.1.9000 > 127.0.0.1.20002: Flags [F.], seq 2, ack 3, win 512, options [nop,nop,TS val 2444068258 ecr 2444068257], length 0
+ 00:00:15.509937 IP 127.0.0.1.20002 > 127.0.0.1.9000: Flags [.], ack 3, win 512, options [nop,nop,TS val 2444068258 ecr 2444068258], length 0
+
+tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
+listening on lo, link-type EN10MB (Ethernet), capture size 262144 bytes
+14 packets captured
+28 packets received by filter
+0 packets dropped by kernel

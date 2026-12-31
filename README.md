@@ -2,6 +2,31 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 실험 02-A — 큐가 이미 꽉 찼을 때의 SYN
+
+**가설** · 신규 SYN에 응답이 없으면 클라이언트는 연결을 완료하지 못하고 재전송을 기다린다.
+
+Boss를 10초 중단하고 11개 연결로 대기열을 채운 다음, 포트 20002에서 별도 연결을 시도했다. WSL2 Linux 5.15.167.4에서 SO_BACKLOG=10일 때 실제 LISTEN Recv-Q는 11이었다. 이 커널의 [포화 검사](https://github.com/torvalds/linux/blob/v5.15/include/net/sock.h#L900)는 현재 길이가 한도를 초과했는지 비교한다. 다른 환경에서도 같은 개수라고 가정하지 말고 ss로 확인한다.
+
+| 최초 SYN 이후 | [패킷과 소켓 기록](results/02-A.txt) |
+|---|---|
+| 0 / 1.024 / 3.104 / 7.184초 | 같은 SYN을 보냈지만 SYN+ACK가 없었다. ListenOverflows와 ListenDrops는 실험 전체에서 각각 4 증가했다. |
+| 약 11초 | 대기열은 0으로 비었지만 클라이언트는 여전히 SYN-SENT였다. |
+| 15.504초 | 다섯 번째 SYN에 첫 SYN+ACK가 왔다. 연결이 완료되고 1바이트 에코를 확인했다. |
+
+**결론** · Boss 복구와 클라이언트가 복구를 확인하는 시점 사이에 약 5.5초 차이가 있었다. 이 연결은 다음 SYN을 보내야 진행됐다. [Linux의 신규 SYN 처리 경로](https://github.com/torvalds/linux/blob/v5.15/net/ipv4/tcp_input.c#L6397)와 일치한다. 단일 실행이므로 재전송 시각은 예시다.
+
+### 02-A 재현
+
+Linux에서 iproute2, tcpdump, unshare와 네트워크 네임스페이스 생성 권한이 필요하다. JDK 21과 Go로 빌드한 뒤 실험만 관리자 권한으로 실행한다. 스크립트는 새 네임스페이스에서 루프백만 활성화한다. Go의 t는 Boss 중단 확인부터, tcpdump는 최초 SYN부터 측정한다.
+
+```bash
+./gradlew :server:test :server:installDist
+mkdir -p bin
+(cd loadgen && go build -o ../bin/queue ./cmd/queue)
+sudo bash queue.sh
+```
+
 ## 실험 01 — Boss가 10초간 멈춰도 TCP 연결은 성공할까?
 
 WSL2 Linux 5.15의 루프백에서 Boss와 Worker를 각 1개씩 분리했다. 기존 연결로 제어 바이트를 보내면 Boss가 작업 시작 신호를 기존 Worker에 전달하고 0초 또는 10초 동안 대기한다. Go 클라이언트는 신호를 받은 직후 새 연결을 열고 1바이트를 보낸다. 모든 신규 연결 시간은 Dial 시작부터 측정했다.
