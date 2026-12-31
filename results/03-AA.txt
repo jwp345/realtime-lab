@@ -1,0 +1,201 @@
+entries 44986 44986 drift 0
+entries 81439 81439 drift 0
+sched_switch 5184 anchor_drift_ns 0
+run orig-1 D2 n=1807 p50=152.152µs p99=275.974µs max=656.422µs
+stats [tick,start_us,duration_us] [('500', 514403, 6614), ('1000', 1014116, 44), ('1500', 1513948, 42)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+207 216306 656.422 [22.25, 136.393, 442.337, 55.432] {'tick': 3.94} 55.107
+echo_worker_class_loads 0 examples []
+468 501000 496.558 [21.06, 391.556, 29.541, 54.391] {'tick': 0.87} 111.441
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(1015149, 'Safepoint "Cleanup", Time since last: 1343804254 ns, Reaching safepoint: 4690 ns, Cleanup: 92062 ns, At safepoint: 1110 ns, Leaving safepoint: 16330 ns, Total: 114192 ns')]
+calls 2107 2108 6015 wakes 27142
+orig-1 n 1807 rx_median 52891 ge800 0 matched_wake 1804
+peak orig-1 471 261341 190318 -34911 187089 190089 229 1 -56911 171089 1 165089 168089
+peak orig-1 1702 247780 161009 -49065 37935 39935 121074 1 -67065 31935 1 26935 28935
+peak orig-1 1199 237244 153287 -43767 150233 152233 1054 1 -69767 134233 1 116233 118233
+entries 45324 45324 drift 0
+entries 81374 81374 drift 0
+sched_switch 5224 anchor_drift_ns 5
+run reuse-1 D2 n=1831 p50=150.423µs p99=270.851µs max=429.667µs
+stats [tick,start_us,duration_us] [('500', 514693, 5984), ('1000', 1013897, 44), ('1500', 1514190, 41)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+212 225483 429.667 [18.76, 335.915, 28.971, 46.021] {} 52.894
+echo_worker_class_loads 0 examples []
+207 220774 417.572 [18.07, 196.243, 157.603, 45.646] {} 58.212
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(683857, 'Safepoint "Cleanup", Time since last: 1000133630 ns, Reaching safepoint: 4241 ns, Cleanup: 90521 ns, At safepoint: 890 ns, Leaving safepoint: 1150 ns, Total: 96802 ns'), (1684034, 'Safepoint "Cleanup", Time since last: 1000131090 ns, Reaching safepoint: 4970 ns, Cleanup: 39261 ns, At safepoint: 1170 ns, Leaving safepoint: 1310 ns, Total: 46711 ns')]
+calls 2131 2132 6088 wakes 27120
+reuse-1 n 1831 rx_median 51721 ge800 0 matched_wake 1829
+peak reuse-1 1400 346812 259141 -46278 255722 258722 419 1 -77278 27722 1 22722 25722
+peak reuse-1 183 317352 196070 -68605 192395 195395 675 1 -107605 172395 1 165395 168395
+peak reuse-1 1603 240890 168789 -36851 166149 168149 640 1 -63851 40149 1 20149 38149
+entries 26028 26028 drift 5
+entries 68194 68194 drift 5
+sched_switch 5256 anchor_drift_ns -5
+run idle-1 idle n=1874 p50=152.968µs p99=272.978µs max=780.943µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+212 226777 780.943 [42.74, 460.327, 195.024, 82.842] {} 78.526
+echo_worker_class_loads 0 examples []
+32 32939 552.03 [24.221, 423.456, 43.951, 60.382] {} 30.321
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(566002, 'Safepoint "Cleanup", Time since last: 1000281317 ns, Reaching safepoint: 4500 ns, Cleanup: 58441 ns, At safepoint: 1230 ns, Leaving safepoint: 1440 ns, Total: 65611 ns'), (1566186, 'Safepoint "Cleanup", Time since last: 1000128940 ns, Reaching safepoint: 4920 ns, Cleanup: 47401 ns, At safepoint: 1120 ns, Leaving safepoint: 1100 ns, Total: 54541 ns')]
+calls 2174 2175 2179 wakes 22730
+idle-1 n 1874 rx_median 52555.5 ge800 0 matched_wake 1874
+peak idle-1 1500 268561 168019 -56516 165484 167484 535 1 -86516 148484 1 142484 146484
+peak idle-1 675 243170 154689 -51889 151111 154111 578 1 -75889 132111 1 124111 129111
+peak idle-1 903 262070 146658 -66516 142484 145484 1174 1 -95516 39484 1 32484 37484
+entries 44982 44982 drift 5
+entries 80484 80484 drift 5
+sched_switch 5128 anchor_drift_ns 5
+run nogc-1 D2 n=1805 p50=158.212µs p99=337.115µs max=6.781014ms
+stats [tick,start_us,duration_us] [('500', 519184, 10049), ('1000', 1018913, 40), ('1500', 1518379, 40)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+107 116973 6781.014 [18.77, 6535.72, 127.322, 99.192] {'tick': 14.791} 3402.955
+echo_worker_class_loads 3 examples ['io.netty.util.ResourceLeakDetector$DefaultResourceLeak', 'io.netty.util.ResourceLeakDetector$TraceRecord', 'io.netty.util.ResourceLeakDetector$TraceRecord$1']
+1 0 2257.133 [1923.842, 136.322, 89.792, 107.177] {'setup': 136.322} 35.692
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(1020342, 'Safepoint "Cleanup", Time since last: 1376226882 ns, Reaching safepoint: 17531 ns, Cleanup: 112762 ns, At safepoint: 13850 ns, Leaving safepoint: 1040 ns, Total: 145183 ns')]
+calls 2105 2106 6026 wakes 26827
+nogc-1 n 1805 rx_median 54899 ge800 0 matched_wake 1804
+peak nogc-1 783 347036 249619 -63435 246565 248565 1054 1 -79435 243565 1 24565 28565
+peak nogc-1 253 352346 205193 -100696 187304 202304 2889 1 -130696 124304 1 103304 112304
+peak nogc-1 1129 245684 159246 -42263 155737 158737 509 1 -76263 136737 1 22737 24737
+entries 46472 46472 drift -10
+entries 84293 84293 drift -10
+sched_switch 5384 anchor_drift_ns 5
+run nogc-2 D2 n=1912 p50=155.283µs p99=293.761µs max=530.369µs
+stats [tick,start_us,duration_us] [('500', 517078, 6699), ('1000', 1017519, 83), ('1500', 1517010, 39)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+207 214298 530.369 [18.71, 251.835, 205.253, 54.571] {} 57.541
+echo_worker_class_loads 0 examples []
+468 484845 456.727 [22.65, 355.716, 28.34, 50.021] {} 70.448
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(1018640, 'Safepoint "Cleanup", Time since last: 1427820031 ns, Reaching safepoint: 3830 ns, Cleanup: 104642 ns, At safepoint: 1090 ns, Leaving safepoint: 16720 ns, Total: 126282 ns')]
+calls 2212 2213 6153 wakes 28093
+nogc-2 n 1912 rx_median 54203.0 ge800 0 matched_wake 1908
+peak nogc-2 1292 378312 300241 -44171 295829 299829 412 1 -39171 31829 1 24829 29829
+peak nogc-2 717 390202 299461 -54977 296023 299023 438 1 -83977 272023 1 264023 269023
+peak nogc-2 1021 365613 275161 -55670 271330 274330 831 1 -79670 30330 1 25330 28330
+entries 25952 25952 drift -5
+entries 66613 66613 drift -5
+sched_switch 5192 anchor_drift_ns -10
+run idle-2 idle n=1865 p50=162.962µs p99=383.223µs max=8.048914ms
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+248 269646 8048.914 [25.901, 7788.189, 113.682, 121.142] {} 3956.165
+echo_worker_class_loads 3 examples ['io.netty.util.ResourceLeakDetector$DefaultResourceLeak', 'io.netty.util.ResourceLeakDetector$TraceRecord', 'io.netty.util.ResourceLeakDetector$TraceRecord$1']
+481 535612 950.186 [29.981, 63.761, 799.983, 56.461] {} 33.535
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(464096, 'Safepoint "Cleanup", Time since last: 1000160978 ns, Reaching safepoint: 5730 ns, Cleanup: 70152 ns, At safepoint: 2040 ns, Leaving safepoint: 2810 ns, Total: 80732 ns'), (1464374, 'Safepoint "Cleanup", Time since last: 1000212569 ns, Reaching safepoint: 21700 ns, Cleanup: 54501 ns, At safepoint: 840 ns, Leaving safepoint: 1170 ns, Total: 78211 ns')]
+calls 2165 2166 2178 wakes 22199
+idle-2 n 1865 rx_median 55387 ge800 0 matched_wake 1861
+peak idle-2 1593 502138 413863 407481 410481 413481 382 1 -73519 32481 0 26481 30481
+peak idle-2 1748 383223 290231 -48967 286033 289033 1198 1 -81967 84033 1 78033 82033
+peak idle-2 1411 342461 251960 -55944 248056 251056 904 1 -74944 228056 1 28056 225056
+entries 45238 45238 drift 0
+entries 80852 80852 drift 0
+sched_switch 5188 anchor_drift_ns 0
+run reuse-2 D2 n=1819 p50=154.192µs p99=314.231µs max=582.061µs
+stats [tick,start_us,duration_us] [('500', 519630, 9971), ('1000', 1019885, 39), ('1500', 1519771, 69)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+85 91966 582.061 [28.14, 118.693, 373.226, 62.002] {} 36.546
+echo_worker_class_loads 0 examples []
+752 817202 531.163 [216.464, 194.267, 70.881, 49.551] {} 46.56
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(579920, 'Safepoint "Cleanup", Time since last: 1000248467 ns, Reaching safepoint: 25301 ns, Cleanup: 118302 ns, At safepoint: 1890 ns, Leaving safepoint: 1450 ns, Total: 146943 ns'), (1580178, 'Safepoint "Cleanup", Time since last: 1000178932 ns, Reaching safepoint: 21760 ns, Cleanup: 55671 ns, At safepoint: 1890 ns, Leaving safepoint: 1190 ns, Total: 80511 ns')]
+calls 2119 2120 6060 wakes 26945
+reuse-2 n 1819 rx_median 53400 ge800 0 matched_wake 1817
+peak reuse-2 316 307325 159203 -102517 155483 158483 720 1 -132517 137483 1 130483 133483
+peak reuse-2 658 274260 151688 -58738 148262 151262 426 1 -81738 131262 1 113262 129262
+peak reuse-2 416 273271 150628 -77599 147401 149401 1227 1 -101599 32401 1 27401 29401
+entries 45182 45182 drift 5
+entries 81019 81019 drift 5
+sched_switch 5212 anchor_drift_ns 0
+run orig-2 D2 n=1828 p50=155.948µs p99=325.425µs max=1.61167ms
+stats [tick,start_us,duration_us] [('500', 516610, 9404), ('1000', 1016212, 193), ('1500', 1516360, 39)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+203 212606 1611.67 [167.213, 1318.726, 71.121, 54.6] {'tick': 2.87} 1253.246
+echo_worker_class_loads 0 examples []
+1369 1485724 1061.037 [905.435, 60.381, 44.41, 50.811] {} 39.984
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(1017928, 'Safepoint "Cleanup", Time since last: 1319322727 ns, Reaching safepoint: 17570 ns, Cleanup: 102062 ns, At safepoint: 14300 ns, Leaving safepoint: 1310 ns, Total: 135242 ns')]
+calls 2128 2129 6071 wakes 27000
+orig-2 n 1828 rx_median 53619.0 ge800 0 matched_wake 1828
+peak orig-2 284 387073 275051 -66065 271935 273935 1116 1 -96065 250935 1 244935 246935
+peak orig-2 1682 356783 255270 -51765 252235 254235 1035 1 -89765 232235 1 225235 229235
+peak orig-2 1236 354502 210150 -101127 53873 208873 1277 1 -132127 33873 1 27873 29873
+entries 45224 45224 drift 0
+entries 81141 81141 drift 0
+sched_switch 5180 anchor_drift_ns 10
+run orig-3 D2 n=1821 p50=154.572µs p99=308.006µs max=541.523µs
+stats [tick,start_us,duration_us] [('500', 515871, 8734), ('1000', 1015030, 169), ('1500', 1515771, 39)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+333 351282 541.523 [22.43, 435.062, 27.49, 56.531] {} 24.734
+echo_worker_class_loads 0 examples []
+468 493045 485.668 [20.491, 386.516, 25.631, 53.01] {} 123.09
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(1017070, 'Safepoint "Cleanup", Time since last: 1359805651 ns, Reaching safepoint: 4750 ns, Cleanup: 197854 ns, At safepoint: 18910 ns, Leaving safepoint: 1940 ns, Total: 223454 ns')]
+calls 2121 2122 6072 wakes 27043
+orig-3 n 1821 rx_median 53310 ge800 0 matched_wake 1817
+peak orig-3 338 423247 251239 -135624 247376 250376 863 1 -159624 227376 1 220376 225376
+peak orig-3 654 255001 154639 -56930 152070 154070 569 1 -56930 135070 1 129070 132070
+peak orig-3 406 263140 151468 -70216 148784 150784 684 1 -97216 130784 1 28784 30784
+entries 26388 26388 drift 0
+entries 67835 67835 drift 0
+sched_switch 5356 anchor_drift_ns 0
+run idle-3 idle n=1907 p50=157.232µs p99=277.695µs max=911.05µs
+stats [tick,start_us,duration_us] []
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+212 221424 911.05 [22.24, 401.901, 437.658, 49.251] {} 30.12
+echo_worker_class_loads 0 examples []
+1156 1204224 418.287 [24.0, 179.869, 154.643, 59.775] {} 36.102
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(654816, 'Safepoint "Cleanup", Time since last: 1000200034 ns, Reaching safepoint: 7130 ns, Cleanup: 86741 ns, At safepoint: 1400 ns, Leaving safepoint: 1790 ns, Total: 97061 ns'), (1654987, 'Safepoint "Cleanup", Time since last: 1000117947 ns, Reaching safepoint: 4460 ns, Cleanup: 47061 ns, At safepoint: 990 ns, Leaving safepoint: 1310 ns, Total: 53821 ns')]
+calls 2207 2208 2211 wakes 22606
+idle-3 n 1907 rx_median 54027 ge800 0 matched_wake 1907
+peak idle-3 672 413313 282510 -70120 278880 281880 630 1 -118120 258880 1 253880 256880
+peak idle-3 999 327091 207450 -61838 203162 206162 1288 1 -101838 180162 1 172162 177162
+peak idle-3 914 263394 180717 -47542 177458 180458 259 1 -74542 160458 1 155458 158458
+entries 45094 45094 drift 5
+entries 81500 81500 drift 5
+sched_switch 5176 anchor_drift_ns 0
+run nogc-3 D2 n=1815 p50=150.123µs p99=290.122µs max=445.278µs
+stats [tick,start_us,duration_us] [('500', 517709, 6226), ('1000', 1018000, 41), ('1500', 1517318, 38)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+1328 1462407 445.278 [22.57, 326.916, 37.84, 57.932] {} 72.868
+echo_worker_class_loads 0 examples []
+1323 1456724 400.311 [26.201, 264.328, 47.381, 62.401] {} 91.648
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(1018760, 'Safepoint "Cleanup", Time since last: 1321905909 ns, Reaching safepoint: 4260 ns, Cleanup: 93641 ns, At safepoint: 1280 ns, Leaving safepoint: 1240 ns, Total: 100421 ns')]
+calls 2115 2116 6056 wakes 27160
+nogc-3 n 1815 rx_median 51991 ge800 0 matched_wake 1814
+peak nogc-3 715 366146 266248 -52785 263215 265215 1033 1 -84785 244215 1 24215 26215
+peak nogc-3 396 375523 265881 -58574 262426 265426 455 1 -93574 242426 1 236426 239426
+peak nogc-3 1725 332631 228120 -69369 223631 226631 1489 1 -92369 36631 1 28631 31631
+entries 44820 44820 drift 0
+entries 81094 81094 drift 0
+sched_switch 5168 anchor_drift_ns -15
+run reuse-3 D2 n=1798 p50=154.762µs p99=261.258µs max=687.062µs
+stats [tick,start_us,duration_us] [('500', 515276, 6153), ('1000', 1014472, 50), ('1500', 1514462, 44)]
+stats500 worker_loads 29 LambdaForm 28
+id start_us rtt_us [tx dispatch echo rx]us bulk_overlap_us off_cpu_us
+335 357103 687.062 [26.171, 62.577, 543.299, 55.015] {} 32.867
+echo_worker_class_loads 0 examples []
+212 224285 460.969 [22.181, 335.726, 51.681, 51.381] {'tick': 2.59} 32.307
+echo_worker_class_loads 0 examples []
+vm events [end_us,event] [(632347, 'Safepoint "Cleanup", Time since last: 1000174803 ns, Reaching safepoint: 3840 ns, Cleanup: 104382 ns, At safepoint: 890 ns, Leaving safepoint: 1130 ns, Total: 110242 ns'), (1632508, 'Safepoint "Cleanup", Time since last: 1000114790 ns, Reaching safepoint: 4841 ns, Cleanup: 39490 ns, At safepoint: 1080 ns, Leaving safepoint: 1210 ns, Total: 46621 ns')]
+calls 2098 2099 6009 wakes 27026
+reuse-3 n 1798 rx_median 53834.0 ge800 0 matched_wake 1797
+peak reuse-3 1687 275491 184929 -54881 181119 184119 810 1 -68881 161119 1 155119 158119
+peak reuse-3 1784 262080 157039 -57897 153103 156103 936 1 -90897 132103 1 126103 129103
+peak reuse-3 28 291580 147868 -106391 144609 146609 1259 1 -134391 75609 1 70609 72609

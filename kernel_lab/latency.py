@@ -69,7 +69,7 @@ def switches(tid, spans):
         inst.rmdir()
 
 
-def run(d, mode, run_id, output, jvm=(), observer=None):
+def run(d, mode, run_id, output, jvm=(), observer=None, replay=None):
     assert os.stat('/proc/self/ns/net').st_ino != os.stat('/proc/1/ns/net').st_ino
     env = dict(os.environ, TRIAL='idle' if mode == 'idle' else '03-'+mode[0],
                MEASURE_RTT='1', LAB_TIMELINE=str(d), LAB_RCVBUF='8192',
@@ -79,7 +79,7 @@ def run(d, mode, run_id, output, jvm=(), observer=None):
     server = sp.Popen(['java',*jvm,'-Xmx128m','-XX:MaxDirectMemorySize=128m',
                        '-Djava.net.preferIPv4Stack=true',
                        f'-Xlog:gc,safepoint,class+load=info:file={d}/vm:timenanos,tid,tags',
-                       '-cp','server/build/install/server/lib/*','lab.server.Pressure'],
+                       '-cp',('bin/replay:' if replay else '')+'server/build/install/server/lib/*','lab.server.Pressure'],
                       stdout=log.open('w'), stderr=sp.STDOUT, env=env)
     cap = None
     off = []
@@ -94,7 +94,9 @@ def run(d, mode, run_id, output, jvm=(), observer=None):
         wait_for(stats, 'listening on', cap)
         monitor = observer(echo, off) if observer else switches(echo, off)
         with monitor as offset:
-            if os.getenv('LAB_POLL') == '1':
+            if replay:
+                client = replay(env)
+            elif os.getenv('LAB_POLL') == '1':
                 with (d/'poll').open('w') as stream:
                     client = sp.check_output(['bin/poll'], env=env, text=True, timeout=16, stderr=stream)
             else:
