@@ -1,0 +1,52 @@
+5.15.167.4-microsoft-standard-WSL2 SO_RCVBUF request 8192
+cacheline 64 sizeof(sk_buff) 224 sizeof(skb_shared_info) 320
+tcp_adv_win_scale 1
+State    Recv-Q    Send-Q       Local Address:Port        Peer Address:Port     Process
+ESTAB    0         12288            127.0.0.1:9001           127.0.0.1:20003
+skmem:(r0,rb131072,t0,tb16384,f256,w16128,o0,bl0,d0) cubic wscale:0,7 rto:210 backoff:2 rtt:6.581/13.139 mss:4096 pmtu:65535 rcvmss:536 advmss:65483 cwnd:10 bytes_sent:8192 bytes_acked:8192 segs_out:4 segs_in:5 data_segs_out:2 send 49791825bps lastsnd:1000 lastrcv:1040 lastack:720 pacing_rate 99577968bps delivery_rate 606814808bps delivered:3 app_limited busy:1000ms rwnd_limited:1000ms(100.0%) rcv_space:65483 rcv_ssthresh:65483 notsent:12288 minrtt:0.012
+ESTAB    8192      0                127.0.0.1:20003          127.0.0.1:9001
+skmem:(r10752,rb16384,t0,tb2626560,f1536,w0,o0,bl0,d2) cubic wscale:7,0 rto:210 rtt:0.023/0.011 ato:80 mss:32768 pmtu:65535 rcvmss:4096 advmss:65483 cwnd:10 bytes_acked:1 bytes_received:8192 segs_out:5 segs_in:5 data_segs_in:2 send 113975652174bps lastsnd:1040 lastrcv:1000 lastack:1000 pacing_rate 227763478256bps delivered:1 app_limited rcv_rtt:39 rcv_space:8192 rcv_ssthresh:8192 minrtt:0.023
+1798708401933 connected; holding reads
+1798708403935 first read
+1798708403935 bytes read 131072
+1798708401946 sndbuf=8192
+1798708401970 writable=false
+1798708401970 queued done=false
+1798708401972 flush returned done=false
+1798708402778 done=false writable=false pending=131168 progress=20480 remaining=110592
+1798708403937 future success=true
+1798708403937 writable=true
+check port=9001 w=0 limit=2626560 mss=4096 maxwin=8192 qlen=0
+check port=20003 w=0 limit=2626560 mss=32741 maxwin=65483 qlen=0
+send port=9001 w=0 limit=16384 mss=4096 maxwin=8192 qlen=0 request=131072
+empty port=9001 w=0 limit=16384 mss=4096 maxwin=8192 qlen=0 len=0 data_len=0 truesize=1280 end=704
+rx port=20003 r=0 rb=16384 rxq=0 len=4096 data_len=4096 truesize=5376 end=704
+check port=20003 w=0 limit=2626560 mss=32768 maxwin=65536 qlen=0
+sent port=9001 w=5376 limit=16384 mss=4096 maxwin=8192 qlen=1 len=4096 data_len=4096 truesize=5376 end=704
+check port=9001 w=5376 limit=16384 mss=4096 maxwin=8192 qlen=0
+empty port=9001 w=5376 limit=16384 mss=4096 maxwin=8192 qlen=0 len=0 data_len=0 truesize=1280 end=704
+rx port=20003 r=5376 rb=16384 rxq=1 len=4096 data_len=4096 truesize=5376 end=704
+check port=20003 w=0 limit=2626560 mss=32768 maxwin=65536 qlen=0
+sent port=9001 w=10752 limit=16384 mss=4096 maxwin=8192 qlen=1 len=4096 data_len=4096 truesize=5376 end=704
+check port=9001 w=10752 limit=16384 mss=4096 maxwin=8192 qlen=0
+empty port=9001 w=10752 limit=16384 mss=4096 maxwin=8192 qlen=0 len=0 data_len=0 truesize=1280 end=704
+empty port=9001 w=16128 limit=16384 mss=4096 maxwin=8192 qlen=1 len=0 data_len=0 truesize=1280 end=704
+push port=9001 w=21504 limit=16384 mss=4096 maxwin=8192 qlen=2 goal=4096
+waitmem port=9001 w=21504 limit=16384 mss=4096 maxwin=8192 qlen=2
+push port=9001 w=21504 limit=16384 mss=4096 maxwin=8192 qlen=2 goal=4096
+check port=9001 w=16128 limit=16384 mss=4096 maxwin=8192 qlen=2
+send port=9001 w=16128 limit=16384 mss=4096 maxwin=8192 qlen=2 request=114688
+empty port=9001 w=16128 limit=16384 mss=4096 maxwin=8192 qlen=2 len=0 data_len=0 truesize=1280 end=704
+push port=9001 w=21504 limit=16384 mss=4096 maxwin=8192 qlen=3 goal=4096
+waitmem port=9001 w=21504 limit=16384 mss=4096 maxwin=8192 qlen=3
+push port=9001 w=21504 limit=16384 mss=4096 maxwin=8192 qlen=3 goal=4096
+send port=9001 w=21504 limit=16384 mss=4096 maxwin=8192 qlen=3 request=110592
+waitmem port=9001 w=21504 limit=16384 mss=4096 maxwin=8192 qlen=3
+check port=9001 w=16128 limit=16384 mss=4096 maxwin=8192 qlen=3
+check port=9001 w=16128 limit=16384 mss=4096 maxwin=8192 qlen=3
+requests [131072, 114688, 110592] inferred writes [16384, 4096]
+PASS: empty allocation and incoming payload accounting
+control accepted 20480 writable False
+before Send-Q 12288 skmem:(r0,rb131072,t0,tb16384,f256,w16128,o0,bl0,d0)
+forced nonblocking retry accepted 4096
+after Send-Q 16384 skmem:(r0,rb131072,t0,tb16384,f3072,w21504,o0,bl0,d0)

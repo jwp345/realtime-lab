@@ -9,3 +9,4 @@ build/
 *.log
 bin/
 loadgen/loadgen
+__pycache__/
