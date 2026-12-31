@@ -1,0 +1,20 @@
+plugins {
+    id 'application'
+}
+
+repositories { mavenCentral() }
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+}
+
+application { mainClass = 'lab.server.Main' }
+
+dependencies {
+    implementation 'io.netty:netty-transport:4.1.142.Final'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.12.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test { useJUnitPlatform() }
+
