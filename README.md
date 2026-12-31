@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-J · 쓰기 재시도, OP_WRITE와 EPOLLOUT
+
+[커널·JDK·Netty 경로](docs/03-J.md) · [실측 타임라인](results/03-J.txt) · [계측 서버](server/src/probe/java/lab/probe/WriteReadiness.java)
+
+128 KiB에서 spin 16과 1은 각각 2회와 10회의 doWrite로 동일한 10번의 write를 수행했다. 32 KiB 조건에서는 isWritable()이 true여도 EAGAIN이 발생했다.
+
 ## 03-I · 읽기 재개와 창 갱신 ACK 유실
 
 [커널 경로와 시각 검산](docs/03-I.md) · [결과](results/03-I.txt) · [실험](kernel_lab/resume.py)

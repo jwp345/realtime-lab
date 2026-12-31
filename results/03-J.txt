@@ -1,0 +1,176 @@
+spin 16 bytes 131072
+-51179 us epoll_ctl(10<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, {EPOLLIN, {u32=14, u64=omitted}}) = 0 <0.000041>
++0 us before opWrite=false writable=true pending=0 progress=0
++63137 us writabilityChanged opWrite=false writable=false pending=131168 progress=0
++71416 us enter#1/flush opWrite=false writable=false pending=131168 progress=0
++71614 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 131072) = 16384 <0.000085>
++71828 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 114688) = 4096 <0.000045>
++71940 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 110592) = -1 EAGAIN (Resource temporarily unavailable) <0.000045>
++74601 us exit#1 opWrite=true writable=false pending=131168 progress=20480
++74642 us returned opWrite=true writable=false pending=131168 progress=20480
++75483 us nextTask opWrite=true writable=false pending=131168 progress=20480
++75529 us epoll_ctl(10<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, {EPOLLIN|EPOLLOUT, {u32=14, u64=omitted}}) = 0 <0.000028>
++874505 us peer recv begins
++874668 us epoll_wait(10<anon_inode:[eventpoll]>, [{EPOLLOUT, {u32=14, u64=omitted}}], 1024, -1) = 1 <0.799018>
++875006 us enter#2/forceFlush opWrite=true writable=false pending=131168 progress=20480
++875083 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 110592) = 16384 <0.000081>
++875278 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 94208) = 16384 <0.000076>
++875441 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 77824) = 16384 <0.000075>
++875603 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 61440) = 16384 <0.000075>
++875765 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 45056) = 16384 <0.000085>
++875943 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 28672) = 16384 <0.000086>
++876122 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 12288) = 12288 <0.000083>
++876261 us peer verified 131072
++879532 us success=true opWrite=true writable=false pending=131168 progress=0
++879568 us writabilityChanged opWrite=true writable=true pending=0 progress=0
++879596 us exit#2 opWrite=false writable=true pending=0 progress=0
++879657 us epoll_ctl(10<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, {EPOLLIN, {u32=14, u64=omitted}}) = 0 <0.000058>
+kernel entry order (server only):
+space w 0 limit 16384 qlen 0 request -
+send w 0 limit 16384 qlen 0 request 131072
+waitmem w 21504 limit 16384 qlen 2 request -
+space w 16128 limit 16384 qlen 2 request -
+send w 16128 limit 16384 qlen 2 request 114688
+waitmem w 21504 limit 16384 qlen 3 request -
+send w 21504 limit 16384 qlen 3 request 110592
+waitmem w 21504 limit 16384 qlen 3 request -
+space w 16128 limit 16384 qlen 3 request -
+space w 16128 limit 16384 qlen 3 request -
+space w 16128 limit 16384 qlen 2 request -
+space w 16128 limit 16384 qlen 1 request -
+space w 16128 limit 16384 qlen 1 request -
+space w 10752 limit 16384 qlen 1 request -
+send w 0 limit 16384 qlen 0 request 110592
+waitmem w 21504 limit 16384 qlen 2 request -
+space w 10752 limit 16384 qlen 1 request -
+send w 0 limit 16384 qlen 0 request 94208
+waitmem w 21504 limit 16384 qlen 2 request -
+space w 10752 limit 16384 qlen 1 request -
+send w 0 limit 16384 qlen 0 request 77824
+waitmem w 21504 limit 16384 qlen 2 request -
+space w 10752 limit 16384 qlen 1 request -
+send w 0 limit 16384 qlen 0 request 61440
+waitmem w 21504 limit 16384 qlen 2 request -
+space w 10752 limit 16384 qlen 1 request -
+send w 0 limit 16384 qlen 0 request 45056
+waitmem w 21504 limit 16384 qlen 2 request -
+space w 10752 limit 16384 qlen 1 request -
+send w 0 limit 16384 qlen 0 request 28672
+waitmem w 21504 limit 16384 qlen 2 request -
+space w 10752 limit 16384 qlen 1 request -
+send w 0 limit 16384 qlen 0 request 12288
+PASS
+spin 1 bytes 131072
+-51137 us epoll_ctl(10<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, {EPOLLIN, {u32=14, u64=omitted}}) = 0 <0.000042>
++0 us before opWrite=false writable=true pending=0 progress=0
++58793 us writabilityChanged opWrite=false writable=false pending=131168 progress=0
++67167 us enter#1/flush opWrite=false writable=false pending=131168 progress=0
++67343 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 131072) = 16384 <0.000169>
++70307 us exit#1 opWrite=false writable=false pending=131168 progress=16384
++70339 us returned opWrite=false writable=false pending=131168 progress=16384
++71277 us enter#2/flush opWrite=false writable=false pending=131168 progress=16384
++71333 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 114688) = 4096 <0.000058>
++71482 us exit#2 opWrite=false writable=false pending=131168 progress=20480
++71500 us nextTask opWrite=false writable=false pending=131168 progress=20480
++71560 us enter#3/flush opWrite=false writable=false pending=131168 progress=20480
++71658 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 110592) = -1 EAGAIN (Resource temporarily unavailable) <0.000063>
++71836 us exit#3 opWrite=true writable=false pending=131168 progress=20480
++71909 us epoll_ctl(10<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, {EPOLLIN|EPOLLOUT, {u32=14, u64=omitted}}) = 0 <0.000051>
++869889 us peer recv begins
++870054 us epoll_wait(10<anon_inode:[eventpoll]>, [{EPOLLOUT, {u32=14, u64=omitted}}], 1024, -1) = 1 <0.798004>
++870522 us enter#4/forceFlush opWrite=true writable=false pending=131168 progress=20480
++870619 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 110592) = 16384 <0.000109>
++870868 us exit#4 opWrite=false writable=false pending=131168 progress=36864
++871164 us enter#5/flush opWrite=false writable=false pending=131168 progress=36864
++871193 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 94208) = 16384 <0.000113>
++871381 us exit#5 opWrite=false writable=false pending=131168 progress=53248
++871931 us enter#6/flush opWrite=false writable=false pending=131168 progress=53248
++872010 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 77824) = 16384 <0.000101>
++872186 us exit#6 opWrite=false writable=false pending=131168 progress=69632
++872283 us enter#7/flush opWrite=false writable=false pending=131168 progress=69632
++872325 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 61440) = 16384 <0.000088>
++872481 us exit#7 opWrite=false writable=false pending=131168 progress=86016
++872556 us enter#8/flush opWrite=false writable=false pending=131168 progress=86016
++872602 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 45056) = 16384 <0.000074>
++872742 us exit#8 opWrite=false writable=false pending=131168 progress=102400
++872954 us enter#9/flush opWrite=false writable=false pending=131168 progress=102400
++873001 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 28672) = 16384 <0.000078>
++873145 us exit#9 opWrite=false writable=false pending=131168 progress=118784
++873765 us enter#10/flush opWrite=false writable=false pending=131168 progress=118784
++873788 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 12288) = 12288 <0.000070>
++873979 us peer verified 131072
++876412 us success=true opWrite=false writable=false pending=131168 progress=0
++876439 us writabilityChanged opWrite=false writable=true pending=0 progress=0
++876457 us exit#10 opWrite=false writable=true pending=0 progress=0
++876506 us epoll_ctl(10<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, {EPOLLIN, {u32=14, u64=omitted}}) = 0 <0.000048>
+kernel entry order (server only):
+space w 0 limit 16384 qlen 0 request -
+send w 0 limit 16384 qlen 0 request 131072
+waitmem w 21504 limit 16384 qlen 2 request -
+space w 16128 limit 16384 qlen 2 request -
+send w 16128 limit 16384 qlen 2 request 114688
+waitmem w 21504 limit 16384 qlen 3 request -
+send w 21504 limit 16384 qlen 3 request 110592
+waitmem w 21504 limit 16384 qlen 3 request -
+space w 16128 limit 16384 qlen 3 request -
+space w 16128 limit 16384 qlen 3 request -
+space w 16128 limit 16384 qlen 2 request -
+space w 16128 limit 16384 qlen 1 request -
+space w 16128 limit 16384 qlen 1 request -
+space w 10752 limit 16384 qlen 1 request -
+send w 0 limit 16384 qlen 0 request 110592
+waitmem w 21504 limit 16384 qlen 2 request -
+space w 10752 limit 16384 qlen 1 request -
+send w 0 limit 16384 qlen 0 request 94208
+waitmem w 21504 limit 16384 qlen 2 request -
+space w 10752 limit 16384 qlen 1 request -
+send w 0 limit 16384 qlen 0 request 77824
+waitmem w 21504 limit 16384 qlen 2 request -
+space w 10752 limit 16384 qlen 1 request -
+send w 0 limit 16384 qlen 0 request 61440
+waitmem w 21504 limit 16384 qlen 2 request -
+space w 10752 limit 16384 qlen 1 request -
+send w 0 limit 16384 qlen 0 request 45056
+waitmem w 21504 limit 16384 qlen 2 request -
+space w 10752 limit 16384 qlen 1 request -
+send w 0 limit 16384 qlen 0 request 28672
+waitmem w 21504 limit 16384 qlen 2 request -
+space w 10752 limit 16384 qlen 1 request -
+send w 0 limit 16384 qlen 0 request 12288
+PASS
+spin 16 bytes 32768
+-51435 us epoll_ctl(10<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, {EPOLLIN, {u32=14, u64=omitted}}) = 0 <0.000035>
++0 us before opWrite=false writable=true pending=0 progress=0
++72372 us enter#1/flush opWrite=false writable=true pending=32864 progress=0
++72549 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 32768) = 16384 <0.000137>
++72861 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 16384) = 4096 <0.000045>
++72980 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 12288) = -1 EAGAIN (Resource temporarily unavailable) <0.000045>
++75326 us exit#1 opWrite=true writable=true pending=32864 progress=20480
++75347 us returned opWrite=true writable=true pending=32864 progress=20480
++76085 us nextTask opWrite=true writable=true pending=32864 progress=20480
++76132 us epoll_ctl(10<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, {EPOLLIN|EPOLLOUT, {u32=14, u64=omitted}}) = 0 <0.000032>
++871107 us peer recv begins
++871249 us epoll_wait(10<anon_inode:[eventpoll]>, [{EPOLLOUT, {u32=14, u64=omitted}}], 1024, -1) = 1 <0.795020>
++871588 us enter#2/forceFlush opWrite=true writable=true pending=32864 progress=20480
++871671 us write(14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, <buffer>, 12288) = 12288 <0.000094>
++871819 us peer verified 32768
++875426 us success=true opWrite=true writable=true pending=32864 progress=0
++875505 us exit#2 opWrite=false writable=true pending=0 progress=0
++875583 us epoll_ctl(10<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 14<TCP:[127.0.0.1:9001->127.0.0.1:20003]>, {EPOLLIN, {u32=14, u64=omitted}}) = 0 <0.000030>
+kernel entry order (server only):
+space w 0 limit 16384 qlen 0 request -
+send w 0 limit 16384 qlen 0 request 32768
+waitmem w 21504 limit 16384 qlen 2 request -
+space w 16128 limit 16384 qlen 2 request -
+send w 16128 limit 16384 qlen 2 request 16384
+waitmem w 21504 limit 16384 qlen 3 request -
+send w 21504 limit 16384 qlen 3 request 12288
+waitmem w 21504 limit 16384 qlen 3 request -
+space w 16128 limit 16384 qlen 3 request -
+space w 16128 limit 16384 qlen 3 request -
+space w 16128 limit 16384 qlen 2 request -
+space w 16128 limit 16384 qlen 1 request -
+space w 16128 limit 16384 qlen 1 request -
+space w 10752 limit 16384 qlen 1 request -
+send w 0 limit 16384 qlen 0 request 12288
+PASS
