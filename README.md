@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AD · Windows 호스트와 WSL의 Go 지연을 함께 측정
+
+[실험 보고서](docs/03-AD.md) · [실측 로그](results/03-AD.txt)
+
+Hyper-V VP 카운터와 Go 표식을 동기화했다. 495µs 공백을 감싼 호스트 표본 범위는 1.524ms로, 개별 가상 CPU 중단을 판정하기에는 해상도가 부족했다.
+
 ## 03-AC · epoll 복귀부터 read 재시도까지 Go 실행 경로 분해
 
 [실험 보고서](docs/03-AC.md) · [실측 로그](results/03-AC.txt)
