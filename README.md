@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AE · netpoll 복귀 뒤 sched.lock 경합 검사
+
+[실험 보고서](docs/03-AE.md) · [실측 로그](results/03-AE.txt)
+
+스케줄러 락 획득 경로 22,750회를 추적했다. 첫 획득 실패 분기는 관측되지 않았고, 추가 검증에서는 성공 분기 5,685회를 직접 확인했다.
+
 ## 03-AD · Windows 호스트와 WSL의 Go 지연을 함께 측정
 
 [실험 보고서](docs/03-AD.md) · [실측 로그](results/03-AD.txt)

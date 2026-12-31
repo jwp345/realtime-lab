@@ -40,14 +40,14 @@ def locations(exe):
 
 
 @contextmanager
-def instrument(inst,exe):
+def instrument(inst,exe,extra=()):
     group = 'gostage'+str(os.getpid())
     names = []
     def register(line):
         with os.fdopen(os.open(ROOT/'uprobe_events',os.O_WRONLY|os.O_APPEND),'w') as f:
             f.write(line+'\n')
     try:
-        for name,off in locations(exe):
+        for name,off in [*locations(exe),*extra]:
             register(f'p:{group}/{name} {exe}:0x{off:x}')
             names.append(name)
             (inst/'events'/group/name/'enable').write_text('1')
