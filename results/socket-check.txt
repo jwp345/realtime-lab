@@ -1,0 +1,38 @@
+03-A
+request 8192 Linux getsockopt 16384
+request 524288 Linux getsockopt 425984
+State    Recv-Q    Send-Q       Local Address:Port        Peer Address:Port     Process
+ESTAB    0         122880           127.0.0.1:9001           127.0.0.1:20003
+	 skmem:(r0,rb131072,t0,tb425984,f2560,w161280,o0,bl0,d0) cubic wscale:0,7 rto:210 backoff:2 rtt:5.359/10.7 mss:4096 pmtu:65535 rcvmss:536 advmss:65483 cwnd:10 bytes_sent:8192 bytes_acked:8192 segs_out:4 segs_in:5 data_segs_out:2 send 61145736bps lastsnd:1100 lastrcv:1140 lastack:830 pacing_rate 122271504bps delivery_rate 606814808bps delivered:3 app_limited busy:1100ms rwnd_limited:1100ms(100.0%) rcv_space:65483 rcv_ssthresh:65483 notsent:122880 minrtt:0.01
+ESTAB    8192      0                127.0.0.1:20003          127.0.0.1:9001
+	 skmem:(r10752,rb16384,t0,tb2626560,f1536,w0,o0,bl0,d2) cubic wscale:7,0 rto:210 rtt:0.02/0.01 ato:80 mss:32768 pmtu:65535 rcvmss:4096 advmss:65483 cwnd:10 bytes_acked:1 bytes_received:8192 segs_out:5 segs_in:5 data_segs_in:2 send 131072000000bps lastsnd:1140 lastrcv:1100 lastack:1100 pacing_rate 261928000000bps delivered:1 app_limited rcv_rtt:42 rcv_space:8192 rcv_ssthresh:8192 minrtt:0.02
+1798707801959 READY
+1798707802069 connected; holding reads
+1798707802082 sndbuf=212992
+1798707802109 writable=false
+1798707802109 queued done=false
+1798707802111 future success=true
+1798707802111 writable=true
+1798707802111 flush returned done=true
+1798707802917 done=true writable=true pending=0 progress=0 remaining=0
+1798707804071 first read
+1798707804071 bytes read 131072
+03-B
+request 8192 Linux getsockopt 16384
+request 524288 Linux getsockopt 425984
+State    Recv-Q    Send-Q       Local Address:Port        Peer Address:Port     Process
+ESTAB    0         12288            127.0.0.1:9001           127.0.0.1:20003
+	 skmem:(r0,rb131072,t0,tb16384,f256,w16128,o0,bl0,d0) cubic wscale:0,7 rto:210 backoff:2 rtt:5.786/11.545 mss:4096 pmtu:65535 rcvmss:536 advmss:65483 cwnd:10 bytes_sent:8192 bytes_acked:8192 segs_out:4 segs_in:5 data_segs_out:2 send 56633253bps lastsnd:1090 lastrcv:1130 lastack:820 pacing_rate 113251824bps delivery_rate 655360000bps delivered:3 app_limited busy:1090ms rwnd_limited:1090ms(100.0%) rcv_space:65483 rcv_ssthresh:65483 notsent:12288 minrtt:0.015
+ESTAB    8192      0                127.0.0.1:20003          127.0.0.1:9001
+	 skmem:(r10752,rb16384,t0,tb2626560,f1536,w0,o0,bl0,d2) cubic wscale:7,0 rto:210 rtt:0.028/0.014 ato:80 mss:32768 pmtu:65535 rcvmss:4096 advmss:65483 cwnd:10 bytes_acked:1 bytes_received:8192 segs_out:5 segs_in:5 data_segs_in:2 send 93622857143bps lastsnd:1130 lastrcv:1090 lastack:1090 pacing_rate 187091428568bps delivered:1 app_limited rcv_rtt:38 rcv_space:8192 rcv_ssthresh:8192 minrtt:0.028
+1798707806180 READY
+1798707806288 connected; holding reads
+1798707806301 sndbuf=8192
+1798707806325 writable=false
+1798707806325 queued done=false
+1798707806327 flush returned done=false
+1798707807133 done=false writable=false pending=131168 progress=20480 remaining=110592
+1798707808289 first read
+1798707808290 bytes read 131072
+1798707808292 future success=true
+1798707808292 writable=true

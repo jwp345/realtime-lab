@@ -2,6 +2,8 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+**측정값 읽기** · [01~03-E 재검토와 커널 큐 추가 측정](docs/measurement-review.md)에서 연결 개수와 바이트, 설정값과 할당량, p99와 최대 지연의 차이를 비교한다.
+
 ## 03-F · 108 KiB가 남았는데 왜 pending은 131,168 B일까?
 
 [상세 분석과 재현 절차](docs/03-F.md) · [측정 원본](results/03-F.txt) · [계측 코드](server/src/probe/java/lab/probe/Fragmentation.java)
@@ -55,13 +57,13 @@ writable=false 이후에도 쓰기가 계속 큐에 들어갔다. 마지막에�
 | 위치 | 바이트 | 관측값 |
 |---|---:|---|
 | 수신 커널 | 8192 | Recv-Q |
-| 송신 커널 | 12288 | Send-Q |
+| 송신 커널 | 12288 | 이 재측정에서 Send-Q와 notsent 일치 |
 | Netty | 110592 | 현재 ByteBuf의 readableBytes |
 | 합계 | 131072 | 원래 메시지 크기 |
 
 Netty가 소켓에 쓴 20480바이트와 위 두 커널 큐의 합이 일치했다. 여기서 totalPendingWriteBytes는 131168이었다. 부분 쓰기 중에도 원래 메시지 크기와 항목 비용 96바이트를 포함하므로 잔여 페이로드 계산에 쓰면 중복된다. 이 값은 watermark 판단에 쓰인다.
 
-수신 재개 후 Future 성공과 writable=true를 관측했다. 리스너가 실행되는 시각은 스케줄링에 따라 상대 읽기 로그보다 늦을 수도 있다. 재현 명령은 `sudo bash pressure.sh 03-B`다.
+수신 재개 후 Future 성공과 writable=true를 관측했다. 리스너가 실행되는 시각은 스케줄링에 따라 상대 읽기 로그보다 늦을 수도 있다. 재현 명령은 `sudo bash pressure.sh 03-B`다. [추가 계측](results/socket-check.txt)에서 세 항목의 합이 맞는 조건을 확인했다. 임의 시점의 두 커널 큐를 단순 합산하면 중복될 수 있다.
 
 ## 03-A · Future가 성공하면 상대가 읽었을까?
 
