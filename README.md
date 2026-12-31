@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-M · RTO 21·22틱과 실제 프로브 간격
+
+[실험 보고서](docs/03-M.md) · [실측 로그](results/03-M.txt)
+
+Netty 연결 3개의 프로브 15개에서 SRTT와 RTTVAR로 계산한 RTO가 커널 값과 일치했다. 같은 840 ms 요청도 타이머 휠 위치에 따라 약 870·880·920 ms가 됐다.
+
 ## 03-L · Zero Window Probe와 Keepalive 구분
 
 [실험 보고서](docs/03-L.md) · [실측 로그](results/03-L.txt)
