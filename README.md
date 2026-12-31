@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-Y · 512번째 요청에서 Worker가 CPU를 썼나, 락을 기다렸나
+
+[실험 보고서](docs/03-Y.md) · [실측 로그](results/03-Y.txt)
+
+기본 JVM 두 번 모두 512번째에 Worker의 컴파일 정책 진입이 78회였다. futex는 전부 깨우기였고 측정한 Mutex 경합 경로는 0~2µs였다.
+
 ## 03-X · Go가 응답을 수거한 epoll 호출은 언제 시작됐나
 
 [실험 보고서](docs/03-X.md) · [실측 로그](results/03-X.txt)

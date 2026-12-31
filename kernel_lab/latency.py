@@ -69,7 +69,7 @@ def switches(tid, spans):
         inst.rmdir()
 
 
-def run(d, mode, run_id, output, jvm=()):
+def run(d, mode, run_id, output, jvm=(), observer=None):
     assert os.stat('/proc/self/ns/net').st_ino != os.stat('/proc/1/ns/net').st_ino
     env = dict(os.environ, TRIAL='idle' if mode == 'idle' else '03-'+mode[0],
                MEASURE_RTT='1', LAB_TIMELINE=str(d), LAB_RCVBUF='8192',
@@ -92,7 +92,8 @@ def run(d, mode, run_id, output, jvm=()):
         cap = sp.Popen(['tcpdump','--immediate-mode','-s','128','-B','4096','-i','lo','-nn','-tt','-K','--time-stamp-precision=nano',
                         'tcp port 9002'], stdout=(d/'packets').open('w'), stderr=stats.open('w'))
         wait_for(stats, 'listening on', cap)
-        with switches(echo, off) as offset:
+        monitor = observer(echo, off) if observer else switches(echo, off)
+        with monitor as offset:
             if os.getenv('LAB_POLL') == '1':
                 with (d/'poll').open('w') as stream:
                     client = sp.check_output(['bin/poll'], env=env, text=True, timeout=16, stderr=stream)

@@ -87,7 +87,11 @@ func measure() {
 		defer func() { <-done }()
 	}
 	var samples []time.Duration
-	timer := time.NewTicker(time.Millisecond)
+	interval := time.Millisecond
+	if os.Getenv("LAB_CPU_SLICES") == "1" {
+		interval *= 4
+	}
+	timer := time.NewTicker(interval)
 	defer timer.Stop()
 	start := time.Now()
 	for range timer.C {
