@@ -20,6 +20,16 @@ public final class Pressure extends ChannelInboundHandlerAdapter {
         var boss = new NioEventLoopGroup(1);
         var worker = new NioEventLoopGroup(1);
         try {
+            if (System.getenv("MEASURE_RTT") != null) {
+                new ServerBootstrap().group(boss, worker)
+                    .channel(NioServerSocketChannel.class)
+                    .childOption(ChannelOption.TCP_NODELAY, true)
+                    .childHandler(new ChannelInboundHandlerAdapter() {
+                        @Override public void channelRead(ChannelHandlerContext ctx, Object msg) {
+                            ctx.writeAndFlush(msg);
+                        }
+                    }).bind("127.0.0.1", 9002).sync();
+            }
             var server = new ServerBootstrap().group(boss, worker)
                 .channel(NioServerSocketChannel.class)
                 .childOption(ChannelOption.SO_SNDBUF, "03-A".equals(TRIAL) ? 512 * 1024 : 8192)

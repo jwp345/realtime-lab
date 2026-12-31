@@ -1,0 +1,117 @@
+mode=idle
+5.15.167.4-microsoft-standard-WSL2
+1798707040967 READY
+1798707043157 n=1875 p50=105.302µs p99=219.063µs max=2.506302ms
+mode=03-C
+5.15.167.4-microsoft-standard-WSL2
+1798707044857 READY
+1798707045011 sndbuf=8192
+1798707045011 connected; holding reads
+1798707045022 writable=false
+1798707045521 ticks=500 sent=500 completed=1 direct=8175616 pending=8223520
+1798707046014 ticks=1000 sent=1000 completed=1 direct=16367616 pending=16463520
+1798707046514 ticks=1500 sent=1500 completed=1 direct=24559616 pending=24703520
+1798707047011 n=1842 p50=101.112µs p99=247.714µs max=6.550158ms
+1798707047014 ticks=2000 sent=2000 completed=1 direct=32751616 pending=32943520
+1798707047512 first read
+1798707047576 writable=true
+1798707047580 drained=2000 peakDirect=32751616 maxPending=32943520 finalDirect=0
+1798707047580 bytes read 32768000
+mode=03-D
+5.15.167.4-microsoft-standard-WSL2
+1798707049306 READY
+1798707049488 connected; holding reads
+1798707049489 sndbuf=8192
+1798707049498 writable=false
+1798707049998 ticks=500 sent=5 completed=1 direct=65536 pending=65920
+1798707050492 ticks=1000 sent=5 completed=1 direct=65536 pending=65920
+1798707050991 ticks=1500 sent=5 completed=1 direct=65536 pending=65920
+1798707051489 n=1846 p50=102.421µs p99=217.574µs max=6.492797ms
+1798707051491 ticks=2000 sent=5 completed=1 direct=65536 pending=65920
+1798707051989 first read
+1798707051991 writable=true
+1798707051991 ticks=2500 sent=8 completed=8 direct=0 pending=0
+1798707052492 ticks=3000 sent=508 completed=508 direct=0 pending=0
+1798707052992 ticks=3500 sent=1008 completed=1008 direct=0 pending=0
+1798707053492 ticks=4000 sent=1508 completed=1508 direct=0 pending=0
+1798707053984 ticks=4492 sent=2000 completed=2000 direct=0 pending=0
+1798707053987 drained=2000 peakDirect=65536 maxPending=65920 finalDirect=0
+1798707053988 bytes read 32768000
+mode=03-D
+5.15.167.4-microsoft-standard-WSL2
+1798707055726 READY
+1798707055898 connected; holding reads
+1798707055899 sndbuf=8192
+1798707055909 writable=false
+1798707056407 ticks=500 sent=5 completed=1 direct=65536 pending=65920
+1798707056902 ticks=1000 sent=5 completed=1 direct=65536 pending=65920
+1798707057402 ticks=1500 sent=5 completed=1 direct=65536 pending=65920
+1798707057899 n=1860 p50=99.872µs p99=227.574µs max=4.83907ms
+1798707057902 ticks=2000 sent=5 completed=1 direct=65536 pending=65920
+1798707058400 first read
+1798707058401 writable=true
+1798707058402 ticks=2500 sent=7 completed=7 direct=0 pending=0
+1798707058902 ticks=3000 sent=507 completed=507 direct=0 pending=0
+1798707059402 ticks=3500 sent=1007 completed=1007 direct=0 pending=0
+1798707059903 ticks=4000 sent=1507 completed=1507 direct=0 pending=0
+1798707060396 ticks=4493 sent=2000 completed=2000 direct=0 pending=0
+1798707060400 drained=2000 peakDirect=65536 maxPending=65920 finalDirect=0
+1798707060400 bytes read 32768000
+mode=idle
+5.15.167.4-microsoft-standard-WSL2
+1798707062165 READY
+1798707064307 n=1913 p50=111.501µs p99=219.544µs max=428.547µs
+mode=03-C
+5.15.167.4-microsoft-standard-WSL2
+1798707066014 READY
+1798707066172 connected; holding reads
+1798707066173 sndbuf=8192
+1798707066184 writable=false
+1798707066682 ticks=500 sent=500 completed=1 direct=8175616 pending=8223520
+1798707067176 ticks=1000 sent=1000 completed=1 direct=16367616 pending=16463520
+1798707067676 ticks=1500 sent=1500 completed=1 direct=24559616 pending=24703520
+1798707068173 n=1834 p50=100.882µs p99=260.194µs max=6.052308ms
+1798707068177 ticks=2000 sent=2000 completed=1 direct=32751616 pending=32943520
+1798707068673 first read
+1798707068753 writable=true
+1798707068757 drained=2000 peakDirect=32751616 maxPending=32943520 finalDirect=0
+1798707068757 bytes read 32768000
+mode=03-C
+5.15.167.4-microsoft-standard-WSL2
+1798707070513 READY
+1798707070671 connected; holding reads
+1798707070672 sndbuf=8192
+1798707070683 writable=false
+1798707071181 ticks=500 sent=500 completed=1 direct=8175616 pending=8223520
+1798707071676 ticks=1000 sent=1000 completed=1 direct=16367616 pending=16463520
+1798707072176 ticks=1500 sent=1500 completed=1 direct=24559616 pending=24703520
+1798707072672 n=1834 p50=101.688µs p99=264.324µs max=6.334395ms
+1798707072675 ticks=2000 sent=2000 completed=1 direct=32751616 pending=32943520
+1798707073171 first read
+1798707073239 writable=true
+1798707073242 drained=2000 peakDirect=32751616 maxPending=32943520 finalDirect=0
+1798707073243 bytes read 32768000
+mode=03-D
+5.15.167.4-microsoft-standard-WSL2
+1798707074972 READY
+1798707075139 sndbuf=8192
+1798707075139 connected; holding reads
+1798707075149 writable=false
+1798707075647 ticks=500 sent=5 completed=1 direct=65536 pending=65920
+1798707076142 ticks=1000 sent=5 completed=1 direct=65536 pending=65920
+1798707076641 ticks=1500 sent=5 completed=1 direct=65536 pending=65920
+1798707077139 n=1846 p50=100.036µs p99=232.663µs max=5.667533ms
+1798707077141 ticks=2000 sent=5 completed=1 direct=65536 pending=65920
+1798707077640 first read
+1798707077642 writable=true
+1798707077642 ticks=2500 sent=8 completed=8 direct=0 pending=0
+1798707078142 ticks=3000 sent=508 completed=508 direct=0 pending=0
+1798707078641 ticks=3500 sent=1008 completed=1007 direct=16384 pending=16480
+1798707079142 ticks=4000 sent=1508 completed=1508 direct=0 pending=0
+1798707079635 ticks=4492 sent=2000 completed=2000 direct=0 pending=0
+1798707079639 drained=2000 peakDirect=65536 maxPending=65920 finalDirect=0
+1798707079639 bytes read 32768000
+mode=idle
+5.15.167.4-microsoft-standard-WSL2
+1798707081334 READY
+1798707083495 n=1884 p50=106.871µs p99=225.234µs max=356.716µs

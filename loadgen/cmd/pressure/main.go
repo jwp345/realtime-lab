@@ -19,6 +19,14 @@ func check(err error) {
 }
 
 func main() {
+	if os.Getenv("MEASURE_RTT") != "" {
+		measure()
+		return
+	}
+	transfer(nil)
+}
+
+func transfer(ready chan struct{}) {
 	d := net.Dialer{Timeout: 3 * time.Second, LocalAddr: &net.TCPAddr{IP: net.IPv4(127, 0, 0, 1), Port: 20003},
 		Control: func(_, _ string, c syscall.RawConn) error {
 			var sockErr error
@@ -35,6 +43,9 @@ func main() {
 	defer c.Close()
 	check(c.SetDeadline(time.Now().Add(15 * time.Second)))
 	fmt.Println(time.Now().UnixMilli(), "connected; holding reads")
+	if ready != nil {
+		close(ready)
+	}
 	bulk := os.Getenv("TRIAL") == "03-C" || os.Getenv("TRIAL") == "03-D"
 	if bulk {
 		time.Sleep(2500 * time.Millisecond)
