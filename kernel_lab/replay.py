@@ -27,7 +27,7 @@ def launch(inst, binary):
     os.execl(binary,binary)
 
 
-def capture(env, binary, rows):
+def capture(env, binary, rows, instrument=None):
     inst = ROOT/'instances'/('echo_replay'+str(os.getpid()))
     sched = ROOT/'instances'/('wake_replay'+str(os.getpid()))
     name = 'rtping'+str(os.getpid())
@@ -45,15 +45,18 @@ def capture(env, binary, rows):
             (folder/'filter').write_text(filt)
             (folder/'enable').write_text('1')
         (inst/'trace_clock').write_text('mono')
-        before = anchor()
-        result = sp.check_output([sys.executable,'-B',__file__,'launch',str(inst),str(exe)],
-                                 env=env,text=True,timeout=16)
-        (inst/'tracing_on').write_text('0')
-        (sched/'tracing_on').write_text('0')
-        after = anchor()
+        from contextlib import nullcontext
+        with instrument(inst,exe) if instrument else nullcontext():
+            before = anchor()
+            result = sp.check_output([sys.executable,'-B',__file__,'launch',str(inst),str(exe)],
+                                     env=env,text=True,timeout=16)
+            (inst/'tracing_on').write_text('0')
+            (sched/'tracing_on').write_text('0')
+            after = anchor()
+            primary = (inst/'trace').read_text()
         data = ''
         for src in (inst,sched):
-            part = (src/'trace').read_text()
+            part = primary if src==inst else (src/'trace').read_text()
             a,b = re.search(r'entries-in-buffer/entries-written:\s*(\d+)/(\d+)',part).groups()
             print('entries',a,b,'drift',after-before)
             assert a==b and abs(after-before)<50000

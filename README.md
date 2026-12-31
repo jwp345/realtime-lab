@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AC · epoll 복귀부터 read 재시도까지 Go 실행 경로 분해
+
+[실험 보고서](docs/03-AC.md) · [실측 로그](results/03-AC.txt)
+
+원본 Go 실행 파일의 8개 지점을 추적했다. 11,263건의 구간 합을 검산했고 가장 긴 306µs 중 283µs는 netpollready 진입과 netpoll 복귀 사이였다.
+
 ## 03-AB · 원본 Go 클라이언트에서 1ms 지연이 생기는 구간
 
 [실험 보고서](docs/03-AB.md) · [실측 로그](results/03-AB.txt)

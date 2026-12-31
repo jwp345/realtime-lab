@@ -9,7 +9,7 @@ from replay import capture, analyze
 from latency import run
 
 
-def trial(case,dest):
+def trial(case,dest,instrument=None,report=None):
     sp.run(['ip','link','set','lo','up'],check=True)
     rows = []
     def client(env):
@@ -24,7 +24,7 @@ def trial(case,dest):
             try:
                 assert busy.stdout.readline().strip()=='ready'
                 os.sched_setaffinity(0,{cpu})
-                result = capture(env,'bin/replay/rtt',rows)
+                result = capture(env,'bin/replay/rtt',rows,instrument)
                 assert busy.poll() is None
                 return result
             finally:
@@ -34,6 +34,8 @@ def trial(case,dest):
         d = Path(tmp)
         run(d,'D2',case,d/'data',replay=client)
         analyze(d,case,rows,dest)
+        if report:
+            report(d,case,rows,dest)
         if case.startswith('detail'):
             from slowpath import explain
             explain(d,case,rows)
