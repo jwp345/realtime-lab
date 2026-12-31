@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-L · Zero Window Probe와 Keepalive 구분
+
+[실험 보고서](docs/03-L.md) · [실측 로그](results/03-L.txt)
+
+두 경우 모두 seq=8192, ACK 플래그, 페이로드 0 B였다. 직전 상대 창, 송신 대기열과 TCPWinProbe·TCPKeepAlive 카운터로 원인을 구분했다.
+
 ## 03-K · WRITE_SPIN_COUNT의 의미는 Transport마다 같을까?
 
 [버전 비교·변경 이력·Javadoc 수정안](docs/03-K.md) · [실측 로그](results/03-K.txt) · [실험 코드](server/src/spin/java/lab/spin/Spin.java)

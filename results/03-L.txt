@@ -1,0 +1,22 @@
+persist sent 20480 read_before_probe 0 {'TCPWinProbe': 1, 'TCPKeepAlive': 0, 'TCPACKSkippedSeq': 0}
+ms_from_handshake_ack src seq ack flags rawWindow len
+0.000 20003 1 1 0x10 8192 0
+0.274 9001 1 1 0x10 512 4096
+0.276 20003 1 4097 0x10 4096 0
+0.280 9001 4097 1 0x18 512 4096
+49.724 20003 1 8193 0x10 0 0
+269.787 9001 8192 1 0x10 512 0
+269.803 20003 1 8193 0x10 0 0
+tcp_xmit_probe_skb [{'port': 9001, 'urgent': 0, 'mib': 109, 'wnd': 0, 'flight': 0, 'queued': 3}]
+PASS bytes 20480
+keepalive sent 8192 read_before_probe 8192 {'TCPWinProbe': 0, 'TCPKeepAlive': 1, 'TCPACKSkippedSeq': 0}
+ms_from_handshake_ack src seq ack flags rawWindow len
+0.000 20003 1 1 0x10 8192 0
+0.264 9001 1 1 0x10 512 4096
+0.267 20003 1 4097 0x10 4096 0
+0.270 9001 4097 1 0x18 512 4096
+0.281 20003 1 8193 0x10 8192 0
+1009.758 9001 8192 1 0x10 512 0
+1009.770 20003 1 8193 0x10 8192 0
+tcp_xmit_probe_skb [{'port': 9001, 'urgent': 0, 'mib': 110, 'wnd': 8192, 'flight': 0, 'queued': 0}]
+PASS bytes 8192
