@@ -2,6 +2,21 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-B · 128 KiB 중 실제로 어디에 얼마나 남았을까?
+
+[실측 로그](results/03-B.txt) · 03-A와 같은 메시지로 SO_SNDBUF 요청값만 8192로 줄였다. flush가 즉시 돌아와도 Future는 미완료였다. 읽기가 중단된 동안 0.8초의 Netty 스냅샷과 약 1초의 ss를 비교했다.
+
+| 위치 | 바이트 | 관측값 |
+|---|---:|---|
+| 수신 커널 | 8192 | Recv-Q |
+| 송신 커널 | 12288 | Send-Q |
+| Netty | 110592 | 현재 ByteBuf의 readableBytes |
+| 합계 | 131072 | 원래 메시지 크기 |
+
+Netty가 소켓에 쓴 20480바이트와 위 두 커널 큐의 합이 일치했다. 여기서 totalPendingWriteBytes는 131168이었다. 부분 쓰기 중에도 원래 메시지 크기와 항목 비용 96바이트를 포함하므로 잔여 페이로드 계산에 쓰면 중복된다. 이 값은 watermark 판단에 쓰인다.
+
+수신 재개 후 Future 성공과 writable=true를 관측했다. 리스너가 실행되는 시각은 스케줄링에 따라 상대 읽기 로그보다 늦을 수도 있다. 재현 명령은 `sudo bash pressure.sh 03-B`다.
+
 ## 03-A · Future가 성공하면 상대가 읽었을까?
 
 [실측 로그](results/03-A.txt) · 128 KiB를 한 번 쓰고 Go 수신자는 2초간 읽지 않았다. 로그의 앱 시각은 Unix ms, tcpdump는 Unix 초다. 같은 호스트에서 측정했다.

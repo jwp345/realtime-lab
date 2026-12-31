@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
+export TRIAL=${1:-03-A}
+[[ $TRIAL =~ ^03-[AB]$ ]] || exit 2
 exec unshare -n bash -euo pipefail <<'LAB'
 ip link set lo up
 tmp=$(mktemp -d)
