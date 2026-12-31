@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-N · 두 번째 프로브에만 ACK가 없었던 이유
+
+[실험 보고서](docs/03-N.md) · [실측 로그](results/03-N.txt)
+
+tcp_invalid_ratelimit을 바꿔 20개 프로브를 비교했다. 생략된 응답은 제한 시간의 기준점을 갱신하지 않았다.
+
 ## 03-M · RTO 21·22틱과 실제 프로브 간격
 
 [실험 보고서](docs/03-M.md) · [실측 로그](results/03-M.txt)

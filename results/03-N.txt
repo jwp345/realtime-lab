@@ -1,0 +1,35 @@
+limit_ms 0 probe/dupack PAPAPAPA TCPACKSkippedSeq 0
+probe_ms since_last_answered_probe_ms reply_us
+220.005 - 20.291
+649.995 429.990 26.030
+1530.019 880.024 27.951
+3290.011 1759.992 18.961
+PASS bytes=131072
+limit_ms 100 probe/dupack PAPAPAPA TCPACKSkippedSeq 0
+probe_ms since_last_answered_probe_ms reply_us
+220.006 - 16.890
+650.045 430.039 24.890
+1540.009 889.964 20.500
+3300.006 1759.996 26.470
+PASS bytes=131072
+limit_ms 500 probe/dupack PAPPAPA TCPACKSkippedSeq 1
+probe_ms since_last_answered_probe_ms reply_us
+220.006 - 33.961
+650.004 429.999 -
+1549.989 1329.983 13.860
+3310.010 1760.021 31.571
+PASS bytes=131072
+limit_ms 1000 probe/dupack PAPPAPA TCPACKSkippedSeq 1
+probe_ms since_last_answered_probe_ms reply_us
+220.016 - 17.031
+650.012 429.997 -
+1530.017 1310.001 15.191
+3290.008 1759.991 18.100
+PASS bytes=131072
+limit_ms 1500 probe/dupack PAPPPA TCPACKSkippedSeq 2
+probe_ms since_last_answered_probe_ms reply_us
+220.022 - 16.890
+650.017 429.995 -
+1539.993 1319.971 -
+3300.004 3079.982 16.900
+PASS bytes=131072
