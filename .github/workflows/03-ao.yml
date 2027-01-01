@@ -1,0 +1,25 @@
+name: 03-AO Netty close attribution
+on:
+  push:
+    branches: [experiment/03-ao]
+    paths: ['kernel_lab/ao/**', '.github/workflows/03-ao.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          export PATH="$JAVA_HOME_21_X64/bin:$PATH"
+          bash kernel_lab/ao/run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ao
+          path: bin/ao/results/
+          retention-days: 7
