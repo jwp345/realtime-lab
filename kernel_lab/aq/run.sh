@@ -11,7 +11,7 @@ while read -r hash file; do
 done < kernel_lab/an/sha256
 javac -cp "$d/lib/*" -d "$d/base" kernel_lab/aq/Server.java
 gcc -O2 -Wall -Werror kernel_lab/aq/client.c -o "$d/client"
-{ uname -srm; java -version 2>&1; nproc; grep -m1 'model name' /proc/cpuinfo; cat /sys/fs/cgroup/cpu.max; } | tee "$out/env.txt"
+{ uname -srm; java -version 2>&1; nproc; grep -m1 'model name' /proc/cpuinfo; if [[ -r /sys/fs/cgroup/cpu.max ]]; then cat /sys/fs/cgroup/cpu.max; fi; } | tee "$out/env.txt"
 for fork in 1 2 3; do
   case $fork in
     1) levels="DISABLED SIMPLE ADVANCED PARANOID";;
