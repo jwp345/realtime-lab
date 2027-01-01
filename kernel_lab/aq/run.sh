@@ -18,9 +18,22 @@ for fork in 1 2 3; do
     2) levels="PARANOID ADVANCED SIMPLE DISABLED";;
     3) levels="ADVANCED DISABLED PARANOID SIMPLE";;
   esac
-  for level in $levels; do
-    p="$out/$fork-$level"
+  if [[ ${1:-levels} == controls ]]; then
+    case $fork in
+      1) levels="PARANOID REF ZERO";;
+      2) levels="ZERO PARANOID REF";;
+      3) levels="REF ZERO PARANOID";;
+    esac
+  fi
+  for arm in $levels; do
+    level=$arm
+    opts=()
+    case $arm in
+      REF) level=PARANOID; opts=(-Dio.netty.leakDetection.acquireAndReleaseOnly=true);;
+      ZERO) level=PARANOID; opts=(-Dio.netty.leakDetection.targetRecords=0);;
+    esac
+    p="$out/$fork-$arm"
     timeout 80s java -Xms256m -Xmx256m -XX:+UseG1GC -Xlog:gc:file="$p.gc":uptimemillis \
-      -Dio.netty.leakDetection.level="$level" -cp "$d/base:$d/lib/*" aq.Server "$level" "$d/client" "$p" | tee "$p.csv"
+      -Dio.netty.leakDetection.level="$level" "${opts[@]}" -cp "$d/base:$d/lib/*" aq.Server "$level" "$d/client" "$p" | tee "$p.csv"
   done
 done
