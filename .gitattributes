@@ -1,3 +1,4 @@
 *.sh text eol=lf
 gradlew text eol=lf
 *.bat text eol=crlf
+results/03-AM/summary.csv text eol=lf
