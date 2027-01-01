@@ -19,9 +19,10 @@ javac --add-exports "$exported" -cp "$d/lib/*" -d "$d/base" kernel_lab/an/Patch.
 java --add-exports "$exported" -cp "$d/base:$d/lib/*" an.Patch "$d/alloc" "$d/probe" "$d/lifecycle"
 { uname -srm; java -version 2>&1; } > "$out/env.txt"
 javap -classpath "$d/lib/*" -p -c 'io.netty.util.ResourceLeakDetector$TraceRecord' 'io.netty.util.ResourceLeakDetector$DefaultResourceLeak' | grep -F -A5 'ResourceLeakDetector$1' > "$out/bridge.txt"
-for mode in normal full preload exclude; do
+for mode in normal full preload exclude raw repeat; do
   args=()
   if [[ $mode == full ]]; then args=(-XX:-UseTLAB); fi
+  if [[ $mode == raw || $mode == repeat ]]; then args=(-XX:-UseTLAB -DskipLoad=true); fi
   if [[ $mode == preload ]]; then args=(-Dpreload=true); fi
   if [[ $mode == exclude ]]; then args=('-XX:CompileCommand=exclude,io/netty/util/ResourceLeakDetector$TraceRecord.<init>,(ZLio/netty/util/ResourceLeakDetector$1;)V'); fi
   java -Xbatch -Xms768m -Xmx768m "${args[@]}" -Ddest="$d/span.jfr" --add-opens=java.base/java.lang=ALL-UNNAMED -cp "$d/probe:$d/alloc:$d/base:$d/lib/*" an.Echo order-sync > "$out/$mode.csv" 2> "$out/$mode.log" || { tail -50 "$out/$mode.log"; exit 1; }

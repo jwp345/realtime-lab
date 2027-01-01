@@ -9,7 +9,7 @@ public class Span extends Event {
     static final Recording recording = new Recording();
     static void start() {
         recording.enable(Span.class);
-        recording.enable("jdk.ClassLoad").withStackTrace();
+        if (!Boolean.getBoolean("skipLoad")) recording.enable("jdk.ClassLoad").withStackTrace();
         recording.enable("jdk.Compilation").withThreshold(java.time.Duration.ZERO);
         recording.enable("jdk.Deoptimization").withStackTrace();
         recording.enable("jdk.ObjectAllocationOutsideTLAB").withStackTrace();
