@@ -42,6 +42,20 @@ for arm in original split reuse; do
   git hash-object "$dir/$path" > "$out/$arm.hash"
   javac --release 8 -Xlint:-options -proc:none -cp "$libs" -d "$dir" "$dir/$path"
 done
+if [[ ${1:-all} != bench ]]; then
+  testfile=ResourceLeakDetectorTest.java
+  curl -fsSL --retry 3 "https://raw.githubusercontent.com/netty/netty/netty-4.2.22.Final/common/src/test/java/io/netty/util/$testfile" -o "$p/$testfile"
+  test "$(git hash-object "$p/$testfile")" = 7d49279a6326abfed5661e4426246142e274fe2e
+  javac --release 21 -proc:none -cp "$libs" -d "$p/check" "$p/$testfile" kernel_lab/at/Checks.java
+  for arm in original split reuse; do
+    cp="$p/$arm:$p/check:$libs"
+    java -ea -Xmx512m -cp "$cp" org.junit.platform.console.ConsoleLauncher execute --disable-ansi-colors --disable-banner --details=summary --select-class io.netty.util.ResourceLeakDetectorTest | tee "$out/$arm-junit.txt"
+    for mode in 4:true 4:false 1024:true 0:true; do
+      java -ea -Xmx512m -Dio.netty.leakDetection.targetRecords="${mode%:*}" -Dio.netty.leakDetection.trackClose="${mode#*:}" -cp "$cp" lab.Checks "$arm" | tee "$out/$arm-${mode/:/-}.txt"
+    done
+  done
+fi
+if [[ ${1:-all} == checks ]]; then exit 0; fi
 javac --release 21 -cp "$libs" -processorpath "$libs" -processor org.openjdk.jmh.generators.BenchmarkProcessor -d "$p/bench" kernel_lab/at/RecordBench.java
 for fork in 1 2 3; do
   case $fork in
