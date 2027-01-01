@@ -1,0 +1,4 @@
+mode,tracker_count,touches,callbacks,bytes,residual
+retain,1,320000,1045627,769581472,0
+duplicate,1,320000,1089566,801920576,0
+retainedDuplicate,4,320000,320000,235520000,0

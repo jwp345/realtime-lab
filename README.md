@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AS · record0의 CAS 실패와 추가 스택 할당
+
+[실험 보고서](docs/03-AS.md) · [두 VM의 결과](results/03-AS/summary.csv) · [실제 ByteBuf 대조군](results/03-AS/views)
+
+같은 추적기에 동시 기록하면 CAS에 실패한 시도에도 스택 캡처 비용이 들었다. 원본 JAR에서 힌트 호출 수와 할당량을 대조하고 pooled ByteBuf 파생 방식별로 추적기 공유 여부를 확인했다.
+
 ## 03-AR · record0 설계 이력과 교체 확률 검증
 
 [커밋·이슈·PR 조사](docs/03-AR.md) · [기록 길이별 검산](results/03-AR/probability.csv)
