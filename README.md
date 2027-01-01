@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AP · targetRecords=4와 접근 기록 42개
+
+[체인 교체 확률과 할당량](docs/03-AP.md) · [다섯 설정 실측](results/03-AP/summary.csv)
+
+NIO의 핸들러 32개 조건에서 요청당 접근 기록 42개를 만들고 두 버퍼의 종료 직전 평균 12.706개를 보존했다.
+
 ## 03-AO · close 구간의 추가 6,304 B
 
 [JFR과 HotSpot 분석](docs/03-AO.md) · [객체별 할당량](results/03-AO/objects.csv)
