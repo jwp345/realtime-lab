@@ -44,7 +44,9 @@ javac --release 21 -proc:none -cp "$p/candidate:$libs" -d "$p/candidate" kernel_
   java -version 2>&1
   java -cp "$p/candidate:$libs" io.netty.microbench.util.Check
 } | tee "$out/check.txt"
-if [[ ${1:-main} == control ]]; then
+if [[ ${1:-main} == prepare-am ]]; then
+  return 0
+elif [[ ${1:-main} == control ]]; then
   for flag in true false; do
     java -cp "$p/candidate:$libs" io.netty.microbench.util.Run "$out/close-$flag.json" 3 "$flag"
   done
