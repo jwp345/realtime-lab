@@ -1,0 +1,3 @@
+arm=original target=0 trackClose=true
+closeRace rounds=1000 winners=1000
+PASS

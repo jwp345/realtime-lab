@@ -4,6 +4,11 @@ on:
     branches: [experiment/03-at]
     paths: ['kernel_lab/at/**', '.github/workflows/03-at.yml']
   workflow_dispatch:
+    inputs:
+      suite:
+        type: choice
+        options: [all, checks, bench]
+        default: all
 permissions:
   contents: read
 jobs:
@@ -14,9 +19,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: |
+      - env:
+          SUITE: ${{ inputs.suite || 'all' }}
+        run: |
           export PATH="$JAVA_HOME_21_X64/bin:$PATH"
-          bash kernel_lab/at/run.sh checks
+          bash kernel_lab/at/run.sh "$SUITE"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

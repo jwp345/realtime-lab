@@ -1,0 +1,8 @@
+arm=split target=4 trackClose=false
+forced=update rounds=250 slowCallbacks=250 exceptions=0
+forced=throws rounds=250 slowCallbacks=250 exceptions=0
+forced=close rounds=250 slowCallbacks=250 exceptions=0
+forced=clear rounds=250 slowCallbacks=250 exceptions=0
+writers rounds=200 calls=102400 kept=2361 dropped=100039 doubleWalks=591129
+closeRace rounds=1000 winners=1000
+PASS

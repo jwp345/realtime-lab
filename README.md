@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AT · record0 재시도에서 스택을 한 번만 캡처하기
+
+[실험 보고서](docs/03-AT.md) · [JMH 72회 요약](results/03-AT/summary.csv) · [두 패치와 동시성 검사](kernel_lab/at)
+
+같은 추적기에 4개 스레드가 기록할 때 게시 전 후보 재사용으로 처리량이 3.68배가 됐다. 스레드별 추적기에서는 차이가 거의 없었다. 두 패치 모두 재시도 중 가변 힌트의 관찰 결과가 달라졌다.
+
 ## 03-AS · record0의 CAS 실패와 추가 스택 할당
 
 [실험 보고서](docs/03-AS.md) · [두 VM의 결과](results/03-AS/summary.csv) · [실제 ByteBuf 대조군](results/03-AS/views)

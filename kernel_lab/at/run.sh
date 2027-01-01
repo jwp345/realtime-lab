@@ -43,6 +43,12 @@ for arm in original split reuse; do
   javac --release 8 -Xlint:-options -proc:none -cp "$libs" -d "$dir" "$dir/$path"
 done
 if [[ ${1:-all} != bench ]]; then
+  javac --release 21 -proc:none -cp "$libs" -d "$p/check" kernel_lab/at/Sizes.java
+  echo 'Premain-Class: lab.Sizes' > "$p/manifest"
+  jar cfm "$p/sizes.jar" "$p/manifest" -C "$p/check" lab/Sizes.class
+  for arm in original split reuse; do
+    java -Xmx512m -javaagent:"$p/sizes.jar" -cp "$p/$arm:$p/sizes.jar:$libs" lab.Sizes "$arm"
+  done > "$out/sizes.txt"
   testfile=ResourceLeakDetectorTest.java
   curl -fsSL --retry 3 "https://raw.githubusercontent.com/netty/netty/netty-4.2.22.Final/common/src/test/java/io/netty/util/$testfile" -o "$p/$testfile"
   test "$(git hash-object "$p/$testfile")" = 7d49279a6326abfed5661e4426246142e274fe2e
