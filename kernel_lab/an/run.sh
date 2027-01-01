@@ -11,13 +11,14 @@ while read -r hash file; do
 done < kernel_lab/an/sha256
 exported=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED
 javac --add-exports "$exported" -cp "$d/lib/*" -d "$d/base" kernel_lab/an/*.java
-java --add-exports "$exported" -cp "$d/base:$d/lib/*" an.Patch "$d/alloc" "$d/probe"
+java --add-exports "$exported" -cp "$d/base:$d/lib/*" an.Patch "$d/alloc" "$d/probe" "$d/lifecycle"
 { uname -srm; java -version 2>&1; } > "$out/env.txt"
 for fork in 1 2; do
-  for mode in sites order-c1 order-int order-sync; do
+  for mode in probe alloc-on alloc-off plain-on plain-off record plain-zero order-base order-swap order-warm sites order-c1 order-int order-sync; do
     args=()
     cp="$d/base:$d/lib/*"
     case $mode in
+      probe) cp="$d/lifecycle:$d/probe:$d/alloc:$cp";;
       record|order-*|sites) cp="$d/probe:$d/alloc:$cp";;
       plain-zero) args=(-Dio.netty.leakDetection.targetRecords=0);;
       alloc-*) cp="$d/alloc:$cp";;
@@ -33,3 +34,4 @@ for fork in 1 2; do
     head -3 "$file.csv"
   done
 done
+python3 kernel_lab/an/verify.py "$out" > "$out/summary.csv"

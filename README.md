@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AN · 실제 NIO와 Epoll Echo 서버의 ByteBuf 추적 비용
+
+[실험 보고서](docs/03-AN.md) · [핸들러 수별 결과](results/03-AN/summary.csv) · [재현 코드](kernel_lab/an)
+
+수신 버퍼를 만들 때의 스택 깊이는 고정됐고, 같은 EventLoop에서 전달 핸들러 하나당 응답 생성과 두 버퍼의 종료 스택은 2프레임씩 깊어졌다. PARANOID에서 접근 기록이 워커 할당량에 미치는 영향도 분리했다.
+
 ## 03-AM · HotSpot 스택 기록의 1,552바이트 분해
 
 [JOL과 JMH 실험 보고서](docs/03-AM.md) · [객체 크기](results/03-AM/layout.txt) · [깊이별 측정값](results/03-AM/summary.csv)

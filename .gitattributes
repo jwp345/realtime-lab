@@ -2,3 +2,5 @@
 gradlew text eol=lf
 *.bat text eol=crlf
 results/03-AM/summary.csv text eol=lf
+results/03-AN/*.csv text eol=lf
+kernel_lab/an/sha256 text eol=lf

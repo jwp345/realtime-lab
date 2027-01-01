@@ -15,7 +15,7 @@ public class Patch {
         reader.accept(new ClassVisitor(ASM8, writer) {
             public MethodVisitor visitMethod(int a, String n, String d, String s, String[] ex) {
                 MethodVisitor base = super.visitMethod(a,n,d,s,ex);
-                boolean record = method.equals("close") && n.equals("record0");
+                boolean record = dir.endsWith("/probe") && method.equals("close") && n.equals("record0");
                 if (!record && (!method.equals(n) || (n.equals("close") && !d.equals("()Z")))) return base;
                 String hook = record ? "record" : prefix;
                 hits[0]++;
@@ -35,7 +35,7 @@ public class Patch {
                 };
             }
         },0);
-        if (hits[0]!=(method.equals("close")?2:1)) throw new AssertionError(path);
+        if (hits[0]!=(method.equals("close") && dir.endsWith("/probe")?2:1)) throw new AssertionError(path);
         Path file = Path.of(dir,path);
         Files.createDirectories(file.getParent());
         Files.write(file,writer.toByteArray());
@@ -44,5 +44,6 @@ public class Patch {
         patch(args[0],"buffer/PooledByteBufAllocator","newDirectBuffer","alloc");
         patch(args[1],"util/ResourceLeakDetector","track0","track");
         patch(args[1],"util/ResourceLeakDetector$DefaultResourceLeak","close","close");
+        patch(args[2],"util/ResourceLeakDetector$DefaultResourceLeak","close","close");
     }
 }
