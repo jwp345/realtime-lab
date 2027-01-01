@@ -37,7 +37,11 @@ public class Echo extends ChannelInboundHandlerAdapter {
         recordBytes+=cost;
         recordModel+=48+688*((d+31)/32);
         if (hint.get(r)!=null) hints++;
-        if (sample) System.err.println("access "+d+" "+cost+" "+hint.get(r));
+        if (sample) {
+            System.err.println("access "+d+" "+cost+" "+hint.get(r));
+            StackTraceElement[] frames=((Throwable)r).getStackTrace();
+            for(int i=0;i<Math.min(frames.length,7);i++) System.err.println("  "+frames[i]);
+        }
     }
     static Field head, depth;
     static Stats[] stats;
@@ -154,7 +158,7 @@ public class Echo extends ChannelInboundHandlerAdapter {
     static void run(boolean ep, int count) throws Exception {
         label=(ep?"epoll":"nio")+","+count;
         stats=fresh(); delivered=false;
-        sample=mode.equals("record") && (count==0 || count==8);
+        sample=(mode.equals("record") || mode.equals("sites")) && (count==0 || count==8);
         EventLoopGroup boss=ep?new EpollEventLoopGroup(1):new NioEventLoopGroup(1);
         EventLoopGroup group=ep?new EpollEventLoopGroup(1):new NioEventLoopGroup(1);
         Echo echo=new Echo();
@@ -215,6 +219,11 @@ public class Echo extends ChannelInboundHandlerAdapter {
             for(int n:mode.equals("order-swap")?new int[]{1,0,2}:new int[]{0,1,2}) run(false,n);
             for(int i=0;i<anomalies*3;i+=3)
                 System.err.println("close_number="+events[i]+" kind="+events[i+1]+" extra="+events[i+2]);
+            return;
+        }
+        if(mode.equals("sites")) {
+            run(false,0);
+            run(true,0);
             return;
         }
         for(boolean ep:new boolean[]{false,true})
