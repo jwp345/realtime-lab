@@ -46,7 +46,11 @@ def run(cp,mode):
 
 
 if __name__=='__main__':
-    directory,version,count,target=sys.argv[1:]
+    directory,version,count,target=sys.argv[1:5]
+    if sys.argv[5:]==['--pilot']:
+        modes.remove('prime')
+    else:
+        assert not sys.argv[5:]
     cp=Path(directory)/version
     print(platform.release(),platform.machine(),sp.check_output(['java','-version'],stderr=sp.STDOUT,text=True).splitlines()[0],version)
     with gzip.open(target,'wt') as f:

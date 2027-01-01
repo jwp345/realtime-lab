@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AK · 독립 Ubuntu VM에서 Netty 4.1·4.2 첫 표본 비용 검증
+
+[실험 보고서와 기여 후보](docs/03-AK.md) · [실측 결과](results/03-AK/summary.txt) · [벤치마크 반환값 검증](results/03-AK/benchmark.txt)
+
+기본 무작위 누수 추적에서 첫 표본 할당 중앙값은 825µs와 950µs였다. Netty의 기존 open 벤치마크는 공통 설정에서 추적이 꺼져 131,072회 모두 null을 반환했다.
+
 ## 03-AJ · Netty 첫 누수 추적 표본과 4~5ms 지연
 
 [실험 보고서](docs/03-AJ.md) · [검증 결과](results/03-AJ.txt)
