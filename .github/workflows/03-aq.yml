@@ -1,0 +1,25 @@
+name: 03-AQ Epoll load
+on:
+  push:
+    branches: [experiment/03-aq]
+    paths: ['kernel_lab/aq/**', '.github/workflows/03-aq.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          export PATH="$JAVA_HOME_21_X64/bin:$PATH"
+          bash kernel_lab/aq/run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aq
+          path: bin/aq/results/
+          retention-days: 7
