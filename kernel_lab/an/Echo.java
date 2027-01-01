@@ -21,6 +21,23 @@ public class Echo extends ChannelInboundHandlerAdapter {
     static boolean sending, allocating, delivered, sample;
     static String label, mode;
     static long allocAt, trackAt, closeAt, base;
+    static long recordAt, recordBytes, recordModel, records, hints;
+    static Field hint;
+    public static void recordBegin() {
+        if (Thread.currentThread()==worker) recordAt=bytes();
+    }
+    public static void recordEnd(Object t) throws Exception {
+        if (Thread.currentThread()!=worker) return;
+        long cost=bytes()-recordAt;
+        if(t!=slots[0].tracker && t!=slots[1].tracker) return;
+        Object r=head.get(t);
+        int d=depth.getInt(r);
+        records++;
+        recordBytes+=cost;
+        recordModel+=48+688*((d+31)/32);
+        if (hint.get(r)!=null) hints++;
+        if (sample) System.err.println("access "+d+" "+cost+" "+hint.get(r));
+    }
     static Field head, depth;
     static Stats[] stats;
     static final Slot[] slots = {new Slot(),new Slot()};
@@ -127,7 +144,7 @@ public class Echo extends ChannelInboundHandlerAdapter {
     static void run(boolean ep, int count) throws Exception {
         label=(ep?"epoll":"nio")+","+count;
         stats=fresh(); delivered=false;
-        sample=mode.equals("probe") && (count==0 || count==8);
+        sample=mode.equals("record") && (count==0 || count==8);
         EventLoopGroup boss=ep?new EpollEventLoopGroup(1):new NioEventLoopGroup(1);
         EventLoopGroup group=ep?new EpollEventLoopGroup(1):new NioEventLoopGroup(1);
         Echo echo=new Echo();
@@ -153,6 +170,7 @@ public class Echo extends ChannelInboundHandlerAdapter {
                 exchange(client,1000);
                 group.next().submit(()->{
                     stats=fresh();
+                    records=recordBytes=recordModel=hints=0;
                     base=bytes();
                 }).sync();
                 exchange(client,N);
@@ -160,8 +178,9 @@ public class Echo extends ChannelInboundHandlerAdapter {
                 for(int k=0;k<3;k++) {
                     Stats a=stats[k];
                     if(k>0 && a.n==0) continue;
-                    System.out.printf("%s,%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d%n",
-                        mode,label,k,N,total,a.n,a.capacity,a.alloc,a.start,a.end,a.track,a.close,a.mixed,a.wrong);
+                    System.out.printf("%s,%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d%n",
+                        mode,label,k,N,total,a.n,a.capacity,a.alloc,a.start,a.end,a.track,a.close,a.mixed,a.wrong,
+                        records,recordBytes,recordModel,hints);
                 }
                 worker=null;
             }
@@ -179,6 +198,8 @@ public class Echo extends ChannelInboundHandlerAdapter {
         head.setAccessible(true);
         depth=Throwable.class.getDeclaredField("depth");
         depth.setAccessible(true);
+        hint=Class.forName("io.netty.util.ResourceLeakDetector$TraceRecord").getDeclaredField("hintString");
+        hint.setAccessible(true);
         ResourceLeakDetector.setLevel(mode.endsWith("off")?ResourceLeakDetector.Level.DISABLED:ResourceLeakDetector.Level.PARANOID);
         for(boolean ep:new boolean[]{false,true})
             for(int n:new int[]{0,1,2,3,4,5,6,7,8,12,16,24,32}) run(ep,n);

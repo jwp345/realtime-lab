@@ -15,25 +15,27 @@ public class Patch {
         reader.accept(new ClassVisitor(ASM8, writer) {
             public MethodVisitor visitMethod(int a, String n, String d, String s, String[] ex) {
                 MethodVisitor base = super.visitMethod(a,n,d,s,ex);
-                if (!method.equals(n) || (n.equals("close") && !d.equals("()Z"))) return base;
+                boolean record = method.equals("close") && n.equals("record0");
+                if (!record && (!method.equals(n) || (n.equals("close") && !d.equals("()Z")))) return base;
+                String hook = record ? "record" : prefix;
                 hits[0]++;
                 return new MethodVisitor(ASM8,base) {
                     public void visitCode() {
                         super.visitCode();
-                        mv.visitMethodInsn(INVOKESTATIC,"an/Echo", prefix+"Begin","()V",false);
+                        mv.visitMethodInsn(INVOKESTATIC,"an/Echo", hook+"Begin","()V",false);
                     }
                     public void visitInsn(int op) {
-                        if (op==ARETURN || op==IRETURN) {
+                        if (op==ARETURN || op==IRETURN || op==RETURN) {
                             if (op==ARETURN) mv.visitInsn(DUP);
                             else mv.visitVarInsn(ALOAD,0);
-                            mv.visitMethodInsn(INVOKESTATIC,"an/Echo", prefix+"End","(Ljava/lang/Object;)V",false);
+                            mv.visitMethodInsn(INVOKESTATIC,"an/Echo", hook+"End","(Ljava/lang/Object;)V",false);
                         }
                         super.visitInsn(op);
                     }
                 };
             }
         },0);
-        if (hits[0]!=1) throw new AssertionError(path);
+        if (hits[0]!=(method.equals("close")?2:1)) throw new AssertionError(path);
         Path file = Path.of(dir,path);
         Files.createDirectories(file.getParent());
         Files.write(file,writer.toByteArray());
