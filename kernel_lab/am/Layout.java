@@ -9,12 +9,20 @@ import org.openjdk.jol.vm.VM;
 import static lab.Depth.field;
 
 public class Layout {
+    private static java.lang.instrument.Instrumentation agent;
+
+    public static void premain(String args, java.lang.instrument.Instrumentation instrumentation) {
+        agent = instrumentation;
+    }
+
     static final Object obj = new Object();
     static final ResourceLeakDetector<Object> detector = new ResourceLeakDetector<>(Object.class, 128);
 
     static long show(String label, Object o, boolean verbose) {
         ClassLayout layout = ClassLayout.parseInstance(o);
-        if (verbose) System.out.println(layout.toPrintable());
+        long actual = agent.getObjectSize(o);
+        if (layout.instanceSize() != actual) throw new AssertionError(label + " " + actual);
+        if (verbose) System.out.println(ClassLayout.parseClass(o.getClass()).toPrintable());
         System.out.printf("%s %s %d%n", label, o.getClass().getName(), layout.instanceSize());
         return layout.instanceSize();
     }
@@ -59,5 +67,6 @@ public class Layout {
         inspect(0, true);
         inspect(32, false);
         inspect(128, false);
+        System.out.println("Instrumentation.getObjectSize matched all JOL sizes");
     }
 }
