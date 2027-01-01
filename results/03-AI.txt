@@ -1,0 +1,53 @@
+RTT>=1ms block level id rtt_ns gap_ns 1 deep 215 4808293 48000
+RTT>=1ms block level id rtt_ns gap_ns 3 deep 243 5086924 49000
+RTT>=1ms block level id rtt_ns gap_ns 4 timeline 871 1865811 NA
+RTT: level requests median_of_p50_us median_of_p99_us max_us runs_max_ge_1ms
+bare 7624 92.284 215.622 4753.954 2
+timeline 7620 92.704 227.008 1865.811 1
+packet 7608 132.697 242.477 654.521 0
+kernel 7547 136.183 259.480 655.031 0
+probe 7432 171.158 305.903 620.239 0
+deep 7483 180.583 289.007 5086.924 2
+split 7520 193.781 317.498 571.340 0
+Gap: level matched median_of_p50_us median_of_p99_us max_us ge134us ge1ms
+kernel 7545 5.000 18.000 122.000 0 0
+probe 7408 34.500 65.000 274.000 17 0
+deep 7466 40.500 67.000 194.000 4 0
+split 7516 50.000 90.500 249.000 27 0
+RTT50 from to paired_deltas_us_by_block median_delta_us
+bare timeline -0.070 2.549 -0.115 -0.675 -0.092
+timeline packet 37.900 37.231 42.116 43.461 40.008
+packet kernel 6.545 5.400 2.091 0.170 3.745
+kernel probe 37.126 33.176 34.366 36.335 35.350
+probe deep 6.230 6.249 9.444 9.406 7.827
+deep split 14.216 17.706 17.150 11.170 15.683
+bare packet 37.830 39.780 42.001 42.786 40.891
+bare kernel 44.375 45.180 44.092 42.956 44.233
+bare probe 81.501 78.356 78.458 79.291 78.874
+bare deep 87.731 84.605 87.902 88.697 87.817
+bare split 101.947 102.311 105.052 99.867 102.129
+RTT99 from to paired_deltas_us_by_block median_delta_us
+bare timeline 14.985 11.689 -37.492 8.604 10.146
+timeline packet -9.741 11.337 89.079 19.601 15.469
+packet kernel 20.782 16.361 3.188 22.339 18.572
+kernel probe 76.815 72.544 26.936 27.177 49.861
+probe deep -24.930 -46.235 -3.925 4.314 -14.428
+deep split 53.804 22.756 43.362 8.960 33.059
+bare packet 5.244 23.026 51.587 28.205 25.616
+bare kernel 26.026 39.387 54.775 50.544 44.965
+bare probe 102.841 111.931 81.711 77.721 92.276
+bare deep 77.911 65.696 77.786 82.035 77.849
+bare split 131.715 88.452 121.148 90.995 106.072
+gap50 from to paired_deltas_us_by_block median_delta_us
+kernel probe 30.000 29.000 30.000 29.000 29.500
+probe deep 6.000 5.000 6.000 6.000 6.000
+deep split 9.000 11.000 9.000 10.000 9.500
+kernel deep 36.000 34.000 36.000 35.000 35.500
+kernel split 45.000 45.000 45.000 45.000 45.000
+gap99 from to paired_deltas_us_by_block median_delta_us
+kernel probe 63.000 74.000 35.000 39.000 51.000
+probe deep -4.000 -22.000 11.000 8.000 2.000
+deep split 34.000 9.000 41.000 13.000 23.500
+kernel deep 59.000 52.000 46.000 47.000 49.500
+kernel split 93.000 61.000 87.000 60.000 74.000
+total 52834 individual 45210 eligible 29982 linked 29935

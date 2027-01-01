@@ -30,7 +30,7 @@ def launch(inst, binary):
     os.execl(binary,binary)
 
 
-def capture(env, binary, rows, instrument=None):
+def capture(env, binary, rows, instrument=None, sys_only=False):
     inst = ROOT/'instances'/('echo_replay'+str(os.getpid()))
     sched = ROOT/'instances'/('wake_replay'+str(os.getpid()))
     name = 'rtping'+str(os.getpid())
@@ -67,6 +67,8 @@ def capture(env, binary, rows, instrument=None):
             assert a==b and abs(after-before)<50000
             data += part
         for line in data.splitlines():
+            if sys_only and 'sys_enter:' not in line and 'sys_exit:' not in line:
+                continue
             m = re.search(r'-(\d+)\s+.*? (\d+)\.(\d+): (.*)',line)
             if m:
                 t = int(m[2])*10**9+int(m[3].ljust(9,'0'))+(before+after)//2

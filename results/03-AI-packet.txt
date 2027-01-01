@@ -1,0 +1,7 @@
+tcpdump version 4.9.3
+libpcap version 1.9.1 (with TPACKET_V3)
+setsockopt(3, SOL_PACKET, PACKET_VERSION, [1], 4) = 0
+setsockopt(3, SOL_PACKET, PACKET_RX_RING, ADDR, 28) = 0
+setsockopt(3, SOL_SOCKET, SO_ATTACH_FILTER, {len=1, filter=ADDR}, 16) = 0
+setsockopt(3, SOL_SOCKET, SO_ATTACH_FILTER, {len=20, filter=ADDR}, 16) = 0
+listening on lo, link-type EN10MB (Ethernet), capture size 128 bytes

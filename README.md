@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AI · 계측을 켜면서 RTT와 Go 복귀 시간 비교
+
+[실험 보고서](docs/03-AI.md) · [28회 결과](results/03-AI.csv) · [검증 결과](results/03-AI.txt)
+
+52,834건을 측정했다. 커널 추적에 Go와 커널 내부 계측을 더했을 때 epoll 반환부터 read 진입까지의 중앙값이 네 블록 모두 45µs 늘었다. 기본 RTT 측정만 남긴 상태에서도 최대 4.754ms가 관측됐다.
+
 ## 03-AH · Go 스케줄러의 지연과 uprobe 계측 시간 구분하기
 
 [실험 보고서](docs/03-AH.md) · [검증 결과](results/03-AH-summary.txt)
