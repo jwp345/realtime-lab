@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AW · record0 성능 실험의 신뢰성 검증
+
+[실험 보고서](docs/03-AW.md) · [사전 검정 계획](kernel_lab/aw/plan.md) · [12쌍 원본 비교](results/03-AW/primary.csv) · [전체 조건](results/03-AW/summary.csv)
+
+추적된 응답 캐시 하나를 공유할 때의 개선은 재현됐다. 자연 샘플링에서는 처리량 개선이 불확실했고, 사용 가능한 CPU와 계측 방식에 따라 개선 폭이 달랐다.
+
 ## 03-AV · TCP 응답 캐시에서 record0 재시도 비용과 힌트 호환성
 
 [설계와 실험 결과](docs/03-AV.md) · [측정 요약](results/03-AV/summary.csv) · [스택만 재사용하는 실험 패치](kernel_lab/av/refresh.patch)

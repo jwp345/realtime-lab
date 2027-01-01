@@ -1,0 +1,8 @@
+arm,ratio_of,ratio,lo,hi,wins
+original,probe_vs_std,0.94554,0.91148,0.97687,1
+original,std_vs_bare,0.99695,0.953,1.05187,2
+refresh,probe_vs_std,0.98318,0.85639,1.08839,3
+refresh,std_vs_bare,0.94982,0.89992,0.99954,1
+bare,refresh_vs_original,2.37769,2.28555,2.48311,6
+std,refresh_vs_original,2.26529,2.04693,2.51136,6
+probe,refresh_vs_original,2.35548,2.21611,2.49136,6

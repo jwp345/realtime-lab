@@ -1,4 +1,4 @@
-param([string]$Jdk=$env:JAVA_HOME)
+param([string]$Jdk=$env:JAVA_HOME,[switch]$BuildOnly)
 $ErrorActionPreference='Stop'
 $base='bin/av'
 $cp="$base/classes;bin/au/lib/*;bin/at/annotations-26.0.2.jar"
@@ -13,6 +13,7 @@ if (hint != null) {
                         newHead.next = prevHead;
 '@)
 foreach ($arm in 'refresh','tail-refresh') {
+    if ($BuildOnly -and $arm -eq 'tail-refresh') {return}
     if ($arm -eq 'tail-refresh') {
         $s=$s.Replace('boolean dropped;', 'int retries = -1; boolean dropped;').Replace('} while (!headUpdater.compareAndSet(this, oldHead, newHead));','retries++; } while (!headUpdater.compareAndSet(this, oldHead, newHead)); lab.Tail.done(hint, retries);')
     }

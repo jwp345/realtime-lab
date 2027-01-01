@@ -1,4 +1,4 @@
-param([string]$Jdk=$env:JAVA_HOME,[switch]$Smoke)
+param([string]$Jdk=$env:JAVA_HOME,[switch]$Smoke,[switch]$LateNarrow)
 $ErrorActionPreference='Stop'
 $base='bin/aw'
 $java="$Jdk/bin/java.exe"
@@ -34,6 +34,10 @@ $plan=foreach($case in 'shared','probe','natural','local','pooled','narrow','lar
 $plan=$plan | Sort-Object sort
 if($Smoke){$plan=$plan | Where-Object {$_.scenario -in 'narrow','large','probe','natural' -and $_.pair -eq 1}}
 $root=if($Smoke){"$base/smoke"}else{"$base/experiment"}
+if ($LateNarrow) {
+    $plan=$plan | Where-Object {$_.scenario -eq 'narrow'}
+    $root="$base/narrow"
+}
 $null=New-Item -ItemType Directory -Force $root
 $plan | Export-Csv -NoTypeInformation "$root/plan.csv"
 'sequence,case,mask,arm,pair,kind,phase,sampled,replies,elapsed_ns,bytes,cpu_ns,p99_ns,gcs,gc_ms,jit_ms,plain_ok,plain_fail,hint_ok,hint_fail,max_ns' | Set-Content -Encoding ascii "$root/runs.csv"
@@ -43,6 +47,7 @@ foreach($p in $plan) {
     $kind=if($case -in 'narrow','large','probe'){'shared'}else{$case}
     $mask=if($case -eq 'narrow'){5}else{4095}
     $windows=if($case -eq 'shared'){8}elseif($case -in 'large','natural'){1}else{2}
+    if ($LateNarrow) {$windows=8}
     $opts=if($case -eq 'large'){'-Xms2560m -Xmx2560m -Xmn2048m'}else{'-Xms512m -Xmx512m'}
     $arms=if($p.first -eq 'original'){'original','refresh'}else{'refresh','original'}
     foreach($arm in $arms) {

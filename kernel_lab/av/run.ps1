@@ -1,4 +1,4 @@
-param([string]$Jdk=$env:JAVA_HOME,[int]$N=8192,[switch]$LongOnly)
+param([string]$Jdk=$env:JAVA_HOME,[int]$N=8192,[switch]$LongOnly,[switch]$BuildOnly)
 $ErrorActionPreference='Stop'
 $base='bin/av'
 $cp="$base/classes;bin/au/lib/*;bin/at/annotations-26.0.2.jar"
@@ -54,6 +54,7 @@ foreach ($arm in 'original','probe','guard','guardprobe') {
     & "$Jdk/bin/javac.exe" --release 8 -proc:none -cp $cp -d $dir "$dir/$file"
     if ($LASTEXITCODE) {throw 'compile'}
 }
+if ($BuildOnly) {return}
 'fork,arm,loops,allocator,kind,batch,replies,elapsed_ns,allocated,cpu_ns,p99_batch_ns,plain_ok,plain_fail,hint_ok,hint_fail' | Set-Content -Encoding ascii "$base/long.csv"
 foreach ($fork in 1,2,3) {
     $arms=if($fork -eq 1){'probe','guardprobe','guard','original'}elseif($fork -eq 2){'original','guard'}else{'guard','original'}
