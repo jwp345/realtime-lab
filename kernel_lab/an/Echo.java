@@ -20,7 +20,8 @@ public class Echo extends ChannelInboundHandlerAdapter {
     static volatile Thread worker;
     static boolean sending, allocating, delivered, sample;
     static String label, mode;
-    static long allocAt, trackAt, closeAt, base;
+    static long allocAt, trackAt, closeAt, base, ordinal, anomalies;
+    static final long[] events = new long[300];
     static long recordAt, recordBytes, recordModel, records, hints;
     static Field hint;
     public static void recordBegin() {
@@ -106,6 +107,15 @@ public class Echo extends ChannelInboundHandlerAdapter {
         int i=t==slots[0].tracker?0:t==slots[1].tracker?1:-1;
         if (i<0) return;
         Slot s=slots[i];
+        ordinal++;
+        if (mode.startsWith("order") && anomalies<100) {
+            int actualDepth=read(t,"end");
+            long predicted=48+688*((actualDepth+31)/32);
+            if(cost!=predicted) {
+                int p=(int)anomalies++*3;
+                events[p]=ordinal; events[p+1]=i; events[p+2]=cost-predicted;
+            }
+        }
         int k=i==0 && !delivered?2:i;
         int d=read(t,k==0?"in-close":k==1?"out-close":"unused-close");
         stats[k].add(s,d,cost);
@@ -167,7 +177,7 @@ public class Echo extends ChannelInboundHandlerAdapter {
                 if(!echo.ready.await(5,TimeUnit.SECONDS)) throw new AssertionError("accept");
                 exchange(client,1);
                 group.next().submit(()->{sample=false;}).sync();
-                exchange(client,1000);
+                exchange(client,mode.equals("order-warm")?12000:1000);
                 group.next().submit(()->{
                     stats=fresh();
                     records=recordBytes=recordModel=hints=0;
@@ -201,6 +211,12 @@ public class Echo extends ChannelInboundHandlerAdapter {
         hint=Class.forName("io.netty.util.ResourceLeakDetector$TraceRecord").getDeclaredField("hintString");
         hint.setAccessible(true);
         ResourceLeakDetector.setLevel(mode.endsWith("off")?ResourceLeakDetector.Level.DISABLED:ResourceLeakDetector.Level.PARANOID);
+        if(mode.startsWith("order")) {
+            for(int n:mode.equals("order-swap")?new int[]{1,0,2}:new int[]{0,1,2}) run(false,n);
+            for(int i=0;i<anomalies*3;i+=3)
+                System.err.println("close_number="+events[i]+" kind="+events[i+1]+" extra="+events[i+2]);
+            return;
+        }
         for(boolean ep:new boolean[]{false,true})
             for(int n:new int[]{0,1,2,3,4,5,6,7,8,12,16,24,32}) run(ep,n);
     }

@@ -14,11 +14,11 @@ javac --add-exports "$exported" -cp "$d/lib/*" -d "$d/base" kernel_lab/an/*.java
 java --add-exports "$exported" -cp "$d/base:$d/lib/*" an.Patch "$d/alloc" "$d/probe"
 { uname -srm; java -version 2>&1; } > "$out/env.txt"
 for fork in 1 2; do
-  for mode in record plain-zero; do
+  for mode in order-base order-swap order-warm; do
     args=()
     cp="$d/base:$d/lib/*"
     case $mode in
-      record) cp="$d/probe:$d/alloc:$cp";;
+      record|order-*) cp="$d/probe:$d/alloc:$cp";;
       plain-zero) args=(-Dio.netty.leakDetection.targetRecords=0);;
       alloc-*) cp="$d/alloc:$cp";;
     esac
