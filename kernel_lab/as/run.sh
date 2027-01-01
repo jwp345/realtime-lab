@@ -14,11 +14,16 @@ java --add-exports "$exp" -cp "$d/base:$d/$jar" lab.Patch "$d/patch"
 for fork in 1 2 3; do
   modes="plain probe"
   if [[ $fork == 2 ]]; then modes="probe plain"; fi
-  for mode in $modes; do
+  for mode in $modes bytes hint nostack; do
     cp="$d/base:$d/$jar"
     opts=()
+    main=(lab.Race "$fork")
+    case $mode in
+      bytes|hint|nostack) main=(lab.Tail "$mode");;
+    esac
+    if [[ $mode == nostack ]]; then opts=(-XX:-StackTraceInThrowable); fi
     if [[ $mode == probe ]]; then cp="$d/patch:$cp"; opts=(-Dprobe=true); fi
     java -Xms512m -Xmx512m -XX:+UseG1GC --add-opens=java.base/java.lang=ALL-UNNAMED \
-      -Dio.netty.leakDetection.targetRecords=4 "${opts[@]}" -cp "$cp" lab.Race "$fork" | tee "$out/$fork-$mode.csv"
+      -Dio.netty.leakDetection.targetRecords=4 "${opts[@]}" -cp "$cp" "${main[@]}" | tee "$out/$fork-$mode.csv"
   done
 done
