@@ -1,0 +1,40 @@
+diff --git a/microbench/src/main/java/io/netty/microbench/util/ResourceLeakDetectorBenchmark.java b/microbench/src/main/java/io/netty/microbench/util/ResourceLeakDetectorBenchmark.java
+index e10af5b..c851f4f 100644
+--- a/microbench/src/main/java/io/netty/microbench/util/ResourceLeakDetectorBenchmark.java
++++ b/microbench/src/main/java/io/netty/microbench/util/ResourceLeakDetectorBenchmark.java
+@@ -18,0 +19 @@ import io.netty.util.ResourceLeakDetector;
++import io.netty.util.ResourceLeakTracker;
+@@ -19,0 +21,3 @@ import org.openjdk.jmh.annotations.Benchmark;
++import org.openjdk.jmh.annotations.Level;
++import org.openjdk.jmh.annotations.Param;
++import org.openjdk.jmh.annotations.Scope;
+@@ -20,0 +25,2 @@ import org.openjdk.jmh.annotations.Setup;
++import org.openjdk.jmh.annotations.State;
++import org.openjdk.jmh.annotations.TearDown;
+@@ -35,0 +42,26 @@ public class ResourceLeakDetectorBenchmark extends AbstractMicrobenchmark {
++
++    // open() keeps the disabled baseline inherited from AbstractMicrobenchmarkBase.
++    @State(Scope.Benchmark)
++    public static class Detection {
++        @Param({ "DISABLED", "SIMPLE", "PARANOID" })
++        public ResourceLeakDetector.Level level;
++
++        private ResourceLeakDetector.Level previous;
++
++        @Setup(Level.Trial)
++        public void enable() {
++            previous = ResourceLeakDetector.getLevel();
++            ResourceLeakDetector.setLevel(level);
++        }
++
++        @TearDown(Level.Trial)
++        public void restore() {
++            ResourceLeakDetector.setLevel(previous);
++        }
++    }
++
++    @Benchmark
++    public boolean trackAndClose(Detection detection) {
++        ResourceLeakTracker<Object> tracker = detector.track(DUMMY);
++        return tracker != null && tracker.close(DUMMY);
++    }
