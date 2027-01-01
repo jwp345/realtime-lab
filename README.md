@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AO · close 구간의 추가 6,304 B
+
+[JFR과 HotSpot 분석](docs/03-AO.md) · [객체별 할당량](results/03-AO/objects.csv)
+
+합성 생성자를 C2로 컴파일하기 전 매개변수 클래스를 처음 로드하며 워커에 124개 객체가 추가로 할당됐다.
+
 ## 03-AN · 실제 NIO와 Epoll Echo 서버의 ByteBuf 추적 비용
 
 [실험 보고서](docs/03-AN.md) · [핸들러 수별 결과](results/03-AN/summary.csv) · [재현 코드](kernel_lab/an)

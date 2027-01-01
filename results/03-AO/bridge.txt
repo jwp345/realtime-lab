@@ -1,0 +1,13 @@
+  io.netty.util.ResourceLeakDetector$TraceRecord(boolean, io.netty.util.ResourceLeakDetector$1);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: invokespecial #129                // Method "<init>":(Z)V
+       5: return
+--
+      33: invokespecial #164                // Method io/netty/util/ResourceLeakDetector$TraceRecord."<init>":(ZLio/netty/util/ResourceLeakDetector$1;)V
+      36: goto          40
+      39: aconst_null
+      40: invokevirtual #85                 // Method java/util/concurrent/atomic/AtomicReferenceFieldUpdater.set:(Ljava/lang/Object;Ljava/lang/Object;)V
+      43: iconst_1
+      44: ireturn

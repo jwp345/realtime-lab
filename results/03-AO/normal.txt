@@ -1,0 +1,5 @@
+5375 load io.netty.util.ResourceLeakDetector$1
+5375 compile io.netty.util.ResourceLeakDetector$TraceRecord.<init>(ZLio/netty/util/ResourceLeakDetector$1;)V level=4
+close=1001 mx=736 predicted=736 events=0 ns=1012
+close=1002 mx=1424 predicted=1424 events=0 ns=1502
+close=5375 mx=7040 predicted=736 events=0 ns=4501698
