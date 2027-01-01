@@ -13,5 +13,5 @@ javac --release 21 -cp "$p/*" -d "$p" kernel_lab/ak/FirstSample.java
   uname -srm
   grep '^PRETTY_NAME=' /etc/os-release
   findmnt -n -o FSTYPE -T "$p"
-  python3 -Bu kernel_lab/ak/run.py bin/ak "$v" 5 "bin/ak/ubuntu-$v.csv.gz"
+  python3 -Bu kernel_lab/ak/run.py bin/ak "$v" 6 "bin/ak/ubuntu-$v.csv.gz"
 } | tee "bin/ak/ubuntu-$v.txt"

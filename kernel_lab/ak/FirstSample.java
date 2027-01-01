@@ -6,6 +6,7 @@ import io.netty.channel.*;
 import io.netty.channel.nio.NioEventLoopGroup;
 import io.netty.channel.socket.nio.NioServerSocketChannel;
 import io.netty.util.ResourceLeakDetector;
+import io.netty.util.ResourceLeakDetectorFactory;
 import java.net.InetSocketAddress;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -66,6 +67,12 @@ public final class FirstSample extends DefaultMaxMessagesRecvByteBufAllocator {
                     }
                 }).bind("127.0.0.1",0).sync().channel();
             long t = System.nanoTime();
+            if (mode.equals("prime")) {
+                Object obj = new Object();
+                ResourceLeakDetector<Object> detector = ResourceLeakDetectorFactory.instance()
+                    .newResourceLeakDetector(Object.class, 1);
+                if (!detector.trackForcibly(obj).close(obj)) throw new AssertionError();
+            }
             if (mode.equals("preload")) {
                 Class.forName("io.netty.util.ResourceLeakDetector$DefaultResourceLeak");
                 Class.forName("io.netty.util.ResourceLeakDetector$TraceRecord");

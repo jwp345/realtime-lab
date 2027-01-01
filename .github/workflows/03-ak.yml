@@ -10,19 +10,16 @@ jobs:
   measure:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
-    strategy:
-      fail-fast: false
-      matrix:
-        version: [4.1.142.Final, 4.2.22.Final]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - run: |
           export PATH="$JAVA_HOME_21_X64/bin:$PATH"
-          bash kernel_lab/ak/linux.sh ${{ matrix.version }}
+          bash kernel_lab/ak/linux.sh 4.1.142.Final
+          bash kernel_lab/ak/linux.sh 4.2.22.Final
       - uses: actions/upload-artifact@v4
         with:
-          name: ubuntu-${{ matrix.version }}
+          name: ubuntu-comparison
           path: bin/ak/ubuntu-*
           retention-days: 7

@@ -9,7 +9,7 @@ import subprocess as sp
 import sys
 import time
 
-modes=['cold','off','random','early','preload']
+modes=['cold','off','random','early','preload','prime']
 n=1100
 
 
@@ -53,7 +53,8 @@ if __name__=='__main__':
         out=csv.writer(f,lineterminator='\n')
         out.writerow('block,mode,preload_ns,id,allocation_ns,type,rtt_ns'.split(','))
         for block in range(int(count)):
-            order=modes[block%5:]+modes[:block%5]
+            offset=block%len(modes)
+            order=modes[offset:]+modes[:offset]
             for mode in order:
                 init,rows=run(cp,mode)
                 out.writerows((block+1,mode,init,*row) for row in rows)
