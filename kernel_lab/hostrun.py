@@ -52,6 +52,9 @@ def timestamps(d,case,rows,dest):
 
 if __name__=='__main__':
     case = sys.argv[1]
+    if case.startswith(('quietbase','quietsplit')):
+        from getp import probes as instrument, detail as report
+        os.environ['LAB_AH']='1'
     assert case.startswith(('same','apart','quiet'))
     dest = 'bin/'+case+'.data'
     assert not Path(dest).exists()

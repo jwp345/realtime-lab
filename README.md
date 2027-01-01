@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AH · Go 스케줄러의 지연과 uprobe 계측 시간 구분하기
+
+[실험 보고서](docs/03-AH.md) · [검증 결과](results/03-AH-summary.txt)
+
+기존 getp 열은 pidleget 진입 전까지의 경과 시간이다. 같은 계측 지점을 유지한 재실험에서 149µs 중 147µs가 첫 명령의 단일 실행 처리 구간에 있었다. 기존 134µs 사건에는 이 내부 기록이 없다.
+
 ## 03-AG · Windows CPU 경쟁이 줄었을 때 같은 실험 반복
 
 [실험 보고서](docs/03-AG.md) · [CPU 점유 집계](results/03-AG-load.csv) · [실측 로그](results/03-AG.txt)

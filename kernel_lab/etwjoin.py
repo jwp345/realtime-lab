@@ -79,8 +79,9 @@ def analyze(case,guest,host):
 
 
 if __name__=='__main__':
-    with gzip.open('results/03-AF-go.csv.gz','wt') as guest, gzip.open('results/03-AF-host.csv.gz','wt') as host:
+    tag = '03-AH' if sys.argv[1:2]==['--ah'] else '03-AF'
+    with gzip.open(f'results/{tag}-go.csv.gz','wt') as guest, gzip.open(f'results/{tag}-host.csv.gz','wt') as host:
         print('case,id,resp_ns,rx,ep_exit,gap,'+','.join(stages)+',read_enter,off_min,off_max',file=guest)
         print('case,out_ns,in_ns,cpu_out,cpu_in,old_state,reason_raw',file=host)
-        for case in sys.argv[1:]:
+        for case in sys.argv[2 if tag=='03-AH' else 1:]:
             analyze(case,guest,host)

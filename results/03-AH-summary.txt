@@ -1,0 +1,29 @@
+quietsplit401 buffers [('484120', '484120'), ('86760', '86760')] requests 1830 linked 1828
+quietbase402 buffers [('365882', '365882'), ('69704', '69704')] requests 1842 linked 1838
+quietbase403 buffers [('375375', '375375'), ('85927', '85927')] requests 1874 linked 1869
+quietsplit404 buffers [('486645', '486645'), ('87057', '87057')] requests 1895 linked 1891
+quietbase405 buffers [('376459', '376459'), ('86323', '86323')] requests 1888 linked 1887
+quietsplit406 buffers [('488988', '488988'), ('86847', '86847')] requests 1886 linked 1880
+quietbase407 buffers [('379024', '379024'), ('86913', '86913')] requests 1905 linked 1901
+quietsplit408 buffers [('489598', '489598'), ('86789', '86789')] requests 1875 linked 1868
+quietbase409 buffers [('376573', '376573'), ('86103', '86103')] requests 1886 linked 1884
+quiet307 369 window 5000 139000 pauses [(-19980, -2380), (195920, 259920)] off range 0 17600
+quietsplit408 1868 window 12000 214000 pauses [(-49244, -6244)] off range 0 34506
+long quietsplit401 750 179000 (165000, 'lockin', 'arch_uprobe_pre_xol')
+quietsplit401 1828 median 12000.0 p99 32000 max 179000 id 750 >=134us 1
+quietbase402 1838 median 3000.0 p99 15000 max 40000 id 677 >=134us 0
+long quietbase403 299 149000 (147000, 'arch_uprobe_pre_xol', 'uprobe_notify_resume')
+quietbase403 1869 median 2000 p99 16000 max 149000 id 299 >=134us 1
+long quietsplit404 215 147000 (132000, 'uprobe_notify_resume', 'clockout')
+long quietsplit404 270 472000 (445000, 'arch_uprobe_pre_xol', 'hrtimer_expire_entry')
+long quietsplit404 1403 195000 (180000, 'arch_uprobe_pre_xol', 'uprobe_notify_resume')
+long quietsplit404 1859 141000 (127000, 'clockout', 'arch_uprobe_pre_xol')
+quietsplit404 1891 median 12000 p99 30000 max 472000 id 270 >=134us 4
+quietbase405 1887 median 3000 p99 15000 max 22000 id 296 >=134us 0
+quietsplit406 1880 median 12000.0 p99 28000 max 78000 id 1335 >=134us 0
+quietbase407 1901 median 3000 p99 15000 max 45000 id 463 >=134us 0
+long quietsplit408 1868 217000 (202000, 'uprobe_notify_resume', 'arch_uprobe_post_xol')
+quietsplit408 1868 median 12000.0 p99 28000 max 217000 id 1868 >=134us 1
+quietbase409 1884 median 3000.0 p99 16000 max 19000 id 336 >=134us 0
+base 9379 median 3000 p99 15000 max 149000 id 299 >=134us 1
+split 7467 median 12000 p99 29000 max 472000 id 270 >=134us 6

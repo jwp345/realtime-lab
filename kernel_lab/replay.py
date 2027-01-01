@@ -20,6 +20,9 @@ def launch(inst, binary):
     pid = re.search(r'-(\d+)\s+.*client-start', data)[1]
     (inst/'set_event_pid').write_text(pid)
     (inst/'options/event-fork').write_text('1')
+    if os.getenv('LAB_AH'):
+        from getp import enable
+        enable(inst,pid)
     for side in ('enter','exit'):
         event = inst/'events/raw_syscalls'/('sys_'+side)
         (event/'filter').write_text('id == 0 || id == 1 || id == 281')
@@ -38,6 +41,8 @@ def capture(env, binary, rows, instrument=None):
         sched.mkdir()
         for src in (sched,inst):
             (src/'buffer_size_kb').write_text('8192')
+        if os.getenv('LAB_AH'):
+            (inst/'per_cpu/cpu10/buffer_size_kb').write_text('49152')
         (sched/'trace_clock').write_text('mono')
         for event, filt in [('sched_switch',f'prev_comm == "{name}" || next_comm == "{name}"'),
                             ('sched_wakeup',f'comm == "{name}"')]:
