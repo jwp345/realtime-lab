@@ -1,0 +1,22 @@
+diff --git a/common/src/main/java/io/netty/util/ResourceLeakDetector.java b/common/src/main/java/io/netty/util/ResourceLeakDetector.java
+index 0705d4c..35a0bb9 100644
+--- a/common/src/main/java/io/netty/util/ResourceLeakDetector.java
++++ b/common/src/main/java/io/netty/util/ResourceLeakDetector.java
+@@ -484 +484 @@ public class ResourceLeakDetector<T> {
+-                TraceRecord newHead;
++                TraceRecord newHead = null;
+@@ -502 +502,7 @@ public class ResourceLeakDetector<T> {
+-                    newHead = hint != null ? new TraceRecord(prevHead, hint) : new TraceRecord(prevHead);
++                    if (newHead == null) {
++                        newHead = hint != null ? new TraceRecord(prevHead, hint) : new TraceRecord(prevHead);
++                    } else {
++                        // Only a failed CAS reaches here. Never relink a published record.
++                        newHead.next = prevHead;
++                        newHead.pos = prevHead.pos + 1;
++                    }
+@@ -687,2 +693,3 @@ public class ResourceLeakDetector<T> {
+-        private final TraceRecord next;
+-        private final int pos;
++        // Only the creating thread may write these fields, and only before publication.
++        private TraceRecord next;
++        private int pos;
