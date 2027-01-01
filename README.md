@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AQ · 누수 감지 레벨별 TCP 처리량과 꼬리 지연
+
+[실험 보고서](docs/03-AQ.md) · [42개 측정 구간과 중앙값](results/03-AQ/summary.csv)
+
+격리된 Linux VM에서 8,000요청/초와 동시 연결 32개 고부하를 비교했다. PARANOID의 접근 기록 범위를 줄인 대조군도 별도로 측정했다.
+
 ## 03-AP · targetRecords=4와 접근 기록 42개
 
 [체인 교체 확률과 할당량](docs/03-AP.md) · [다섯 설정 실측](results/03-AP/summary.csv)

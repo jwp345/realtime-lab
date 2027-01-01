@@ -2,7 +2,7 @@
 set -euo pipefail
 export LC_ALL=C
 d=$(mktemp -d)
-out=bin/aq/results
+out=bin/aq/results/${1:-levels}
 mkdir -p "$out" "$d/lib"
 while read -r hash file; do
   a=${file%-4.2.22.Final*}
