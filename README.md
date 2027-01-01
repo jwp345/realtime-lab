@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AR · record0 설계 이력과 교체 확률 검증
+
+[커밋·이슈·PR 조사](docs/03-AR.md) · [기록 길이별 검산](results/03-AR/probability.csv)
+
+Netty 4.2의 주석과 실제 교체 분기를 대조했다. 길이 8, targetRecords=4일 때 기존 head 교체율은 이론 93.75%, 실측 93.78%였다.
+
 ## 03-AQ · 누수 감지 레벨별 TCP 처리량과 꼬리 지연
 
 [실험 보고서](docs/03-AQ.md) · [42개 측정 구간과 중앙값](results/03-AQ/summary.csv)
