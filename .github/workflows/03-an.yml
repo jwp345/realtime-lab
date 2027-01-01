@@ -1,0 +1,25 @@
+name: 03-AN Netty TCP echo allocation
+on:
+  push:
+    branches: [experiment/03-an]
+    paths: ['kernel_lab/an/**', '.github/workflows/03-an.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  echo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          export PATH="$JAVA_HOME_21_X64/bin:$PATH"
+          bash kernel_lab/an/run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: an-echo
+          path: bin/an/results/
+          retention-days: 7

@@ -1,0 +1,7 @@
+b87a94d774976f7e72bc4b4487343b5cdef992ff92364407e5559466414e2777  netty-buffer-4.2.22.Final.jar
+89899df1c280adbc22199d1c3434275a76de449ca168dd4bb6c7d4c81305bf93  netty-common-4.2.22.Final.jar
+669ac9e6f4ffbad845f43fdf91a9a0bfde7ae25b38c937de689d6f15b0f089c6  netty-resolver-4.2.22.Final.jar
+984bbce43cc44c5af00d74b67352d8876900460d7b9c1dde3e95325d0e57af44  netty-transport-4.2.22.Final.jar
+dd96173a1dae02f6fad0f5341ca76034b728a8eb5c868e817fe854e5a4d3f8b1  netty-transport-classes-epoll-4.2.22.Final.jar
+c1af1f0b7db1c735269c4eaf9762c9b2b93c41aa99ab8906abdcb0f5b08ccab9  netty-transport-native-epoll-4.2.22.Final-linux-x86_64.jar
+f64e09f8641adaad8bddf9276b359e6574cb51d7f87221fa0f999cae879932bf  netty-transport-native-unix-common-4.2.22.Final.jar
