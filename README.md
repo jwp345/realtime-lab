@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AV · TCP 응답 캐시에서 record0 재시도 비용과 힌트 호환성
+
+[설계와 실험 결과](docs/03-AV.md) · [측정 요약](results/03-AV/summary.csv) · [스택만 재사용하는 실험 패치](kernel_lab/av/refresh.patch)
+
+힌트 없는 접근만 최적화했을 때 다른 호출에 재시도가 몰렸다. 스택은 재사용하고 힌트는 재평가하는 방식으로 TCP 응답과 호출별 재시도 분포를 비교했다.
+
 ## 03-AU · record0의 설계 이력과 TCP 방송 중 CAS 경쟁
 
 [조사 보고서](docs/03-AU.md) · [54회 집계](results/03-AU/summary.csv) · [Netty NIO 실험](kernel_lab/au)

@@ -1,0 +1,7 @@
+type,fork,arm,hint,calls,retries,p99,max,ge8,ge32,ge128
+tail,1,refresh,0,655458,657330,2,5,0,0,0
+tail,1,refresh,1,131121,135480,2,8,1,0,0
+tail,2,refresh,0,655440,656679,2,21,5,0,0
+tail,2,refresh,1,131112,134759,2,7,0,0,0
+tail,3,refresh,0,655418,656806,2,4,0,0,0
+tail,3,refresh,1,131101,136891,2,6,0,0,0

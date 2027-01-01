@@ -1,0 +1,44 @@
+arm=reuse target=4 trackClose=true
+forced=update rounds=250 slowCallbacks=500 exceptions=0
+forced=throws rounds=250 slowCallbacks=500 exceptions=250
+forced=close rounds=250 slowCallbacks=250 exceptions=0
+forced=clear rounds=250 slowCallbacks=250 exceptions=0
+writers rounds=200 calls=102400 kept=2333 dropped=100067 doubleWalks=1461097
+closeRace rounds=1000 winners=1000
+PASS
+arm=reuse target=4 trackClose=false
+forced=update rounds=250 slowCallbacks=500 exceptions=0
+forced=throws rounds=250 slowCallbacks=500 exceptions=250
+forced=close rounds=250 slowCallbacks=250 exceptions=0
+forced=clear rounds=250 slowCallbacks=250 exceptions=0
+writers rounds=200 calls=102400 kept=2339 dropped=100061 doubleWalks=1159115
+closeRace rounds=1000 winners=1000
+PASS
+arm=reuse target=1024 trackClose=true
+forced=update rounds=250 slowCallbacks=500 exceptions=0
+forced=throws rounds=250 slowCallbacks=500 exceptions=250
+forced=close rounds=250 slowCallbacks=250 exceptions=0
+forced=clear rounds=250 slowCallbacks=250 exceptions=0
+writers rounds=200 calls=102400 kept=102400 dropped=0 doubleWalks=43125
+closeRace rounds=1000 winners=1000
+PASS
+arm=reuse target=0 trackClose=true
+closeRace rounds=1000 winners=1000
+PASS
+No-hint writers
+arm=reuse target=4 trackClose=true
+forced=update rounds=250 slowCallbacks=500 exceptions=0
+forced=throws rounds=250 slowCallbacks=500 exceptions=250
+forced=close rounds=250 slowCallbacks=250 exceptions=0
+forced=clear rounds=250 slowCallbacks=250 exceptions=0
+writers rounds=200 calls=102400 kept=2357 dropped=100043 doubleWalks=267636
+closeRace rounds=1000 winners=1000
+PASS
+arm=reuse target=1024 trackClose=true
+forced=update rounds=250 slowCallbacks=500 exceptions=0
+forced=throws rounds=250 slowCallbacks=500 exceptions=250
+forced=close rounds=250 slowCallbacks=250 exceptions=0
+forced=clear rounds=250 slowCallbacks=250 exceptions=0
+writers rounds=200 calls=102400 kept=102400 dropped=0 doubleWalks=6579
+closeRace rounds=1000 winners=1000
+PASS

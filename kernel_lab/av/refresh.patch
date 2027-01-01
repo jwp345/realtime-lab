@@ -1,0 +1,26 @@
+diff --git a/common/src/main/java/io/netty/util/ResourceLeakDetector.java b/common/src/main/java/io/netty/util/ResourceLeakDetector.java
+index 0705d4c..6c86936 100644
+--- a/common/src/main/java/io/netty/util/ResourceLeakDetector.java
++++ b/common/src/main/java/io/netty/util/ResourceLeakDetector.java
+@@ -484 +484 @@ public class ResourceLeakDetector<T> {
+-                TraceRecord newHead;
++                TraceRecord newHead = null;
+@@ -502 +502,10 @@ public class ResourceLeakDetector<T> {
+-                    newHead = hint != null ? new TraceRecord(prevHead, hint) : new TraceRecord(prevHead);
++                    if (newHead == null) {
++                        newHead = hint != null ? new TraceRecord(prevHead, hint) : new TraceRecord(prevHead);
++                    } else {
++                        if (hint != null) {
++                            newHead.hintString = hint instanceof ResourceLeakHint ?
++                                    ((ResourceLeakHint) hint).toHintString() : hint.toString();
++                        }
++                        newHead.next = prevHead;
++                        newHead.pos = prevHead.pos + 1;
++                    }
+@@ -686,3 +695,3 @@ public class ResourceLeakDetector<T> {
+-        private final String hintString;
+-        private final TraceRecord next;
+-        private final int pos;
++        private String hintString;
++        private TraceRecord next;
++        private int pos;
