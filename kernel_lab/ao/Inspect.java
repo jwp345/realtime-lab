@@ -21,10 +21,12 @@ public class Inspect {
                     if (r.getStartTime().isBefore(w.getStartTime()) || r.getStartTime().isAfter(w.getEndTime())) continue;
                     long n=w.getLong("ordinal");
                     if(type.equals("jdk.Compilation")) {
-                        System.out.println(n+" compile "+method(r.getValue("method"))+" level="+r.getShort("compileLevel"));
+                        RecordedMethod m=r.getValue("method");
+                        System.out.println(n+" compile "+method(m)+m.getDescriptor()+" level="+r.getShort("compileLevel"));
                         continue;
                     }
                     if(r.getThread()==null || r.getThread().getJavaThreadId()!=w.getThread().getJavaThreadId()) continue;
+                    if(type.equals("jdk.ClassLoad")) System.out.println(n+" load "+r.getClass("loadedClass").getName());
                     if(type.startsWith("jdk.ObjectAllocation")) {
                         long b=r.getLong("allocationSize");
                         sums.merge(n,b,Long::sum);
