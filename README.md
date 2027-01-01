@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AL · Netty 4.2 누수 추적의 처리량과 할당량
+
+[JMH 실험 보고서](docs/03-AL.md) · [영문 PR 초안](docs/03-AL-PR.md) · [변경안](kernel_lab/al/netty.patch) · [검증 결과](results/03-AL/summary.csv)
+
+기존 open()을 유지하고 trackAndClose()로 표본 생성과 종료 비용을 측정했다. SIMPLE은 12.13 B/op, PARANOID는 1,552 B/op였다. 별도 실험에서 종료 스택 기록의 영향을 분리했다.
+
 ## 03-AK · 독립 Ubuntu VM에서 Netty 4.1·4.2 첫 표본 비용 검증
 
 [실험 보고서와 기여 후보](docs/03-AK.md) · [실측 결과](results/03-AK/summary.txt) · [벤치마크 반환값 검증](results/03-AK/benchmark.txt)
