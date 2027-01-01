@@ -1,0 +1,4 @@
+diag,advanced,4,inside,unpooled,16384,4,372,0,1922,187,4774,1652
+roots=124 affected=123 rootFailures=1839 otherFailures=0
+util.ResourceLeakDetector$DefaultResourceLeak.record0 > util.ResourceLeakDetector$DefaultResourceLeak.record > buffer.AdvancedLeakAwareByteBuf.release > util.ReferenceCountUtil.release > util.ReferenceCountUtil.safeRelease > channel.ChannelOutboundBuffer.remove > channel.ChannelOutboundBuffer.removeBytes > channel.socket.nio.NioSocketChannel.doWrite > channel.AbstractChannel$AbstractUnsafe.flush0
+util.ResourceLeakDetector$DefaultResourceLeak.record0 > util.ResourceLeakDetector$DefaultResourceLeak.record > buffer.AdvancedLeakAwareByteBuf.touch > buffer.AdvancedLeakAwareByteBuf.touch > util.ReferenceCountUtil.touch > channel.DefaultChannelPipeline.touch > channel.AbstractChannelHandlerContext.write > channel.AbstractChannelHandlerContext$WriteTask.run > util.concurrent.AbstractEventExecutor.runTask

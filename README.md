@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AU · record0의 설계 이력과 TCP 방송 중 CAS 경쟁
+
+[조사 보고서](docs/03-AU.md) · [54회 집계](results/03-AU/summary.csv) · [Netty NIO 실험](kernel_lab/au)
+
+최초 구현부터 교체 시에도 CAS를 수행했다. 8개 클라이언트로 방송할 때 여러 EventLoop에서 부모 버퍼의 추적기가 경쟁하는 경로를 확인했다.
+
 ## 03-AT · record0 재시도에서 스택을 한 번만 캡처하기
 
 [실험 보고서](docs/03-AT.md) · [JMH 72회 요약](results/03-AT/summary.csv) · [두 패치와 동시성 검사](kernel_lab/at)

@@ -1,0 +1,32 @@
+bc5f605bfef20420ea1d41e52ae389c6eed2f242 2026-11-11 Notify `LeakListener` for every detected leak (#18324)
+bf036480b2e5c5759c0cc89470ac0f96e7e1d822 2025-10-02 Faster leak detector implementation for tests (#15622)
+d28a0fc6598b50fbe8f296831777cf4b653a475f 2025-09-04 Make ResourceLeakDetector.track not final (#15620)
+8e9bb78dffb456c96535efc6652314b9ad935a85 2025-07-25 Add close-tracking to our leak detector (#15512)
+5457a0b9f916afa05398755536ae0e84e5408300 2025-05-15 Remove ConcurrentSet usage and replace Collections.newSetFromMap (#15187)
+e66580721edc3e3a2415d2796ad3f8cfa4df12a6 2025-05-14 Inline PlatformDependent.threadLocalRandom() method, with java 8+ it … (#15167)
+87fc95da042894788281076f8ce558a4348d008a 2025-05-08 Refactor: fix "assign catch variable" warning (#15111)
+f36254564006d036ad8ac05017730c776c6320fc 2025-01-07 FWD: Make DefaultResourceLeak more resilient against OOM (#14638)
+a27d255fe07544f26c2ca6c9ca6a81ed2f523ce1 2023-07-06 Add resource leak listener (#13466)
+7d5fcf79d4ddb47f011a0e42575572ed63c8ab9b 2023-06-13 Always enable leak tracking for derived buffers if parent is tracked (#13436)
+3d8a62adc37d4e3ba399471abe3054f9354a0c7e 2023-02-21 Fix the hint log to use the correct level (#13236)
+ba804498ac1baf4da91275326eeba45552ab6ebf 2023-01-27 Remove LGTM annotations (#13157)
+86603872776e3ff5a60dea3c104358e486eed588 2022-02-15 Allow attaching additional metadata to ResourceLeakTrackers on creation (#12091)
+44f85bba5f47df885dbbe5243d008220bfbab5ca 2020-12-05 Ensure we don't leak the ClassLoader in the backtrace of TrackRecord.BOTTOM (#10839)
+e5951d46fc89db507ba7d2968d2ede26378f0b04 2020-10-23 Enable nohttp check during the build (#10708)
+1ca7d5db8167f904395d879b8851eb35d6f596f3 2020-10-17 Fix or suppress LGTM findings (#10689)
+3d7ec896ac92a4a4ed5f1e5d1731655acaf80a14 2020-08-11 Avoid name-clash with future java.lang.Record (#10470)
+b82258b72fdf4c733d9c4a641c6b8725b036485f 2020-01-10 Introduce `needReport` for `ResourceLeakDetector`. (#9910)
+0cde4d9cb4d19ddc0ecafc5be7c5f7c781a1f6e9 2019-12-09 Uniform null pointer check. (#9840)
+df121e5e55606a2b0d0e5995de4178e6814d194c 2019-12-04 Replace map with set. (#9833)
+c0f9364870239b3943a61e41329d88f5d8790a38 2019-07-10 Change the netty.io homepage scheme(http -> https) (#9344)
+cd3254df88b60476dc04b39915d3d70c200eb6f4 2019-01-25 Update to new checkstyle plugin (#8777) (#8780)
+63dc1f5aaac474f0bac60db861bfd6089d7fb688 2018-11-16 Allow adjusting of lead detection sampling interval. (#8568)
+28f9136824499d7bca318f4496339d82fb42c46a 2018-11-06  Replace ConcurrentHashMap at allLeaks with a thread-safe set (#8467)
+1cc692dd7de54bfffa05813a90b14670b4eb50d1 2018-10-24 Fix incorrect reachability assumption in ResourceLeakDetector (#8410)
+fc35e20e2caad93b7f9e06f39a6a201a1857b5c7 2018-10-22 Include correct duped value in DefaultResourceLeak.toString() (#8413)
+de082bf4c719f177cb068e01511bc1c69bde4cbf 2018-03-15 Correctly record creation stacktrace in ResourceLeakDetector.
+ef5ebb40c98eb1d329e8c451f402f03bf5425e52 2017-11-06 Keep all leak records up to the target amount
+e62e6df4acd8d66623fdce271e009d3fe76d203d 2017-10-23 Use WeakReferences for Resource Leaks
+740c68faed4b6c5b5f7b5daec195cf5fc5926d70 2017-10-22 Add supresswarnings to cleanup 16b1dbdf9244f831aa0cd92d5531d8cb61010b07.
+558097449cb9719f0ebd5332b954d06fe8280e86 2017-10-14 Add missed 'serialVersionUID' field for Serializable classes
+16b1dbdf9244f831aa0cd92d5531d8cb61010b07 2017-09-18 Motivation: Resource Leak Detector (RLD) tries to helpfully indicate where an object was last accessed and report the accesses in the case the object was not cleaned up. It handles lightly used objects well, but drops all but the last few accesses.
