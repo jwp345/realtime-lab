@@ -1,0 +1,126 @@
+runs 88 postwarm 167931
+minimal n 66822 max 20596710 1ms+ 29
+tail short3 213 start 220836087 rtt 4595417 parts 25880 4469530 120533 -20526 dispatch_pct 97.26 before500 True selected_to_read -
+tail short5 256 start 267465908 rtt 4655059 parts 21820 4376715 281685 -25161 dispatch_pct 94.02 before500 True selected_to_read -
+tail scaled3 55 start 57373376 rtt 4807628 parts 24440 4681372 146822 -45016 dispatch_pct 97.37 before500 True selected_to_read -
+tail flat3 257 start 271088783 rtt 4254666 parts 24361 4110242 144573 -24520 dispatch_pct 96.61 before500 True selected_to_read -
+depth n 26690 max 9496398 1ms+ 8
+tail detailshort1 32 start 31261959 rtt 8646597 parts 23730 8493380 158713 -29226 dispatch_pct 98.23 before500 True selected_to_read 8432545
+tail detailshort3 117 start 123748834 rtt 9496398 parts 25321 9332274 163683 -24880 dispatch_pct 98.27 before500 True selected_to_read 9255644
+tail detailshort6 39 start 39727432 rtt 9316008 parts 21251 9172360 155062 -32665 dispatch_pct 98.46 before500 True selected_to_read 9111894
+tail detailshort7 199 start 206104032 rtt 9139262 parts 21930 8990455 146392 -19525 dispatch_pct 98.37 before500 True selected_to_read 8927178
+tail detailshort8 333 start 349922793 rtt 8358702 parts 45551 8189039 153133 -29021 dispatch_pct 97.97 before500 True selected_to_read 8157739
+allocation n 74419 max 14707118 1ms+ 28
+tail link1 223 start 235461516 rtt 4443296 parts 20941 4343903 115472 -37010 dispatch_pct 97.76 before500 True selected_to_read -
+tail link2 223 start 233278486 rtt 4743455 parts 22391 4621446 131932 -32314 dispatch_pct 97.43 before500 True selected_to_read -
+arm runs median_rtt max_rtt count_4_to_5ms
+base 20 92831 20596710 0
+short 6 92696 4655059 2
+scaled 3 99521.0 4807628 1
+interp 3 128837.0 509508 0
+flat 3 88602.0 5456121 1
+detailshort 10 94032.0 9496398 0
+detailbase 4 92721.0 2159877 0
+natural 3 93862.0 7451224 0
+pair 3 95118.5 13578306 0
+late 3 93941 14707118 0
+early 3 94172 1196906 0
+none 3 93792 603905 0
+random 6 95304.0 6247053 0
+fixed 2 95486.5 6594039 0
+wrap 2 93909.5 6735013 0
+track 2 94871.0 716837 0
+both 2 93321.5 512378 0
+cold 2 91252 6947345 0
+tracker 2 94722 2851172 0
+record 2 93906.5 3161232 0
+link 2 93856 4743455 2
+local 2 93986 2310935 0
+sample rows: case ordinal allocation_ns rtt_ns
+first during measurement natural1 20 allocation_pct 97.17
+natural1 samples 19 first3 [(320, 7240130, 7451224), (475, 39640, 176309), (498, 40710, 149013)]
+natural2 samples 24 first3 [(12, 7945221, 8190826), (105, 33420, 176132), (152, 25190, 94851)]
+natural3 samples 23 first3 [(21, 8106419, 8387113), (101, 34580, 114087), (144, 26991, 107772)]
+first during measurement pair1 223 allocation_pct 98.27
+pair1 samples 2 first3 [(523, 13342891, 13578306), (923, 48551, 176413)]
+first during measurement pair2 223 allocation_pct 98.1
+pair2 samples 2 first3 [(523, 12792439, 13040115), (923, 48450, 175913)]
+first during measurement pair3 223 allocation_pct 98.2
+pair3 samples 2 first3 [(523, 12860623, 13096803), (923, 53201, 185754)]
+first during measurement late1 623 allocation_pct 98.51
+late1 samples 2 first3 [(923, 14488471, 14707118), (1323, 43731, 133673)]
+first during measurement late2 623 allocation_pct 98.45
+late2 samples 2 first3 [(923, 13073297, 13279420), (1323, 43631, 130352)]
+first during measurement late3 623 allocation_pct 98.36
+late3 samples 2 first3 [(923, 13254760, 13476427), (1323, 56731, 161652)]
+early1 samples 3 first3 [(100, 12955444, 13183574), (523, 63501, 224504), (923, 43431, 154183)]
+early2 samples 3 first3 [(100, 13034379, 13331225), (523, 70081, 235374), (923, 69302, 222298)]
+early3 samples 3 first3 [(100, 12832765, 13079724), (523, 58321, 231294), (923, 42361, 152277)]
+none1 samples 0 first3 []
+none2 samples 0 first3 []
+none3 samples 0 first3 []
+random1 samples 6 first3 [(44, 5722744, 5877308), (1065, 80301, 236964), (1299, 71921, 171513)]
+random2 samples 20 first3 [(61, 5780176, 6037895), (272, 56231, 210483), (277, 36831, 131692)]
+random3 samples 12 first3 [(58, 5997462, 6139801), (673, 69091, 213114), (947, 48981, 145102)]
+first during measurement random4 19 allocation_pct 95.85
+random4 samples 24 first3 [(119, 5872107, 6126516), (215, 48351, 205524), (300, 79121, 235644)]
+first during measurement random5 61 allocation_pct 97.34
+random5 samples 8 first3 [(161, 6081171, 6247053), (1042, 72991, 209739), (1147, 55871, 160743)]
+random6 samples 20 first3 [(9, 5722196, 5889839), (61, 48471, 207684), (215, 49281, 240124)]
+first during measurement fixed1 223 allocation_pct 96.75
+fixed1 samples 2 first3 [(523, 6308434, 6520063), (923, 47361, 172363)]
+first during measurement fixed2 223 allocation_pct 96.98
+fixed2 samples 2 first3 [(523, 6395086, 6594039), (923, 41250, 180352)]
+first during measurement wrap1 223 allocation_pct 97.09
+wrap1 samples 2 first3 [(523, 6411861, 6603990), (923, 45761, 162523)]
+first during measurement wrap2 223 allocation_pct 96.69
+wrap2 samples 2 first3 [(523, 6512406, 6735013), (923, 54491, 208444)]
+first during measurement track1 223 allocation_pct 74.07
+track1 samples 2 first3 [(523, 530929, 716837), (923, 44471, 187053)]
+first during measurement track2 223 allocation_pct 76.12
+track2 samples 2 first3 [(523, 414587, 544619), (923, 61881, 236444)]
+first during measurement both1 223 allocation_pct 40.67
+both1 samples 2 first3 [(523, 124692, 306575), (923, 48471, 163182)]
+first during measurement both2 223 allocation_pct 49.98
+both2 samples 2 first3 [(523, 135393, 270914), (923, 49861, 183078)]
+first during measurement cold1 223 allocation_pct 96.79
+cold1 samples 2 first3 [(523, 6283873, 6492444), (923, 46101, 182278)]
+first during measurement cold2 223 allocation_pct 96.9
+cold2 samples 2 first3 [(523, 6732242, 6947345), (923, 44071, 159492)]
+first during measurement tracker1 223 allocation_pct 93.82
+tracker1 samples 2 first3 [(523, 2484161, 2647713), (923, 46411, 166997)]
+first during measurement tracker2 223 allocation_pct 92.75
+tracker2 samples 2 first3 [(523, 2644530, 2851172), (923, 46521, 177653)]
+first during measurement record1 223 allocation_pct 93.26
+record1 samples 2 first3 [(523, 2948019, 3161232), (923, 49301, 181643)]
+first during measurement record2 223 allocation_pct 94.61
+record2 samples 2 first3 [(523, 2808986, 2968949), (923, 41541, 209267)]
+first during measurement link1 223 allocation_pct 96.54
+link1 samples 2 first3 [(523, 4289513, 4443296), (923, 44951, 208114)]
+first during measurement link2 223 allocation_pct 96.09
+link2 samples 2 first3 [(523, 4558006, 4743455), (923, 46601, 160342)]
+first during measurement local1 223 allocation_pct 93.5
+local1 samples 2 first3 [(523, 2160721, 2310935), (923, 43061, 161622)]
+first during measurement local2 223 allocation_pct 92.91
+local2 samples 2 first3 [(523, 2061705, 2219017), (923, 45051, 135462)]
+medians natural alloc/rtt/second_alloc (none uses 523/923) 7945221 8190826 34580
+medians pair alloc/rtt/second_alloc (none uses 523/923) 12860623 13096803 48551
+medians late alloc/rtt/second_alloc (none uses 523/923) 13254760 13476427 43731
+medians early alloc/rtt/second_alloc (none uses 523/923) 12955444 13183574 63501
+medians none alloc/rtt/second_alloc (none uses 523/923) 8470 99252 3370
+medians random alloc/rtt/second_alloc (none uses 523/923) 5826141.5 6082205.5 62661.0
+medians fixed alloc/rtt/second_alloc (none uses 523/923) 6351760.0 6557051.0 44305.5
+medians wrap alloc/rtt/second_alloc (none uses 523/923) 6462133.5 6669501.5 50126.0
+medians track alloc/rtt/second_alloc (none uses 523/923) 472758.0 630728.0 53176.0
+medians both alloc/rtt/second_alloc (none uses 523/923) 130042.5 288744.5 49166.0
+medians cold alloc/rtt/second_alloc (none uses 523/923) 6508057.5 6719894.5 45086.0
+medians tracker alloc/rtt/second_alloc (none uses 523/923) 2564345.5 2749442.5 46466.0
+medians record alloc/rtt/second_alloc (none uses 523/923) 2878502.5 3065090.5 45421.0
+medians link alloc/rtt/second_alloc (none uses 523/923) 4423759.5 4593375.5 45776.0
+medians local alloc/rtt/second_alloc (none uses 523/923) 2111213.0 2264976.0 44056.0
+allocation rows including warmup 84919
+base max 20596710 runs with 1ms+ 11
+short max 4655059 runs with 1ms+ 5
+scaled max 4807628 runs with 1ms+ 1
+interp max 509508 runs with 1ms+ 0
+flat max 5456121 runs with 1ms+ 2
