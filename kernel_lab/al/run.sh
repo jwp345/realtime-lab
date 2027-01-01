@@ -44,6 +44,12 @@ javac --release 21 -proc:none -cp "$p/candidate:$libs" -d "$p/candidate" kernel_
   java -version 2>&1
   java -cp "$p/candidate:$libs" io.netty.microbench.util.Check
 } | tee "$out/check.txt"
-for arm in original candidate; do
-  java -cp "$p/$arm:$libs" io.netty.microbench.util.Run "$out/$arm.json" 3
-done
+if [[ ${1:-main} == control ]]; then
+  for flag in true false; do
+    java -cp "$p/candidate:$libs" io.netty.microbench.util.Run "$out/close-$flag.json" 3 "$flag"
+  done
+else
+  for arm in original candidate; do
+    java -cp "$p/$arm:$libs" io.netty.microbench.util.Run "$out/$arm.json" 3
+  done
+fi

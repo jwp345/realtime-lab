@@ -4,6 +4,12 @@ on:
     branches: [experiment/03-al]
     paths: ['kernel_lab/al/**', '.github/workflows/03-al.yml']
   workflow_dispatch:
+    inputs:
+      comparison:
+        description: JMH comparison
+        type: choice
+        options: [main, control]
+        default: main
 permissions:
   contents: read
 jobs:
@@ -16,7 +22,7 @@ jobs:
           persist-credentials: false
       - run: |
           export PATH="$JAVA_HOME_21_X64/bin:$PATH"
-          bash kernel_lab/al/run.sh
+          bash kernel_lab/al/run.sh "${{ inputs.comparison || 'control' }}"
       - uses: actions/upload-artifact@v4
         with:
           name: netty-jmh
