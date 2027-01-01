@@ -7,6 +7,13 @@ public class Span extends Event {
     long ordinal, cost, predicted;
     static final Span e = new Span();
     static final Recording recording = new Recording();
+    static String pinned;
+    static void prepare() throws Exception {
+        if (Boolean.getBoolean("preload") || Boolean.getBoolean("intern")) {
+            pinned = (io.netty.util.ResourceLeakDetector.class.getName()+"$1").intern();
+            if (Boolean.getBoolean("preload")) Class.forName(pinned,false,Span.class.getClassLoader());
+        }
+    }
     static void start() {
         recording.enable(Span.class);
         if (!Boolean.getBoolean("skipLoad")) recording.enable("jdk.ClassLoad").withStackTrace();
