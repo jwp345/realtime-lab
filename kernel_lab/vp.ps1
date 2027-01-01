@@ -69,7 +69,7 @@ if (!$Trial) {
     [LabVP]::Run($names[0],$Seconds,$ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutFile),$null)
     return
 }
-if ($Trial -notmatch '^(same|apart)[0-9]+$') { throw 'Unexpected trial' }
+if ($Trial -notmatch '^(same|apart|quiet)[0-9]+$') { throw 'Unexpected trial' }
 $p = [Diagnostics.ProcessStartInfo]::new('wsl.exe')
 $p.RedirectStandardInput=$true
 $p.RedirectStandardOutput=$true

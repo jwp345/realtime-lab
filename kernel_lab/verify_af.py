@@ -5,12 +5,14 @@ import csv
 import gzip
 from pathlib import Path
 import re
+import sys
 
 root = Path(__file__).resolve().parents[1]/'results'
+tag = sys.argv[1] if len(sys.argv)>1 else '03-AF'
 bounds = {name:(int(a),int(b)) for name,a,b in re.findall(
-    r'^(\w+) switches .*? padded (-?\d+) (-?\d+)', (root/'03-AF.txt').read_text(), re.M)}
+    r'^(\w+) switches .*? padded (-?\d+) (-?\d+)', (root/(tag+'.txt')).read_text(encoding='utf-8-sig'), re.M)}
 pauses = defaultdict(list)
-with gzip.open(root/'03-AF-host.csv.gz','rt') as file:
+with gzip.open(root/(tag+'-host.csv.gz'),'rt') as file:
     for r in csv.DictReader(file):
         p = pauses[r['case']]
         a,b = int(r['out_ns']),int(r['in_ns'])
@@ -18,7 +20,7 @@ with gzip.open(root/'03-AF-host.csv.gz','rt') as file:
         p.append((a,b))
 ends = {name:[y for x,y in p] for name,p in pauses.items()}
 count = 0
-with gzip.open(root/'03-AF-go.csv.gz','rt') as file:
+with gzip.open(root/(tag+'-go.csv.gz'),'rt') as file:
     for r in csv.DictReader(file):
         name = r['case']
         a,b = bounds[name]

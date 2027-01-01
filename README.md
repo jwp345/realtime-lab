@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AG · Windows CPU 경쟁이 줄었을 때 같은 실험 반복
+
+[실험 보고서](docs/03-AG.md) · [CPU 점유 집계](results/03-AG-load.csv) · [실측 로그](results/03-AG.txt)
+
+이전 732µs 지연에서 WSL이 연속 648µs 동안 CPU 배정을 기다렸다. 그동안 Windows 논리 CPU 12개 모두 유휴 시간이 0이었다. 같은 WSL CPU에 경쟁 작업을 둔 재측정 3회의 최대 공백은 96µs였다.
+
 ## 03-AF · Windows가 WSL 가상 CPU를 실행하지 않은 구간을 ETW로 확인
 
 [실험 보고서](docs/03-AF.md) · [실측 로그](results/03-AF.txt)

@@ -52,7 +52,7 @@ def timestamps(d,case,rows,dest):
 
 if __name__=='__main__':
     case = sys.argv[1]
-    assert case.startswith(('same','apart'))
+    assert case.startswith(('same','apart','quiet'))
     dest = 'bin/'+case+'.data'
     assert not Path(dest).exists()
     sync('begin')

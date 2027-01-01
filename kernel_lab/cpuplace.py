@@ -16,6 +16,13 @@ def trial(case,dest,instrument=None,report=None):
         mask = os.sched_getaffinity(0)
         assert len(mask)>=2
         cpu,other = sorted(mask)[-2:]
+        if case.startswith('quiet'):
+            print('client cpu',cpu,'no competitor')
+            try:
+                os.sched_setaffinity(0,{cpu})
+                return capture(env,'bin/replay/rtt',rows,instrument)
+            finally:
+                os.sched_setaffinity(0,mask)
         target = cpu if case.startswith(('same','detail')) else other
         print('client cpu',cpu,'competitor cpu',target)
         gate = str(Path(env['LAB_TIMELINE'])/'go')
