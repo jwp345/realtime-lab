@@ -1,0 +1,160 @@
+# WARNING: Unable to get Instrumentation. Dynamic Attach failed. You may add this JAR as -javaagent manually, or supply -Djdk.attach.allowAttachSelf
+# WARNING: Unable to attach Serviceability Agent. You can try again with escalated privileges. Two options: a) use -Djol.tryWithSudo=true to try with sudo; b) echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
+# VM mode: 64 bits
+# Compressed references (oops): 3-bit shift
+# Compressed class pointers: 3-bit shift
+# WARNING | Compressed references base/shifts are guessed by the experiment!
+# WARNING | Therefore, computed addresses are just guesses, and ARE NOT RELIABLE.
+# WARNING | Make sure to attach Serviceability Agent to get the reliable addresses.
+# Object alignment: 8 bytes
+#                       ref, bool, byte, char, shrt,  int,  flt,  lng,  dbl
+# Field sizes:            4,    1,    1,    2,    2,    4,    4,    8,    8
+# Array element sizes:    4,    1,    1,    2,    2,    4,    4,    8,    8
+# Array base offsets:    16,   16,   16,   16,   16,   16,   16,   16,   16
+
+io.netty.util.ResourceLeakDetector$DefaultResourceLeak object internals:
+OFF  SZ                                             TYPE DESCRIPTION                          VALUE
+  0   8                                                  (object header: mark)                N/A
+  8   4                                                  (object header: class)               N/A
+ 12   4                                 java.lang.Object Reference.referent                   N/A
+ 16   4                     java.lang.ref.ReferenceQueue Reference.queue                      N/A
+ 20   4                          java.lang.ref.Reference Reference.next                       N/A
+ 24   4                          java.lang.ref.Reference Reference.discovered                 N/A
+ 28   4                                              int DefaultResourceLeak.droppedRecords   N/A
+ 32   4                                              int DefaultResourceLeak.trackedHash      N/A
+ 36   4   io.netty.util.ResourceLeakDetector.TraceRecord DefaultResourceLeak.head             N/A
+ 40   4                                    java.util.Set DefaultResourceLeak.allLeaks         N/A
+ 44   4                                                  (object alignment gap)
+Instance size: 48 bytes
+Space losses: 0 bytes internal + 4 bytes external = 4 bytes total
+
+tracker io.netty.util.ResourceLeakDetector$DefaultResourceLeak 48
+java.util.concurrent.ConcurrentHashMap$Node object internals:
+OFF  SZ                                          TYPE DESCRIPTION               VALUE
+  0   8                                               (object header: mark)     N/A
+  8   4                                               (object header: class)    N/A
+ 12   4                                           int Node.hash                 N/A
+ 16   4                              java.lang.Object Node.key                  N/A
+ 20   4                              java.lang.Object Node.val                  N/A
+ 24   4   java.util.concurrent.ConcurrentHashMap.Node Node.next                 N/A
+ 28   4                                               (object alignment gap)
+Instance size: 32 bytes
+Space losses: 0 bytes internal + 4 bytes external = 4 bytes total
+
+entry java.util.concurrent.ConcurrentHashMap$Node 32
+io.netty.util.ResourceLeakDetector$TraceRecord object internals:
+OFF  SZ                                             TYPE DESCRIPTION                      VALUE
+  0   8                                                  (object header: mark)            N/A
+  8   4                                                  (object header: class)           N/A
+ 12   4                                              int Throwable.depth                  N/A
+ 16   4                                 java.lang.Object Throwable.backtrace              N/A
+ 20   4                                 java.lang.String Throwable.detailMessage          N/A
+ 24   4                              java.lang.Throwable Throwable.cause                  N/A
+ 28   4                    java.lang.StackTraceElement[] Throwable.stackTrace             N/A
+ 32   4                                   java.util.List Throwable.suppressedExceptions   N/A
+ 36   4                                              int TraceRecord.pos                  N/A
+ 40   4                                 java.lang.String TraceRecord.hintString           N/A
+ 44   4   io.netty.util.ResourceLeakDetector.TraceRecord TraceRecord.next                 N/A
+Instance size: 48 bytes
+Space losses: 0 bytes internal + 0 bytes external = 0 bytes total
+
+start io.netty.util.ResourceLeakDetector$TraceRecord 48
+chunk [Ljava.lang.Object; 48
+slot0[32] [S 80
+slot1[32] [I 144
+slot2[32] [Ljava.lang.Object; 144
+slot3[32] [J 272
+start depth=5 chunks=1 bytes=736
+end io.netty.util.ResourceLeakDetector$TraceRecord 48
+chunk [Ljava.lang.Object; 48
+slot0[32] [S 80
+slot1[32] [I 144
+slot2[32] [Ljava.lang.Object; 144
+slot3[32] [J 272
+end depth=4 chunks=1 bytes=736
+total=1552
+tracker io.netty.util.ResourceLeakDetector$DefaultResourceLeak 48
+entry java.util.concurrent.ConcurrentHashMap$Node 32
+start io.netty.util.ResourceLeakDetector$TraceRecord 48
+chunk [Ljava.lang.Object; 48
+slot0[32] [S 80
+slot1[32] [I 144
+slot2[32] [Ljava.lang.Object; 144
+slot3[32] [J 272
+chunk [Ljava.lang.Object; 48
+slot0[32] [S 80
+slot1[32] [I 144
+slot2[32] [Ljava.lang.Object; 144
+slot3[32] [J 272
+start depth=37 chunks=2 bytes=1424
+end io.netty.util.ResourceLeakDetector$TraceRecord 48
+chunk [Ljava.lang.Object; 48
+slot0[32] [S 80
+slot1[32] [I 144
+slot2[32] [Ljava.lang.Object; 144
+slot3[32] [J 272
+chunk [Ljava.lang.Object; 48
+slot0[32] [S 80
+slot1[32] [I 144
+slot2[32] [Ljava.lang.Object; 144
+slot3[32] [J 272
+end depth=36 chunks=2 bytes=1424
+total=2928
+tracker io.netty.util.ResourceLeakDetector$DefaultResourceLeak 48
+entry java.util.concurrent.ConcurrentHashMap$Node 32
+start io.netty.util.ResourceLeakDetector$TraceRecord 48
+chunk [Ljava.lang.Object; 48
+slot0[32] [S 80
+slot1[32] [I 144
+slot2[32] [Ljava.lang.Object; 144
+slot3[32] [J 272
+chunk [Ljava.lang.Object; 48
+slot0[32] [S 80
+slot1[32] [I 144
+slot2[32] [Ljava.lang.Object; 144
+slot3[32] [J 272
+chunk [Ljava.lang.Object; 48
+slot0[32] [S 80
+slot1[32] [I 144
+slot2[32] [Ljava.lang.Object; 144
+slot3[32] [J 272
+chunk [Ljava.lang.Object; 48
+slot0[32] [S 80
+slot1[32] [I 144
+slot2[32] [Ljava.lang.Object; 144
+slot3[32] [J 272
+chunk [Ljava.lang.Object; 48
+slot0[32] [S 80
+slot1[32] [I 144
+slot2[32] [Ljava.lang.Object; 144
+slot3[32] [J 272
+start depth=133 chunks=5 bytes=3488
+end io.netty.util.ResourceLeakDetector$TraceRecord 48
+chunk [Ljava.lang.Object; 48
+slot0[32] [S 80
+slot1[32] [I 144
+slot2[32] [Ljava.lang.Object; 144
+slot3[32] [J 272
+chunk [Ljava.lang.Object; 48
+slot0[32] [S 80
+slot1[32] [I 144
+slot2[32] [Ljava.lang.Object; 144
+slot3[32] [J 272
+chunk [Ljava.lang.Object; 48
+slot0[32] [S 80
+slot1[32] [I 144
+slot2[32] [Ljava.lang.Object; 144
+slot3[32] [J 272
+chunk [Ljava.lang.Object; 48
+slot0[32] [S 80
+slot1[32] [I 144
+slot2[32] [Ljava.lang.Object; 144
+slot3[32] [J 272
+chunk [Ljava.lang.Object; 48
+slot0[32] [S 80
+slot1[32] [I 144
+slot2[32] [Ljava.lang.Object; 144
+slot3[32] [J 272
+end depth=132 chunks=5 bytes=3488
+total=7056
+Instrumentation.getObjectSize matched all JOL sizes

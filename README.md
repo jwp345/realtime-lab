@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AM · HotSpot 스택 기록의 1,552바이트 분해
+
+[JOL과 JMH 실험 보고서](docs/03-AM.md) · [객체 크기](results/03-AM/layout.txt) · [깊이별 측정값](results/03-AM/summary.csv)
+
+추적기와 맵 노드 80 B에 생성과 종료 기록이 각각 736 B씩 더해졌다. 둘 중 한 스택이 32프레임 경계를 넘을 때마다 688 B씩 증가했다.
+
 ## 03-AL · Netty 4.2 누수 추적의 처리량과 할당량
 
 [JMH 실험 보고서](docs/03-AL.md) · [영문 PR 초안](docs/03-AL-PR.md) · [변경안](kernel_lab/al/netty.patch) · [검증 결과](results/03-AL/summary.csv)
