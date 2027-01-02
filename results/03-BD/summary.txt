@@ -1,0 +1,21 @@
+plain hit1 tick_ms cpu_us B p999_ms 1.377 25.732 7031.716 2.63
+plain hit4 tick_ms cpu_us B p999_ms 1.419 46.875 13508.112 3.581
+plain miss4 tick_ms cpu_us B p999_ms 0.465 11.67 277.426 2.248
+jfr hit1 tick_ms cpu_us B p999_ms 1.993 44.824 6913.56 10.422
+jfr hit4 tick_ms cpu_us B p999_ms 1.801 63.232 11245.713 10.246
+jfr miss4 tick_ms cpu_us B p999_ms 1.017 28.76 279.829 8.798
+jfr hit1 ExecutionSample 118 16 12 1 0 0 record% 13.56
+jfr hit1 NativeMethodSample 625 0 0 0 0 0 record% 0.0
+jfr hit1 ObjectAllocationSample 5397815824 5210094320 4265654944 3959815104 0 944439376 record% 96.52
+jfr hit4 ExecutionSample 218 76 63 7 0 0 record% 34.86
+jfr hit4 NativeMethodSample 567 0 0 0 0 0 record% 0.0
+jfr hit4 ObjectAllocationSample 8602127152 8309824368 7581246120 7244210624 0 728578248 record% 96.6
+jfr miss4 ExecutionSample 134 0 0 0 0 0 record% 0.0
+jfr miss4 NativeMethodSample 326 0 0 0 0 0 record% 0.0
+jfr miss4 ObjectAllocationSample 313753096 0 0 0 0 0 record% 0.0
+async hit1 tick_ms cpu_us B p999_ms 1.391 29.541 7283.188 3.148
+async hit4 tick_ms cpu_us B p999_ms 1.501 49.268 14867.95 3.593
+async miss4 tick_ms cpu_us B p999_ms 0.473 12.207 277.675 2.393
+async hit1 cpu 14918 5191 4975 4767 0 0 record% 34.8
+async hit4 cpu 19029 11395 10917 10461 0 0 record% 59.88
+async miss4 cpu 5589 0 0 0 0 0 record% 0.0

@@ -2,6 +2,10 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-BD · JFR과 async-profiler로 확인한 스택 캡처 비용과 진단 한계
+
+[실험 보고서](docs/03-BD.md) · [실행 코드](kernel_lab/bd/) · [실측 데이터](results/03-BD/)
+
 ## 03-BC · 자연 샘플링과 JVM 재시작에 따른 전송 시간 편차
 
 [실험 보고서](docs/03-BC.md) · [실행 코드](kernel_lab/bc/) · [실측 데이터](results/03-BC/)
