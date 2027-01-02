@@ -30,4 +30,5 @@ jobs:
         with:
           name: bb-${{matrix.alloc}}-${{matrix.clients}}
           path: bin/bb/results/
+          if-no-files-found: error
           retention-days: 7

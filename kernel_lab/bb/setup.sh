@@ -1,10 +1,10 @@
-#!/bin/bbsh
+#!/bin/bash
 set -euo pipefail
 export LC_ALL=C
 
 arch=X64
 d=$(mktemp -d)
-out=$PWD/bin/ba/results
+out=$PWD/bin/$lab/results
 mkdir -p "$out" "$d/lib"
 { uname -srm; java -version 2>&1; nproc; lscpu | grep -E '^Architecture:|^Model name:|^Vendor ID:'; java -XshowSettings:properties -version 2>&1 | grep 'os.arch ='; } > "$out/env.txt"
 case "$arch-$(uname -m)" in

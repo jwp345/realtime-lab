@@ -51,6 +51,11 @@ for rep in 1 2 3; do
         if [[ $tool == jfr ]]; then java -cp "$cp" Inspect run.jfr > cpu.txt; fi
         if [[ $tool != plain ]]; then
             python3 "$d/stack.py" "$id" "$tool" >> "$out/stacks.csv"
+            if [[ $id == 1-hit4 ]]; then
+                for sample in example-*.txt; do
+                    if [[ -f $sample ]]; then cp "$sample" "$out/"; fi
+                done
+            fi
         fi
         tail -1 "$out/data.csv"
     done

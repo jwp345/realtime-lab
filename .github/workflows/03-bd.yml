@@ -29,4 +29,5 @@ jobs:
         with:
           name: bd-${{matrix.tool}}
           path: bin/bd/results/
+          if-no-files-found: error
           retention-days: 7

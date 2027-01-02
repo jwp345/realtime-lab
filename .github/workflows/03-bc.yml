@@ -29,4 +29,5 @@ jobs:
         with:
           name: bc-${{matrix.shard}}
           path: bin/bc/results/
+          if-no-files-found: error
           retention-days: 7
