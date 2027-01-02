@@ -1,0 +1,458 @@
+CompileCommand: dontinline io/netty/util/ResourceLeakDetector$DefaultResourceLeak.record0 bool dontinline = true
+CompileCommand: print io/netty/util/ResourceLeakDetector$DefaultResourceLeak.record0 bool print = true
+
+============================= C1-compiled nmethod ==============================
+----------------------------------- Assembly -----------------------------------
+[0.081s][warning][os] Loading hsdis library failed
+
+Compiled method (c1) 80  149       1       io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0 (214 bytes)
+ total in heap  [0x0000ff7f84760710,0x0000ff7f84761868] = 4440
+ relocation     [0x0000ff7f84760860,0x0000ff7f84760980] = 288
+ main code      [0x0000ff7f84760980,0x0000ff7f84761178] = 2040
+ stub code      [0x0000ff7f84761178,0x0000ff7f847612d0] = 344
+ oops           [0x0000ff7f847612d0,0x0000ff7f847612e8] = 24
+ metadata       [0x0000ff7f847612e8,0x0000ff7f847613d0] = 232
+ scopes data    [0x0000ff7f847613d0,0x0000ff7f84761650] = 640
+ scopes pcs     [0x0000ff7f84761650,0x0000ff7f84761810] = 448
+ dependencies   [0x0000ff7f84761810,0x0000ff7f84761820] = 16
+ nul chk table  [0x0000ff7f84761820,0x0000ff7f84761868] = 72
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x0000ff7f5c428328} 'record0' '(Ljava/lang/Object;)V' in 'io/netty/util/ResourceLeakDetector$DefaultResourceLeak'
+  # this:     c_rarg1:c_rarg1
+                        = 'io/netty/util/ResourceLeakDetector$DefaultResourceLeak'
+  # parm0:    c_rarg2:c_rarg2
+                        = 'java/lang/Object'
+  #           [sp+0x100]  (sp of caller)
+  0x0000ff7f84760980: 2808 40b9 | 3f01 086b | c001 0054
+
+  0x0000ff7f8476098c: ;   {runtime_call ic_miss_stub}
+  0x0000ff7f8476098c: 3d6d fb17 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5
+  0x0000ff7f847609ac: 1f20 03d5 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5
+[Verified Entry Point]
+  0x0000ff7f847609c0: 1f20 03d5 | e953 40d1 | 3f01 00f9 | ff03 04d1 | fd7b 0fa9 | 2801 0018 | 8923 40b9 | 1f01 09eb
+  0x0000ff7f847609e0: e000 0054 | 0810 8bd2 | 888c b0f2 | e8ef dff2 | 0001 3fd6 | 0200 0014 | 0000 0000 | e14b 00f9
+  0x0000ff7f84760a00: e253 00f9 | e003 1faa | e04f 00f9 | 4101 00b4
+
+  0x0000ff7f84760a10: ;   {metadata('io/netty/util/ResourceLeakDetector$DefaultResourceLeak')}
+  0x0000ff7f84760a10: 0500 8cd2 | 0520 a0f2 | 0501 c0f2 | 2608 40b9 | c600 5dd2 | c824 40f9 | bf00 08eb | 4100 0054
+  0x0000ff7f84760a30: 0300 0014 | e303 1faa | 0200 0014 | e303 40b2 | 7f00 0071 | 6101 0054
+
+  0x0000ff7f84760a48: ;   {oop(a 'java/util/concurrent/atomic/AtomicReferenceFieldUpdater$AtomicReferenceFieldUpdaterImpl'{0x0000000716418cd0})}
+  0x0000ff7f84760a48: 039a 91d2 | 23c8 a2f2 | e300 c0f2 | e203 01aa | e103 03aa
+
+  0x0000ff7f84760a5c: ; ImmutableOopMap {[144]=Oop [152]=Oop [160]=Oop }
+                      ;*invokevirtual throwAccessCheckException {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.util.concurrent.atomic.AtomicReferenceFieldUpdater$AtomicReferenceFieldUpdaterImpl::accessCheck@13 (line 409)
+                      ; - java.util.concurrent.atomic.AtomicReferenceFieldUpdater$AtomicReferenceFieldUpdaterImpl::get@2 (line 466)
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@13 (line 487)
+                      ;   {optimized virtual_call}
+  0x0000ff7f84760a5c: c96d fb97
+
+  0x0000ff7f84760a60: ;   {other}
+  0x0000ff7f84760a60: 1f20 03d5 | 1f6a 80f2 | 1f00 80f2 | e14b 40f9 | 8204 80d2 | 2068 62b8 | 00f0 7dd3 | bf39 03d5
+  0x0000ff7f84760a80: e303 01aa | e407 7eb2 | 5f00 04eb | e100 0054 | e803 1faa | 7f00 08eb | 8000 0054 | 8203 4139
+  0x0000ff7f84760aa0: 5f00 0071 | 612e 0054 | 4001 00b4
+
+  0x0000ff7f84760aac: ;   {metadata('io/netty/util/ResourceLeakDetector$TraceRecord')}
+  0x0000ff7f84760aac: 0355 8cd2 | 0320 a0f2 | 0301 c0f2 | 0408 40b9 | 8400 5dd2 | 8820 40f9 | 7f00 08eb | c12d 0054
+  0x0000ff7f84760acc: 0100 0014 | e057 00f9 | e203 1faa | 1f00 02eb | a028 0054
+
+  0x0000ff7f84760ae0: ; implicit exception: dispatches to 0x0000ff7f84761088
+  0x0000ff7f84760ae0: 0224 40b9 | 5f08 0031 | 4028 0054 | 4204 0011 | 5f10 0071 | ab04 0054 | 4210 0051 | e103 02aa
+  0x0000ff7f84760b00: e20f 1f32
+
+  0x0000ff7f84760b04: ; ImmutableOopMap {[144]=Oop [152]=Oop [160]=Oop [168]=Oop }
+                      ;*invokestatic min {reexecute=0 rethrow=0 return_oop=0}
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@60 (line 494)
+                      ;   {static_call}
+  0x0000ff7f84760b04: 1f6f fb97
+
+  0x0000ff7f84760b08: ;   {other}
+  0x0000ff7f84760b08: 1f20 03d5 | 1f7f 80f2 | 1f20 80f2 | e0b3 00b9
+
+  0x0000ff7f84760b18: ; ImmutableOopMap {[144]=Oop [152]=Oop [160]=Oop [168]=Oop }
+                      ;*invokestatic current {reexecute=0 rethrow=0 return_oop=0}
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@65 (line 495)
+                      ;   {static_call}
+  0x0000ff7f84760b18: 1a6f fb97
+
+  0x0000ff7f84760b1c: ;   {other}
+  0x0000ff7f84760b1c: 1f20 03d5 | 9f81 80f2 | 1f40 80f2 | e203 0032 | e1b3 40b9 | 2110 0012 | 4220 c11a | e103 00aa
+  0x0000ff7f84760b3c: e9ff 9fd2 | e9ff bff2 | e9ff dff2
+
+  0x0000ff7f84760b48: ; ImmutableOopMap {[144]=Oop [152]=Oop [160]=Oop [168]=Oop }
+                      ;*invokevirtual nextInt {reexecute=0 rethrow=0 return_oop=0}
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@72 (line 495)
+                      ;   {virtual_call}
+  0x0000ff7f84760b48: 4e6e fb97
+
+  0x0000ff7f84760b4c: ;   {other}
+  0x0000ff7f84760b4c: 1f20 03d5 | 9f87 80f2 | 1f60 80f2 | 1f00 0071 | e307 9f9a | 1f00 0071 | e057 40f9 | 6100 0054
+  0x0000ff7f84760b6c: e557 40f9 | 0900 0014 | 042c 40b9 | 84f0 7dd3 | e503 00aa | e003 04aa | 0400 0014 | e503 00aa
+  0x0000ff7f84760b8c: e003 05aa | 0300 a052 | e24f 40f9 | e403 1faa | 5f00 04eb | c107 0054 | e253 40f9 | e403 1faa
+  0x0000ff7f84760bac: 5f00 04eb | e3b7 00b9 | c003 0054
+
+  0x0000ff7f84760bb8: ;   {metadata('io/netty/util/ResourceLeakDetector$TraceRecord')}
+  0x0000ff7f84760bb8: 0355 8cd2 | 0320 a0f2 | 0301 c0f2 | e703 00aa | 80df 40f9 | 0bc0 0091 | 88e7 40f9 | 7f01 08eb
+  0x0000ff7f84760bd8: a825 0054 | 8bdf 00f9 | ea03 40b2 | 0a00 00f9 | 6a00 5dd2 | 0a7c 0129 | 0a40 0091 | 5f7d 00a9
+  0x0000ff7f84760bf8: 5f7d 01a9 | bf3a 03d5 | e403 02aa | e203 07aa | e303 04aa | e103 00aa | e05f 00f9
+
+  0x0000ff7f84760c14: ; ImmutableOopMap {[144]=Oop [160]=Oop [168]=Oop [184]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@116 (line 503)
+                      ;   {optimized virtual_call}
+  0x0000ff7f84760c14: 5b6d fb97
+
+  0x0000ff7f84760c18: ;   {other}
+  0x0000ff7f84760c18: 1f20 03d5 | 1fa1 80f2 | 1f80 80f2 | e05f 40f9 | 7f00 0014 | e703 00aa
+
+  0x0000ff7f84760c30: ;   {metadata('io/netty/util/ResourceLeakDetector$TraceRecord')}
+  0x0000ff7f84760c30: 0355 8cd2 | 0320 a0f2 | 0301 c0f2 | 80df 40f9 | 0bc0 0091 | 88e7 40f9 | 7f01 08eb | 4822 0054
+  0x0000ff7f84760c50: 8bdf 00f9 | ea03 40b2 | 0a00 00f9 | 6a00 5dd2 | 0a7c 0129 | 0a40 0091 | 5f7d 00a9 | 5f7d 01a9
+  0x0000ff7f84760c70: bf3a 03d5 | e203 07aa | e103 00aa | e063 00f9
+
+  0x0000ff7f84760c80: ; ImmutableOopMap {[144]=Oop [160]=Oop [168]=Oop [192]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@127 (line 503)
+                      ;   {optimized virtual_call}
+  0x0000ff7f84760c80: 406d fb97
+
+  0x0000ff7f84760c84: ;   {other}
+  0x0000ff7f84760c84: 1f20 03d5 | 9fae 80f2 | 1fa0 80f2 | e063 40f9 | 6400 0014 | e3b7 00b9 | e703 00aa | e053 40f9
+  0x0000ff7f84760ca4: e103 1faa | 1f00 01eb | 8100 0054 | e103 02aa | e003 07aa | 4e00 0014 | 0002 00b4
+
+  0x0000ff7f84760cc0: ;   {metadata('io/netty/util/ResourceLeakHint')}
+  0x0000ff7f84760cc0: 04ef 8cd2 | 0420 a0f2 | 0401 c0f2 | 0508 40b9 | a500 5dd2 | a810 40f9 | 9f00 08eb | 4001 0054
+  0x0000ff7f84760ce0: bf00 04eb | 0001 0054 | e513 bfa9
+
+  0x0000ff7f84760cec: ;   {runtime_call slow_subtype_check Runtime1 stub}
+  0x0000ff7f84760cec: 2594 fe97 | e507 41f8 | 4500 0034 | 0300 0014 | e103 1faa | 0200 0014 | e103 40b2 | 3f00 0071
+  0x0000ff7f84760d0c: e767 00f9 | e24f 00f9 | 8004 0054 | 0002 00b4
+
+  0x0000ff7f84760d1c: ;   {metadata('io/netty/util/ResourceLeakHint')}
+  0x0000ff7f84760d1c: 05ef 8cd2 | 0520 a0f2 | 0501 c0f2 | 0608 40b9 | c600 5dd2 | c810 40f9 | bf00 08eb | 0001 0054
+  0x0000ff7f84760d3c: df00 05eb | c000 0054 | e617 bfa9
+
+  0x0000ff7f84760d48: ;   {runtime_call slow_subtype_check Runtime1 stub}
+  0x0000ff7f84760d48: 0e94 fe97 | e607 41f8 | 661a 0034 | 0100 0014 | e103 00aa | 2101 00b4
+
+  0x0000ff7f84760d60: ;   {metadata('lab/Races$Fixture$$Lambda+0x0000000801006b80')}
+  0x0000ff7f84760d60: 0670 8dd2 | 0620 a0f2 | 0601 c0f2 | 2808 40b9 | 0801 5dd2 | 1f01 06eb | 6119 0054 | 0100 0014
+  0x0000ff7f84760d80: e403 01aa
+
+  0x0000ff7f84760d84: ; implicit exception: dispatches to 0x0000ff7f847610a8
+  0x0000ff7f84760d84: 210c 40b9 | 21f0 7dd3
+
+  0x0000ff7f84760d8c: ; implicit exception: dispatches to 0x0000ff7f847610ac
+  0x0000ff7f84760d8c: 3f00 40f9
+
+  0x0000ff7f84760d90: ; ImmutableOopMap {[144]=Oop [152]=Oop [160]=Oop [168]=Oop [200]=Oop }
+                      ;*invokevirtual lambda$force$0 {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.Races$Fixture$$Lambda/0x0000000801006b80::toHintString@4
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@152 (line 507)
+                      ;   {optimized virtual_call}
+  0x0000ff7f84760d90: fc6c fb97
+
+  0x0000ff7f84760d94: ;   {other}
+  0x0000ff7f84760d94: 1f20 03d5 | 9fd0 80f2 | 1fc0 80f2 | 0900 0014 | e153 40f9 | e9ff 9fd2 | e9ff bff2 | e9ff dff2
+  0x0000ff7f84760db4: ; ImmutableOopMap {[144]=Oop [152]=Oop [160]=Oop [168]=Oop [200]=Oop }
+                      ;*invokevirtual toString {reexecute=0 rethrow=0 return_oop=0}
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@161 (line 507)
+                      ;   {virtual_call}
+  0x0000ff7f84760db4: b36d fb97
+
+  0x0000ff7f84760db8: ;   {other}
+  0x0000ff7f84760db8: 1f20 03d5 | 1fd5 80f2 | 1fe0 80f2 | e14f 40f9 | 8203 4139 | 5f00 0071 | 0117 0054 | 08fc 43d3
+  0x0000ff7f84760dd8: ; implicit exception: dispatches to 0x0000ff7f847610c8
+  0x0000ff7f84760dd8: 2828 00b9 | 2200 00ca | 42fc 55d3 | 5f00 00f1 | 2117 0054 | e067 40f9 | 8203 4139 | 5f00 0071
+  0x0000ff7f84760df8: 2117 0054 | 08fc 43d3
+
+  0x0000ff7f84760e00: ; implicit exception: dispatches to 0x0000ff7f847610f4
+  0x0000ff7f84760e00: 282c 00b9 | 2200 00ca | 42fc 55d3 | 5f00 00f1 | 4117 0054
+
+  0x0000ff7f84760e14: ; implicit exception: dispatches to 0x0000ff7f84761108
+  0x0000ff7f84760e14: 0224 40b9 | 4204 0011 | 2224 00b9 | e003 01aa | e14b 40f9 | 4101 00b4
+
+  0x0000ff7f84760e2c: ;   {metadata('io/netty/util/ResourceLeakDetector$DefaultResourceLeak')}
+  0x0000ff7f84760e2c: 0400 8cd2 | 0420 a0f2 | 0401 c0f2 | 2508 40b9 | a500 5dd2 | a824 40f9 | 9f00 08eb | 4100 0054
+  0x0000ff7f84760e4c: 0300 0014 | e203 1faa | 0200 0014 | e203 40b2 | 5f00 0071 | 8101 0054 | e06b 00f9
+
+  0x0000ff7f84760e68: ;   {oop(a 'java/util/concurrent/atomic/AtomicReferenceFieldUpdater$AtomicReferenceFieldUpdaterImpl'{0x0000000716418cd0})}
+  0x0000ff7f84760e68: 039a 91d2 | 23c8 a2f2 | e300 c0f2 | e203 01aa | e103 03aa
+
+  0x0000ff7f84760e7c: ; ImmutableOopMap {[144]=Oop [160]=Oop [168]=Oop [208]=Oop }
+                      ;*invokevirtual throwAccessCheckException {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.util.concurrent.atomic.AtomicReferenceFieldUpdater$AtomicReferenceFieldUpdaterImpl::accessCheck@13 (line 409)
+                      ; - java.util.concurrent.atomic.AtomicReferenceFieldUpdater$AtomicReferenceFieldUpdaterImpl::compareAndSet@2 (line 440)
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@194 (line 512)
+                      ;   {optimized virtual_call}
+  0x0000ff7f84760e7c: c16c fb97
+
+  0x0000ff7f84760e80: ;   {other}
+  0x0000ff7f84760e80: 1f20 03d5 | 1fee 80f2 | 1f00 81f2 | e06b 40f9 | e203 1faa | 1f00 02eb | 0002 0054 | 4001 00b4
+  0x0000ff7f84760ea0: ;   {metadata('io/netty/util/ResourceLeakDetector$TraceRecord')}
+  0x0000ff7f84760ea0: 0355 8cd2 | 0320 a0f2 | 0301 c0f2 | 0408 40b9 | 8400 5dd2 | 8820 40f9 | 7f00 08eb | 4100 0054
+  0x0000ff7f84760ec0: 0300 0014 | e203 1faa | 0200 0014 | e203 40b2 | 5f00 0071 | a009 0054 | e257 40f9 | e14b 40f9
+  0x0000ff7f84760ee0: 8304 80d2 | 2360 238b | 8403 4139 | 9f00 0071 | e110 0054 | 45fc 43d3 | 09fc 43d3 | e803 05aa
+  0x0000ff7f84760f00: 69fc e888 | 1f01 056b | e807 9f9a | bf3b 03d5 | 0401 0052 | 6200 00ca | 42fc 55d3 | 5f00 00f1
+  0x0000ff7f84760f20: 2110 0054 | 8200 0012
+
+  0x0000ff7f84760f28: ; ImmutableOopMap {c_rarg0=Oop c_rarg1=Oop [144]=Oop [160]=Oop }
+                      ;*ifeq {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@197 (line 512)
+  0x0000ff7f84760f28: 882f 42f9
+
+  0x0000ff7f84760f2c: ;   {poll}
+  0x0000ff7f84760f2c: 1f01 40b9 | 5f00 0071 | c100 0054 | e303 01aa | e103 00aa | e14f 00f9 | e103 03aa | b1fe ff17
+  0x0000ff7f84760f4c: e2b7 40b9 | e303 01aa | 5f00 0071 | 0004 0054 | 4301 00b4
+
+  0x0000ff7f84760f60: ;   {metadata('io/netty/util/ResourceLeakDetector$DefaultResourceLeak')}
+  0x0000ff7f84760f60: 0000 8cd2 | 0020 a0f2 | 0001 c0f2 | 6408 40b9 | 8400 5dd2 | 8824 40f9 | 1f00 08eb | 4100 0054
+  0x0000ff7f84760f80: 0300 0014 | e203 1faa | 0200 0014 | e203 40b2 | 5f00 0071 | 6000 0054 | e103 03aa | 0a00 0014
+  0x0000ff7f84760fa0: ;   {oop(a 'java/util/concurrent/atomic/AtomicIntegerFieldUpdater$AtomicIntegerFieldUpdaterImpl'{0x0000000716419708})}
+  0x0000ff7f84760fa0: 01e1 92d2 | 21c8 a2f2 | e100 c0f2 | e203 03aa
+
+  0x0000ff7f84760fb0: ; ImmutableOopMap {[144]=Oop }
+                      ;*invokevirtual throwAccessCheckException {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.util.concurrent.atomic.AtomicIntegerFieldUpdater$AtomicIntegerFieldUpdaterImpl::accessCheck@13 (line 468)
+                      ; - java.util.concurrent.atomic.AtomicIntegerFieldUpdater$AtomicIntegerFieldUpdaterImpl::getAndAdd@2 (line 520)
+                      ; - java.util.concurrent.atomic.AtomicIntegerFieldUpdater$AtomicIntegerFieldUpdaterImpl::incrementAndGet@3 (line 533)
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@209 (line 514)
+                      ;   {optimized virtual_call}
+  0x0000ff7f84760fb0: 746c fb97
+
+  0x0000ff7f84760fb4: ;   {other}
+  0x0000ff7f84760fb4: 1f20 03d5 | 9f14 81f2 | 1f40 81f2 | e14b 40f9 | 2370 0091 | e003 0032 | 6a00 00d1 | 4401 e0b8
+  0x0000ff7f84760fd4: bf3b 03d5 | fd7b 4fa9 | ff03 0491
+
+  0x0000ff7f84760fe0: ;   {poll_return}
+  0x0000ff7f84760fe0: 882b 42f9 | ff63 28eb | 680a 0054 | c003 5fd6 | fd7b 4fa9 | ff03 0491
+
+  0x0000ff7f84760ff8: ;   {poll_return}
+  0x0000ff7f84760ff8: 882b 42f9 | ff63 28eb | 080a 0054 | c003 5fd6 | e06b 00f9
+
+  0x0000ff7f8476100c: ;   {metadata('java/lang/ClassCastException')}
+  0x0000ff7f8476100c: 03a9 93d2 | c300 a0f2 | 0301 c0f2 | 80df 40f9 | 0ba0 0091 | 88e7 40f9 | 7f01 08eb | 2809 0054
+  0x0000ff7f8476102c: 8bdf 00f9 | ea03 40b2 | 0a00 00f9 | 6a00 5dd2 | 0a7c 0129 | 0a40 0091 | 5f01 00f9 | 5ffd 00a9
+  0x0000ff7f8476104c: bf3a 03d5 | e103 00aa | e06f 00f9
+
+  0x0000ff7f84761058: ; ImmutableOopMap {[144]=Oop [160]=Oop [168]=Oop [208]=Oop [216]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.util.concurrent.atomic.AtomicReferenceFieldUpdater$AtomicReferenceFieldUpdaterImpl::throwCCE@4 (line 436)
+                      ; - java.util.concurrent.atomic.AtomicReferenceFieldUpdater$AtomicReferenceFieldUpdaterImpl::valueCheck@15 (line 432)
+                      ; - java.util.concurrent.atomic.AtomicReferenceFieldUpdater$AtomicReferenceFieldUpdaterImpl::compareAndSet@7 (line 441)
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@194 (line 512)
+                      ;   {optimized virtual_call}
+  0x0000ff7f84761058: 4a6c fb97
+
+  0x0000ff7f8476105c: ;   {other}
+  0x0000ff7f8476105c: 1f20 03d5 | 9f29 81f2 | 1f60 81f2 | e06f 40f9 | 3f00 0014 | c0d1 ffb4 | e003 00f9
+
+  0x0000ff7f84761078: ;   {runtime_call g1_pre_barrier_slow}
+  0x0000ff7f84761078: 029d fe97 | 8bfe ff17 | e803 00aa
+
+  0x0000ff7f84761084: ; ImmutableOopMap {c_rarg1=Oop [144]=Oop [152]=Oop [160]=Oop }
+                      ;*checkcast {reexecute=0 rethrow=0 return_oop=0}
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@16 (line 487)
+                      ;   {runtime_call throw_class_cast_exception Runtime1 stub}
+  0x0000ff7f84761084: bf91 fe97
+
+  0x0000ff7f84761088: ; ImmutableOopMap {c_rarg1=Oop c_rarg0=Oop [144]=Oop [152]=Oop [160]=Oop [168]=Oop }
+                      ;*getfield pos {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) io.netty.util.ResourceLeakDetector$TraceRecord::access$300@1 (line 678)
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@27 (line 488)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000ff7f84761088: be88 fe97
+
+  0x0000ff7f8476108c: ; ImmutableOopMap {c_rarg2=Oop c_rarg7=Oop [144]=Oop [160]=Oop [168]=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@110 (line 503)
+                      ;   {runtime_call fast_new_instance Runtime1 stub}
+  0x0000ff7f8476108c: fd8a fe97 | dcfe ff17
+
+  0x0000ff7f84761094: ; ImmutableOopMap {c_rarg7=Oop [144]=Oop [160]=Oop [168]=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@122 (line 503)
+                      ;   {runtime_call fast_new_instance Runtime1 stub}
+  0x0000ff7f84761094: fb8a fe97 | f7fe ff17 | e803 00aa
+
+  0x0000ff7f847610a0: ; ImmutableOopMap {c_rarg0=Oop [144]=Oop [152]=Oop [160]=Oop [168]=Oop [200]=Oop }
+                      ;*checkcast {reexecute=0 rethrow=0 return_oop=0}
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@149 (line 507)
+                      ;   {runtime_call throw_class_cast_exception Runtime1 stub}
+  0x0000ff7f847610a0: b891 fe97
+
+  0x0000ff7f847610a4: ; ImmutableOopMap {c_rarg0=Oop c_rarg1=Oop [144]=Oop [152]=Oop [160]=Oop [168]=Oop [200]=Oop }
+                      ;*invokeinterface toHintString {reexecute=0 rethrow=0 return_oop=0}
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@152 (line 507)
+                      ;   {runtime_call throw_incompatible_class_change_error Runtime1 stub}
+  0x0000ff7f847610a4: 7792 fe97
+
+  0x0000ff7f847610a8: ; ImmutableOopMap {c_rarg0=Oop [144]=Oop [152]=Oop [160]=Oop [168]=Oop [200]=Oop }
+                      ;*invokeinterface toHintString {reexecute=0 rethrow=0 return_oop=0}
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@152 (line 507)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000ff7f847610a8: b688 fe97
+
+  0x0000ff7f847610ac: ; ImmutableOopMap {c_rarg0=Oop c_rarg1=Oop [144]=Oop [152]=Oop [160]=Oop [168]=Oop [200]=Oop }
+                      ;*invokevirtual lambda$force$0 {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.Races$Fixture$$Lambda/0x0000000801006b80::toHintString@4
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@152 (line 507)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000ff7f847610ac: b588 fe97
+
+  0x0000ff7f847610b0: ; implicit exception: dispatches to 0x0000ff7f84761154
+  0x0000ff7f847610b0: 2228 40b9 | 42f0 7dd3 | e2e8 ffb4 | e203 00f9
+
+  0x0000ff7f847610c0: ;   {runtime_call g1_pre_barrier_slow}
+  0x0000ff7f847610c0: f09c fe97 | 44ff ff17
+
+  0x0000ff7f847610c8: ; ImmutableOopMap {c_rarg0=Oop c_rarg1=Oop [144]=Oop [160]=Oop [168]=Oop [200]=Oop }
+                      ;*putfield hintString {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) io.netty.util.ResourceLeakDetector$TraceRecord::access$502@3 (line 678)
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@164 (line 506)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000ff7f847610c8: ae88 fe97 | 00e9 ffb4 | e103 00f9
+
+  0x0000ff7f847610d4: ;   {runtime_call g1_post_barrier_slow}
+  0x0000ff7f847610d4: ab9d fe97 | 45ff ff17
+
+  0x0000ff7f847610dc: ; implicit exception: dispatches to 0x0000ff7f84761158
+  0x0000ff7f847610dc: 222c 40b9 | 42f0 7dd3 | c2e8 ffb4 | e203 00f9
+
+  0x0000ff7f847610ec: ;   {runtime_call g1_pre_barrier_slow}
+  0x0000ff7f847610ec: e59c fe97 | 43ff ff17
+
+  0x0000ff7f847610f4: ; ImmutableOopMap {c_rarg1=Oop c_rarg0=Oop [144]=Oop [160]=Oop [168]=Oop }
+                      ;*putfield next {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) io.netty.util.ResourceLeakDetector$TraceRecord::access$402@3 (line 678)
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@171 (line 509)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000ff7f847610f4: a388 fe97 | e0e8 ffb4 | e103 00f9
+
+  0x0000ff7f84761100: ;   {runtime_call g1_post_barrier_slow}
+  0x0000ff7f84761100: a09d fe97 | 44ff ff17
+
+  0x0000ff7f84761108: ; ImmutableOopMap {c_rarg1=Oop [144]=Oop [160]=Oop [168]=Oop }
+                      ;*getfield pos {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) io.netty.util.ResourceLeakDetector$TraceRecord::access$300@1 (line 678)
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@178 (line 510)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000ff7f84761108: 9e88 fe97 | 6400 40b9 | 84f0 7dd3 | 04ef ffb4 | e403 00f9
+
+  0x0000ff7f8476111c: ;   {runtime_call g1_pre_barrier_slow}
+  0x0000ff7f8476111c: d99c fe97 | 75ff ff17 | 00f0 ffb4 | e303 00f9
+
+  0x0000ff7f8476112c: ;   {runtime_call g1_post_barrier_slow}
+  0x0000ff7f8476112c: 959d fe97 | 7dff ff17
+
+  0x0000ff7f84761134: ;   {internal_word}
+  0x0000ff7f84761134: 68f5 ff10 | 8837 02f9
+
+  0x0000ff7f8476113c: ;   {runtime_call SafepointBlob}
+  0x0000ff7f8476113c: f185 fb17
+
+  0x0000ff7f84761140: ;   {internal_word}
+  0x0000ff7f84761140: c8f5 ff10 | 8837 02f9
+
+  0x0000ff7f84761148: ;   {runtime_call SafepointBlob}
+  0x0000ff7f84761148: ee85 fb17
+
+  0x0000ff7f8476114c: ; ImmutableOopMap {[144]=Oop [160]=Oop [168]=Oop [208]=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.util.concurrent.atomic.AtomicReferenceFieldUpdater$AtomicReferenceFieldUpdaterImpl::throwCCE@0 (line 436)
+                      ; - java.util.concurrent.atomic.AtomicReferenceFieldUpdater$AtomicReferenceFieldUpdaterImpl::valueCheck@15 (line 432)
+                      ; - java.util.concurrent.atomic.AtomicReferenceFieldUpdater$AtomicReferenceFieldUpdaterImpl::compareAndSet@7 (line 441)
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@194 (line 512)
+                      ;   {runtime_call fast_new_instance Runtime1 stub}
+  0x0000ff7f8476114c: cd8a fe97 | c0ff ff17
+
+  0x0000ff7f84761154: ; ImmutableOopMap {c_rarg0=Oop c_rarg1=Oop [144]=Oop [160]=Oop [168]=Oop [200]=Oop }
+                      ;*putfield hintString {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) io.netty.util.ResourceLeakDetector$TraceRecord::access$502@3 (line 678)
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@164 (line 506)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000ff7f84761154: 8b88 fe97
+
+  0x0000ff7f84761158: ; ImmutableOopMap {c_rarg1=Oop c_rarg0=Oop [144]=Oop [160]=Oop [168]=Oop }
+                      ;*putfield next {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) io.netty.util.ResourceLeakDetector$TraceRecord::access$402@3 (line 678)
+                      ; - io.netty.util.ResourceLeakDetector$DefaultResourceLeak::record0@171 (line 509)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000ff7f84761158: 8a88 fe97 | 8083 42f9 | 9f83 02f9 | 9f87 02f9 | fd7b 4fa9 | ff03 0491
+
+  0x0000ff7f84761170: ;   {runtime_call unwind_exception Runtime1 stub}
+  0x0000ff7f84761170: c484 fe17 | 0000 0000
+[Stub Code]
+  0x0000ff7f84761178: ;   {no_reloc}
+  0x0000ff7f84761178: df3f 03d5
+
+  0x0000ff7f8476117c: ;   {metadata(nullptr)}
+  0x0000ff7f8476117c: 0c00 80d2 | 0c00 a0f2 | 0c00 c0f2 | 0800 80d2 | 0800 a0f2 | 0800 c0f2 | 0001 1fd6
+
+  0x0000ff7f84761198: ;   {static_stub}
+  0x0000ff7f84761198: df3f 03d5
+
+  0x0000ff7f8476119c: ;   {metadata(nullptr)}
+  0x0000ff7f8476119c: 0c00 80d2 | 0c00 a0f2 | 0c00 c0f2 | 0800 80d2 | 0800 a0f2 | 0800 c0f2 | 0001 1fd6
+
+  0x0000ff7f847611b8: ;   {static_stub}
+  0x0000ff7f847611b8: df3f 03d5
+
+  0x0000ff7f847611bc: ;   {metadata(nullptr)}
+  0x0000ff7f847611bc: 0c00 80d2 | 0c00 a0f2 | 0c00 c0f2 | 0800 80d2 | 0800 a0f2 | 0800 c0f2 | 0001 1fd6
+
+  0x0000ff7f847611d8: ;   {static_stub}
+  0x0000ff7f847611d8: df3f 03d5
+
+  0x0000ff7f847611dc: ;   {metadata(nullptr)}
+  0x0000ff7f847611dc: 0c00 80d2 | 0c00 a0f2 | 0c00 c0f2 | 0800 80d2 | 0800 a0f2 | 0800 c0f2 | 0001 1fd6
+
+  0x0000ff7f847611f8: ;   {static_stub}
+  0x0000ff7f847611f8: df3f 03d5
+
+  0x0000ff7f847611fc: ;   {metadata(nullptr)}
+  0x0000ff7f847611fc: 0c00 80d2 | 0c00 a0f2 | 0c00 c0f2 | 0800 80d2 | 0800 a0f2 | 0800 c0f2 | 0001 1fd6
+
+  0x0000ff7f84761218: ;   {static_stub}
+  0x0000ff7f84761218: df3f 03d5
+
+  0x0000ff7f8476121c: ;   {metadata(nullptr)}
+  0x0000ff7f8476121c: 0c00 80d2 | 0c00 a0f2 | 0c00 c0f2 | 0800 80d2 | 0800 a0f2 | 0800 c0f2 | 0001 1fd6
+
+  0x0000ff7f84761238: ;   {static_stub}
+  0x0000ff7f84761238: df3f 03d5
+
+  0x0000ff7f8476123c: ;   {metadata(nullptr)}
+  0x0000ff7f8476123c: 0c00 80d2 | 0c00 a0f2 | 0c00 c0f2 | 0800 80d2 | 0800 a0f2 | 0800 c0f2 | 0001 1fd6
+
+  0x0000ff7f84761258: ;   {static_stub}
+  0x0000ff7f84761258: df3f 03d5
+
+  0x0000ff7f8476125c: ;   {metadata(nullptr)}
+  0x0000ff7f8476125c: 0c00 80d2 | 0c00 a0f2 | 0c00 c0f2 | 0800 80d2 | 0800 a0f2 | 0800 c0f2 | 0001 1fd6
+
+  0x0000ff7f84761278: ;   {static_stub}
+  0x0000ff7f84761278: df3f 03d5
+
+  0x0000ff7f8476127c: ;   {metadata(nullptr)}
+  0x0000ff7f8476127c: 0c00 80d2 | 0c00 a0f2 | 0c00 c0f2 | 0800 80d2 | 0800 a0f2 | 0800 c0f2 | 0001 1fd6
+
+  0x0000ff7f84761298: ;   {static_stub}
+  0x0000ff7f84761298: df3f 03d5
+
+  0x0000ff7f8476129c: ;   {metadata(nullptr)}
+  0x0000ff7f8476129c: 0c00 80d2 | 0c00 a0f2 | 0c00 c0f2 | 0800 80d2 | 0800 a0f2 | 0800 c0f2 | 0001 1fd6
+[Exception Handler]
+  0x0000ff7f847612b8: ;   {runtime_call handle_exception_from_callee Runtime1 stub}
+  0x0000ff7f847612b8: b28f fe97 | c1d5 bbd4 | 00cb 2596 | 7fff 0000
+[Deopt Handler Code]
+  0x0000ff7f847612c8: 1e00 0010
+
+  0x0000ff7f847612cc: ;   {runtime_call DeoptimizationBlob}
+  0x0000ff7f847612cc: 5d86 fb17
+[/MachCode]

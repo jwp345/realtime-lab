@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AZ · CAS 재시도가 다음 호출에 미치는 영향
+
+같은 버퍼를 공유한 TCP 서버에서 재시도를 겪은 호출은 늘었지만 호출당 실패 횟수는 줄었다. JCStress 동기화 간격과 패자에게만 추가한 스택 캡처로 원인을 검증했다.
+
+[실험 보고서](docs/03-AZ.md) · [재현 코드](kernel_lab/az/) · [측정 로그와 어셈블리](results/03-AZ/)
+
 ## 03-AY · TraceRecord 게시와 재시도의 동시성 검증
 
 [실험 보고서](docs/03-AY.md) · [JCStress 코드](kernel_lab/ay/Races.java) · [관측 결과](results/03-AY/summary.csv)

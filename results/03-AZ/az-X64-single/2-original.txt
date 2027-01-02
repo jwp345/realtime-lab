@@ -1,0 +1,165 @@
+Java Concurrency Stress Tests
+---------------------------------------------------------------------------------
+Rev: null, built by null with null at null
+
+Burning up to figure out the exact CPU count....... done!
+
+Probing the target OS:
+ (all failures are non-fatal, but may affect testing accuracy)
+
+----- [OK] Trying to set global affinity with taskset
+----- [OK] Trying to set per-thread affinity with syscalls
+
+Initializing and probing the target VM:
+ (all failures are non-fatal, but may affect testing accuracy)
+
+----- [OK] Unlocking diagnostic VM options
+----- [OK] Disabling performance data collection
+----- [OK] Checking for C1 availability
+----- [OK] Checking for C2 availability
+----- [N/A] Checking for biased locking support
+Unrecognized VM option 'UseBiasedLocking'
+Error: Could not create the Java Virtual Machine.
+Error: A fatal exception has occurred. Program will exit.
+
+----- [OK] Trimming down the VM heap size to 256M
+----- [OK] Enabling Java heap pre-touch
+----- [OK] Trimming down the number of parallel GC threads
+----- [OK] Trimming down the number of concurrent GC threads
+----- [OK] Trimming down the number of G1 concurrent refinement GC threads
+----- [OK] Trimming down the number of compiler threads
+----- [OK] Testing @Contended works on all results and infra objects
+----- [OK] Unlocking debug information for non-safepoints
+----- [OK] Unlocking C2 local code motion randomizer
+----- [OK] Unlocking C2 global code motion randomizer
+----- [OK] Unlocking C2 iterative global value numbering randomizer
+----- [OK] Unlocking C2 conditional constant propagation randomizer
+----- [OK] Checking if C2 randomizers accept stress seed
+----- [OK] Testing allocation profiling
+----- [OK] Testing Thread.onSpinWait
+----- [OK] Testing PrintAssembly
+----- [OK] Testing compiler directives
+
+Probing what VM configurations are available:
+ (failures are non-fatal, but may miss some interesting cases)
+
+----- [OK] [-Xmx256m, -Dio.netty.leakDetection.trackClose=true]
+
+Detecting CPU topology and computing scheduling classes:
+  Linux, using /sys/devices/system/cpu, /sys/devices/system/node
+  1 package, 2 cores per package, 2 threads per core
+
+  CPU topology:
+    CPU  #0: package #0, core #0, thread #0
+    CPU  #1: package #0, core #0, thread #1
+    CPU  #2: package #0, core #1, thread #2
+    CPU  #3: package #0, core #1, thread #3
+
+  Scheduling classes for matching tests:
+    2 actors:
+      (PG 0, CG 0), (PG 0, CG 0)
+      (PG 0, CG 0), (PG 0, CG 1)
+
+  Test configuration:
+    Test preset mode: "quick"
+    Hardware CPUs in use: 4
+    Spinning style: Thread.onSpinWait()
+    Test selection: ".*Writers"
+    Forks per test: 1 normal, 1 stress
+    Iterations per fork: 5
+    Time per iteration: 300 ms
+    Test stride: 10240 strides x 1 tests, but taking no more than 64 Mb
+    Test result blob: "jcstress-results-2027-01-02-03-47-56.bin.gz"
+    Test results: "/tmp/tmp.Jtig22cob9/report/"
+
+  Attached the non-interactive output stream.
+  Printing the progress line at most every 15000 milliseconds.
+
+
+.......... [OK] lab.Races.Writers
+
+  Scheduling class:
+    one: package group 0, core group 0
+    two: package group 0, core group 0
+
+  CPU allocation:
+    one: CPU #0 (package #0, core #0, thread #0)
+    two: CPU #1 (package #0, core #0, thread #1)
+
+  Compilation: unified across all actors
+
+  JVM args: [-Xmx256m, -Dio.netty.leakDetection.trackClose=true]
+  Fork: #1
+
+   RESULT  SAMPLES     FREQ      EXPECT  DESCRIPTION
+  1, 1, 1  108,771   15.22%  Acceptable  Winner made one attempt, loser may retry once; last write...
+  1, 1, 2  233,051   32.60%  Acceptable  Winner made one attempt, loser may retry once; last write...
+  1, 2, 2  184,300   25.78%  Acceptable  Winner made one attempt, loser may retry once; last write...
+  2, 1, 1  188,649   26.39%  Acceptable  Winner made one attempt, loser may retry once; last write...
+
+(ETA: now)
+(Sampling Rate: 194.95 K/sec)
+(JVMs: 0 starting, 1 running, 0 finishing)
+(CPUs: 4 configured, 4 allocated)
+(Results: 2 planned; 1 passed, 0 failed, 0 soft errs, 0 hard errs)
+
+
+.......... [OK] lab.Races.Writers
+
+  Scheduling class:
+    one: package group 0, core group 0
+    two: package group 0, core group 1
+
+  CPU allocation:
+    one: CPU #0 (package #0, core #0, thread #0)
+    two: CPU #2 (package #0, core #1, thread #2)
+    <system>: CPU #1 (package #0, core #0, thread #1)
+    <system>: CPU #3 (package #0, core #1, thread #3)
+
+  Compilation: unified across all actors
+
+  JVM args: [-Xmx256m, -Dio.netty.leakDetection.trackClose=true]
+  Fork: #1
+
+   RESULT  SAMPLES     FREQ      EXPECT  DESCRIPTION
+  1, 1, 1   24,379    3.02%  Acceptable  Winner made one attempt, loser may retry once; last write...
+  1, 1, 2  331,324   41.06%  Acceptable  Winner made one attempt, loser may retry once; last write...
+  1, 2, 2  211,758   26.24%  Acceptable  Winner made one attempt, loser may retry once; last write...
+  2, 1, 1  239,470   29.68%  Acceptable  Winner made one attempt, loser may retry once; last write...
+
+(ETA: now)
+(Sampling Rate: 221.58 K/sec)
+(JVMs: 0 starting, 0 running, 0 finishing)
+(CPUs: 4 configured, 0 allocated)
+(Results: 2 planned; 2 passed, 0 failed, 0 soft errs, 0 hard errs)
+
+(ETA: now)
+(Sampling Rate: 193.38 K/sec)
+(JVMs: 0 starting, 0 running, 0 finishing)
+(CPUs: 4 configured, 0 allocated)
+(Results: 2 planned; 2 passed, 0 failed, 0 soft errs, 0 hard errs)
+
+
+
+RUN RESULTS:
+  Interesting tests: No matches.
+
+  Failed tests: No matches.
+
+  Error tests: No matches.
+
+  All remaining tests: 1 matching test results.
+
+.......... [OK] lab.Races.Writers
+
+  Results across all configurations:
+
+   RESULT  SAMPLES     FREQ      EXPECT  DESCRIPTION
+  1, 1, 1  133,150    8.75%  Acceptable  Winner made one attempt, loser may retry once; last write...
+  1, 1, 2  564,375   37.09%  Acceptable  Winner made one attempt, loser may retry once; last write...
+  1, 2, 2  396,058   26.03%  Acceptable  Winner made one attempt, loser may retry once; last write...
+  2, 1, 1  428,119   28.13%  Acceptable  Winner made one attempt, loser may retry once; last write...
+
+
+
+  HTML report generated at /tmp/tmp.Jtig22cob9/report/index.html
