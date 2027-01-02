@@ -1,0 +1,33 @@
+name: 03-BF record order and replay
+on:
+  push:
+    branches: [experiment/03-bf]
+    paths: ['kernel_lab/bf/run.sh', 'kernel_lab/bf/Events.java', 'kernel_lab/bf/instrument.py', 'kernel_lab/bf/recover.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  progress:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04]
+        job: [one, two, three, four, replay]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: bash kernel_lab/bf/run.sh "${{matrix.job}}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bf-${{matrix.job}}
+          path: bin/bf/results/
+          if-no-files-found: error
+          retention-days: 7

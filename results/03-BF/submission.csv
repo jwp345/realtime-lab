@@ -1,0 +1,15 @@
+arm,submitted_first,barrier_last,count,owner_published_first,owner_retained,last_published_first
+original,O,O,530,28,297,28
+original,O,R,7662,940,4296,6722
+original,O,all,8192,968,4593,6750
+original,R,O,7660,6639,7160,6639
+original,R,R,532,496,513,36
+original,R,all,8192,7135,7673,6675
+original,all,all,16384,8103,12266,13425
+refresh,O,O,749,33,390,33
+refresh,O,R,7443,1189,4359,6254
+refresh,O,all,8192,1222,4749,6287
+refresh,R,O,7471,6160,6846,6160
+refresh,R,R,721,693,709,28
+refresh,R,all,8192,6853,7555,6188
+refresh,all,all,16384,8075,12304,12475
