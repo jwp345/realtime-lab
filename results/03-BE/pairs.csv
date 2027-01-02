@@ -1,0 +1,13 @@
+clients,alloc,A,B,wins_rps,median_rps_pct,min_rps_pct,max_rps_pct,wins_p999,median_p999_pct
+100,unpooled,refresh,original,6,29.22,23.68,36.55,4,-9.06
+100,unpooled,drop,refresh,5,1.74,-4.24,3.51,4,-7.51
+100,unpooled,drop,original,6,30.91,25.98,32.74,4,-5.11
+100,pooled,refresh,original,4,1.77,-3.84,5.0,2,11.44
+100,pooled,drop,refresh,6,3.29,1.41,6.01,5,-10.62
+100,pooled,drop,original,5,3.86,-0.29,9.72,2,1.1
+1000,unpooled,refresh,original,6,13.91,8.28,22.82,4,-8.8
+1000,unpooled,drop,refresh,4,3.91,-5.16,5.34,4,-20.37
+1000,unpooled,drop,original,6,17.21,10.06,19.5,6,-21.99
+1000,pooled,refresh,original,3,0.24,-5.42,5.79,3,-2.28
+1000,pooled,drop,refresh,3,2.13,-5.51,9.9,1,16.21
+1000,pooled,drop,original,4,1.5,-8.51,13.91,0,14.25

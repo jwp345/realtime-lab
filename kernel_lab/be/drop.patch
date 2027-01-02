@@ -1,0 +1,12 @@
+diff --git a/common/src/main/java/io/netty/util/ResourceLeakDetector.java b/common/src/main/java/io/netty/util/ResourceLeakDetector.java
+--- a/common/src/main/java/io/netty/util/ResourceLeakDetector.java
++++ b/common/src/main/java/io/netty/util/ResourceLeakDetector.java
+@@ -486 +486 @@
+-                do {
++                {
+@@ -503 +503,4 @@
+-                } while (!headUpdater.compareAndSet(this, oldHead, newHead));
++                }
++                if (!headUpdater.compareAndSet(this, oldHead, newHead)) {
++                    return;
++                }

@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-BE · CAS 실패 시 기록을 포기하면 누수 보고서에 무엇이 남을까
+
+원본, refresh, 기록 포기 방식을 TCP 단체 전송과 실제 누수 경고로 비교했다. 접근 순서와 Netty의 중복 보고 억제가 진단 단서에 미치는 영향도 분리했다.
+
+[실험 보고서](docs/03-BE.md) · [재현 코드](kernel_lab/be/) · [성능과 누수 로그](results/03-BE/)
+
 ## 03-BD · JFR과 async-profiler로 확인한 스택 캡처 비용과 진단 한계
 
 [실험 보고서](docs/03-BD.md) · [실행 코드](kernel_lab/bd/) · [실측 데이터](results/03-BD/)

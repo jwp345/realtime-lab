@@ -1,0 +1,33 @@
+name: 03-BE leak reports
+on:
+  push:
+    branches: [experiment/03-be]
+    paths: ['kernel_lab/be/Leaks.java', 'kernel_lab/be/leaks.sh', 'kernel_lab/be/build.sh', 'kernel_lab/be/drop.patch', '.github/workflows/03-be-leaks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  progress:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04]
+        records: [4, 64]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: bash kernel_lab/be/leaks.sh "${{matrix.records}}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: be-logs-${{matrix.records}}
+          path: bin/be/results/
+          if-no-files-found: error
+          retention-days: 7

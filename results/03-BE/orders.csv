@@ -1,0 +1,10 @@
+order,arm,messages,owner,normal,both,neither
+early,original,2048,2048,1032,1032,0
+early,refresh,2048,2048,1018,1018,0
+early,drop,2048,2048,1034,1034,0
+late,original,2048,1031,2048,1031,0
+late,refresh,2048,1045,2048,1045,0
+late,drop,2048,1008,2048,1008,0
+retry,original,2048,1024,2048,1024,0
+retry,refresh,2048,1061,2048,1061,0
+retry,drop,2048,0,2048,0,0

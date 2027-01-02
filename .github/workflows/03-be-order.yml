@@ -1,0 +1,33 @@
+name: 03-BE report ordering
+on:
+  push:
+    branches: [experiment/03-be]
+    paths: ['kernel_lab/be/order.sh', '.github/workflows/03-be-order.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  progress:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04]
+        position: [early, late, retry]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: bash kernel_lab/be/order.sh "${{matrix.position}}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: be-order-${{matrix.position}}
+          path: bin/be/results/
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,34 @@
+name: 03-BE broadcast performance
+on:
+  push:
+    branches: [experiment/03-be]
+    paths: ['kernel_lab/be/run.sh', 'kernel_lab/be/build.sh', 'kernel_lab/be/drop.patch', 'kernel_lab/be/Audit.java', '.github/workflows/03-be.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  progress:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04]
+        alloc: [pooled, unpooled]
+        clients: [100, 1000]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: bash kernel_lab/be/run.sh "${{matrix.alloc}}" "${{matrix.clients}}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: be-${{matrix.alloc}}-${{matrix.clients}}
+          path: bin/be/results/
+          if-no-files-found: error
+          retention-days: 7
