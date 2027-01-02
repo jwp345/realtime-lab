@@ -1,0 +1,31 @@
+P C [315.279, 293.891, 296.555]
+P D [271.564, 294.276, 261.108]
+E p99 in execution order [219.063, 247.714, 217.574, 227.574, 219.544, 260.194, 264.324, 232.663, 225.234]
+AI matched True n, median, max ns 29935 173173 5086924
+AI matched False n, median, max ns 47 150132 443042
+AQ fixed total runs, max ns 21 2755377
+AQ fixed lag runs, max ns 21 1778732
+AW natural runs {'original': [12, 4, 10, 4, 10, 10], 'refresh': [8, 8, 8, 7, 7, 8]} totals {'original': 50, 'refresh': 46}
+AW natural controls {'original': [5, 7, 7, 12, 12, 7], 'refresh': [8, 5, 7, 12, 12, 8]} totals {'original': 50, 'refresh': 52}
+AX shared-4 leave one pair out range 3.6865 3.7121
+AX isolated-1 leave one pair out range 0.9965 1.0009
+AX shared-1 leave one pair out range 0.9943 1.0014
+AX record-1-16 leave one pair out range 0.997 1.0103
+BB 100 unpooled refresh/original median by first arm {'original': 1.2894, 'refresh': 1.2914} throughput wins (3, 3) lower p999 (2, 3) rounds 512
+BB 1000 unpooled refresh/original median by first arm {'original': 1.2463, 'refresh': 1.1981} throughput wins (3, 3) lower p999 (2, 3) rounds 128
+BB 100 pooled refresh/original median by first arm {'original': 1.1263, 'refresh': 1.1119} throughput wins (3, 3) lower p999 (2, 3) rounds 512
+BB 1000 pooled refresh/original median by first arm {'original': 1.0664, 'refresh': 0.9944} throughput wins (2, 3) lower p999 (1, 3) rounds 128
+BE 100 unpooled refresh/original median by first arm {'original': 1.2823, 'refresh': 1.3022} throughput wins (6, 6) lower p999 (4, 6) rounds 1024
+BE 1000 unpooled refresh/original median by first arm {'original': 1.1343, 'refresh': 1.1436} throughput wins (6, 6) lower p999 (4, 6) rounds 160
+BE 100 pooled refresh/original median by first arm {'original': 1.0004, 'refresh': 1.035} throughput wins (4, 6) lower p999 (2, 6) rounds 1024
+BE 1000 pooled refresh/original median by first arm {'original': 1.0463, 'refresh': 0.9659} throughput wins (3, 6) lower p999 (3, 6) rounds 160
+BC HH n, after/before median, faster 5 0.9975 3
+BC HM n, after/before median, faster 26 0.868 25
+BC MH n, after/before median, faster 28 1.1457 1
+BC MM n, after/before median, faster 181 1.0055 86
+BF O original, refresh [4593, 4749]
+BF submission O refresh-original counts by JVM pair [27, -83, 34, 7, -33, 43, 79, 82] sum 156
+BF R original, refresh [7673, 7555]
+BF submission R refresh-original counts by JVM pair [31, 21, 14, 44, -18, -35, -85, -90] sum -118
+BF all original, refresh [12266, 12304]
+BF submission all refresh-original counts by JVM pair [58, -62, 48, 51, -51, 8, -6, -8] sum 38
