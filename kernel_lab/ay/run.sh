@@ -39,9 +39,15 @@ javac --release 8 -Xlint:-options -proc:none -cp "$d/lib/*" -d "$d/classes" "$d/
 cp="$d/classes:$d/lib/*"
 javac -cp "$cp" -processor org.openjdk.jcstress.infra.processors.JCStressTestProcessor -d "$d/classes" kernel_lab/ay/Races.java
 cd "$d"
+affinity=NONE
+selection='lab.*'
+if [[ ${3:-all} == supplement ]]; then
+    affinity=LOCAL
+    selection='.*(Plain|Close)'
+fi
 run() {
     local name=$1 test=$2 flags=$3 forks=$4 iters=$5 ms=$6
-    java -cp "$cp" org.openjdk.jcstress.Main -m quick -af NONE -sc false -c 4 -v \
+    java -cp "$cp" org.openjdk.jcstress.Main -m quick -af "$affinity" -sc false -c 4 -v \
         -t "$test" -f "$forks" -iters "$iters" -time "$ms" -r "$d/report-$name" \
         -jvmArgs "-Xmx256m $flags" > "$out/$name.txt" 2>&1
 }
@@ -52,10 +58,12 @@ for mode in tiered c2 int off; do
       int) args=('lab.*' '-Xint -Dio.netty.leakDetection.trackClose=true' 1 3 200);;
       off) args=('.*Close' '-Dio.netty.leakDetection.trackClose=false' 2 5 300);;
     esac
+    if [[ $mode != off ]]; then args[0]=$selection; fi
     run "$mode" "${args[@]}" || { tail -60 "$out/$mode.txt"; exit 1; }
     grep 'planned;' "$out/$mode.txt" | tail -1
 done
 if [[ $arm == refresh ]]; then
+    affinity=NONE
     # Retain the stale first callback result on retry, in a separate class directory.
     sed 's/if (hint != null) {/if (false) {/' "$path" > "$d/ResourceLeakDetector.java"
     javac --release 8 -Xlint:-options -proc:none -cp "$d/lib/*" -d "$d/mutant" "$d/ResourceLeakDetector.java"
