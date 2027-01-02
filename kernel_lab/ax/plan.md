@@ -1,0 +1,5 @@
+# 03-AX protocol
+
+Primary endpoint is the paired geometric mean throughput ratio (refresh/original) for shared-4. Negative controls are the unchanged upstream record and recordWithHint with 8 and 16 records at one thread, isolated-1, shared-1 and hinted-1. Check each control against a provisional 5% regression margin using a two-sided 95% t interval on the eight paired log ratios. Also report simultaneous Bonferroni-adjusted lower bounds for the seven controls. Treat inconclusive results as inconclusive. The upstream open benchmark is disabled by its harness and is a sanity check only.
+
+One Ubuntu runner per configuration. Each pair uses adjacent fresh JVM forks in balanced order (original first on 1,4,6,7). Each fork uses 10 x 500 ms warmup and 15 x 500 ms measurement, 768 MiB G1 and the Netty executor. No outlier trimming. Report gc.alloc.rate.norm and throughput as separate endpoints. Do not compare absolute speed between machines as if they were the same host. The extra thread counts and hint cases are exploratory.
