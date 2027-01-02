@@ -1,0 +1,62 @@
+bg-1 1 original 1527 1526
+bg-1 2 refresh 1537 1534
+bg-2 1 refresh 1529 1529
+bg-2 2 original 1538 1552
+bg-3 1 original 1549 1562
+bg-3 2 refresh 1520 1550
+bg-4 1 refresh 1530 1538
+bg-4 2 original 1537 1570
+bg-5 1 original 1534 1538
+bg-5 2 refresh 1532 1546
+bg-6 1 refresh 1537 1488
+bg-6 2 original 1506 1508
+bg-7 1 original 1545 1559
+bg-7 2 refresh 1523 1537
+bg-8 1 refresh 1536 1516
+bg-8 2 original 1506 1548
+O original O_first 2744
+O original O_last 1356
+O original R_first_O_survives 6752
+O original kept 9496
+O original last_wins 12382
+O refresh O_first 2713
+O refresh O_last 1468
+O refresh R_first_O_survives 6885
+O refresh kept 9598
+O refresh last_wins 12279
+R original O_first 13677
+R original O_last 14992
+R original R_first_O_survives 1313
+R original kept 14990
+R original last_wins 12385
+R refresh O_first 13608
+R refresh O_last 14891
+R refresh R_first_O_survives 1395
+R refresh kept 15003
+R refresh last_wins 12221
+all original O_first 16421
+all original O_last 16348
+all original R_first_O_survives 8065
+all original kept 24486
+all original last_wins 24767
+all refresh O_first 16321
+all refresh O_last 16359
+all refresh R_first_O_survives 8280
+all refresh kept 24601
+all refresh last_wins 24500
+metric original_median refresh_median estimate lo95 hi95 original_first refresh_first loo_min loo_max positive_pairs
+all_kept 0.748535 0.750977 0.350952 -0.241102 0.943006 0.738525 -0.036621 0.251116 0.565011 11
+all_O_first 0.501221 0.499512 -0.305176 -0.815617 0.205266 -0.189209 -0.421143 -0.42899 -0.188337 7
+all_O_last 0.498535 0.499268 0.033569 -0.307258 0.374396 -0.183105 0.250244 -0.066267 0.108119 7
+all_last_wins 0.770996 0.751221 -0.814819 -10.852159 9.222521 -3.106689 1.477051 -4.537528 1.252093 8
+all_R_first_O_survives 0.24707 0.256592 0.656128 -0.304347 1.616603 0.927734 0.384521 0.502232 0.966099 12
+O_kept 0.578613 0.581055 0.622559 -1.982684 3.227801 1.794434 -0.549316 -0.062779 1.499721 9
+O_O_first 0.170898 0.150391 -0.189209 -5.469243 5.090825 0.830078 -1.208496 -1.227679 1.771763 8
+O_O_last 0.067871 0.081055 0.683594 -4.735176 6.102363 1.818848 -0.45166 -0.767299 2.490234 8
+O_last_wins 0.768066 0.763184 -0.628662 -10.561266 9.303942 -2.893066 1.635742 -4.220145 1.527623 7
+O_R_first_O_survives 0.407715 0.428711 0.811768 -2.396498 4.020033 0.964355 0.65918 -0.272042 1.63923 10
+R_kept 0.912598 0.922852 0.079346 -2.518869 2.67756 -0.317383 0.476074 -0.892857 0.565011 9
+R_O_first 0.833496 0.849121 -0.421143 -5.812205 4.96992 -1.208496 0.366211 -2.490234 0.592913 9
+R_O_last 0.933594 0.919922 -0.616455 -6.014755 4.781845 -2.185059 0.952148 -2.434431 0.767299 8
+R_last_wins 0.773926 0.740723 -1.000977 -11.180267 9.178314 -3.320312 1.318359 -4.854911 0.976562 8
+R_R_first_O_survives 0.079102 0.075684 0.500488 -2.327254 3.328231 0.891113 0.109863 -0.027902 1.597377 7
