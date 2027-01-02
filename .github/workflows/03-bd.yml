@@ -1,0 +1,32 @@
+name: 03-BD Netty broadcast
+on:
+  push:
+    branches: [experiment/03-bb]
+    paths: ['kernel_lab/bd/**', '.github/workflows/03-bd.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  progress:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04]
+        tool: [jfr, async, plain]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: bash kernel_lab/bd/run.sh "${{matrix.tool}}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bd-${{matrix.tool}}
+          path: bin/bd/results/
+          retention-days: 7
