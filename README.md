@@ -2,6 +2,10 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-BC · 자연 샘플링과 JVM 재시작에 따른 전송 시간 편차
+
+[실험 보고서](docs/03-BC.md) · [실행 코드](kernel_lab/bc/) · [실측 데이터](results/03-BC/)
+
 ## 03-BB · Netty 단체 전송에서 CAS 경쟁과 수신 지연 검증
 
 [실험 보고서](docs/03-BB.md) · [실행 코드](kernel_lab/bb/) · [실측 데이터](results/03-BB/)
