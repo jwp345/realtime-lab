@@ -29,7 +29,10 @@ public final class Progress {
     }
 
     public static void done(Object tracker, Object hint, int failures, long begin, long end) {
-        if (hint==MARK) roots.add(tracker); // before server startup
+        if (hint==MARK) {
+            roots.add(tracker); // registration on main must not create a worker
+            return;
+        }
         if (!roots.contains(tracker)) return;
         Progress p = local.get(); // allocate during warmup
         if (!active) return;
