@@ -1,0 +1,43 @@
+bi-1 1 original p999_ms 15.223155 lag_ge_step 0 rounds_in_top200_incl_ties 5
+bi-1 1 refresh p999_ms 11.921651 lag_ge_step 0 rounds_in_top200_incl_ties 4
+bi-1 2 original p999_ms 14.105958 lag_ge_step 0 rounds_in_top200_incl_ties 8
+bi-1 2 refresh p999_ms 13.604895 lag_ge_step 0 rounds_in_top200_incl_ties 4
+bi-2 1 original p999_ms 11.280413 lag_ge_step 0 rounds_in_top200_incl_ties 6
+bi-2 1 refresh p999_ms 10.347889 lag_ge_step 0 rounds_in_top200_incl_ties 4
+bi-2 2 original p999_ms 13.78039 lag_ge_step 0 rounds_in_top200_incl_ties 4
+bi-2 2 refresh p999_ms 9.679505 lag_ge_step 0 rounds_in_top200_incl_ties 5
+bi-3 1 original p999_ms 11.084733 lag_ge_step 0 rounds_in_top200_incl_ties 5
+bi-3 1 refresh p999_ms 10.782451 lag_ge_step 0 rounds_in_top200_incl_ties 4
+bi-3 2 original p999_ms 10.539429 lag_ge_step 0 rounds_in_top200_incl_ties 6
+bi-3 2 refresh p999_ms 9.253964 lag_ge_step 0 rounds_in_top200_incl_ties 4
+bi-4 1 original p999_ms 9.126036 lag_ge_step 0 rounds_in_top200_incl_ties 6
+bi-4 1 refresh p999_ms 8.927774 lag_ge_step 0 rounds_in_top200_incl_ties 5
+bi-4 2 original p999_ms 10.360535 lag_ge_step 0 rounds_in_top200_incl_ties 5
+bi-4 2 refresh p999_ms 8.332938 lag_ge_step 0 rounds_in_top200_incl_ties 5
+bi-5 1 original p999_ms 16.323149 lag_ge_step 0 rounds_in_top200_incl_ties 4
+bi-5 1 refresh p999_ms 15.891884 lag_ge_step 0 rounds_in_top200_incl_ties 4
+bi-5 2 original p999_ms 16.995681 lag_ge_step 0 rounds_in_top200_incl_ties 4
+bi-5 2 refresh p999_ms 14.326155 lag_ge_step 0 rounds_in_top200_incl_ties 5
+bi-6 1 original p999_ms 8.452456 lag_ge_step 0 rounds_in_top200_incl_ties 6
+bi-6 1 refresh p999_ms 10.262855 lag_ge_step 0 rounds_in_top200_incl_ties 4
+bi-6 2 original p999_ms 10.795272 lag_ge_step 0 rounds_in_top200_incl_ties 4
+bi-6 2 refresh p999_ms 7.323782 lag_ge_step 0 rounds_in_top200_incl_ties 5
+bi-7 1 original p999_ms 11.382431 lag_ge_step 0 rounds_in_top200_incl_ties 3
+bi-7 1 refresh p999_ms 8.15226 lag_ge_step 0 rounds_in_top200_incl_ties 5
+bi-7 2 original p999_ms 10.723674 lag_ge_step 0 rounds_in_top200_incl_ties 5
+bi-7 2 refresh p999_ms 8.266245 lag_ge_step 0 rounds_in_top200_incl_ties 6
+bi-8 1 original p999_ms 11.161194 lag_ge_step 0 rounds_in_top200_incl_ties 7
+bi-8 1 refresh p999_ms 9.391682 lag_ge_step 0 rounds_in_top200_incl_ties 4
+bi-8 2 original p999_ms 11.703286 lag_ge_step 0 rounds_in_top200_incl_ties 4
+bi-8 2 refresh p999_ms 11.074125 lag_ge_step 0 rounds_in_top200_incl_ties 3
+metric original_median refresh_median estimate lo95 hi95 original_first refresh_first loo_min loo_max positive_pairs
+p999 11.220803 9.97118 0.864422 0.812045 0.920178 0.813942 0.918033 0.856208 0.883313 1
+p99 3.158807 1.281699 0.407737 0.291788 0.569761 0.387192 0.429372 0.378184 0.442093 0
+p50 1.045391 0.744988 0.715859 0.686754 0.746199 0.729963 0.702029 0.707594 0.721984 0
+early999 7.566006 6.635474 0.896633 0.804377 0.99947 0.874699 0.919116 0.867044 0.920185 4
+late999 11.945549 11.503393 0.883494 0.842955 0.925982 0.840475 0.928715 0.873889 0.896011 2
+after_send_start999 11.059705 9.899308 0.869839 0.814795 0.928601 0.813715 0.929833 0.861224 0.889757 3
+lag999 0.670033 0.440933 0.654419 0.287803 1.488045 0.91389 0.468617 0.548452 0.833052 6
+last99 4.561758 1.732586 0.34941 0.247742 0.4928 0.334809 0.364648 0.320328 0.37273 0
+last999 12.760084 11.301053 0.875475 0.832262 0.920931 0.86476 0.886323 0.865354 0.885843 1
+maximum 15.105714 14.42569 0.938124 0.901969 0.975728 0.914301 0.962568 0.929627 0.947655 2

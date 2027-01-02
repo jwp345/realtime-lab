@@ -2,6 +2,10 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-BI · 별도 JVM에서 고정 도착률로 측정한 브로드캐스트 꼬리 지연
+
+[실험 보고서](docs/03-BI.md) · [재현 코드](kernel_lab/bi/) · [원자료](results/03-BI/) · [사전 계획](docs/03-BG-BI-plan.md)
+
 ## 03-BH · pooled 1,000명 처리량과 예열 효과
 
 [실험 보고서](docs/03-BH.md) · [재현 코드](kernel_lab/bh/) · [원자료](results/03-BH/) · [사전 계획](docs/03-BG-BI-plan.md)
