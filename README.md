@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AX · Netty 공식 JMH와 공유 추적기 성능 비교
+
+[실험 보고서](docs/03-AX.md) · [20개 조건 요약](results/03-AX/summary.csv) · [벤치마크와 분석기](kernel_lab/ax)
+
+Linux에서 하나의 추적기를 4스레드가 공유할 때 refresh 처리량은 3.70배였다. 사전에 지정한 무경합 7개 조건 모두 5% 회귀 기준을 통과했다.
+
 ## 03-AW · record0 성능 실험의 신뢰성 검증
 
 [실험 보고서](docs/03-AW.md) · [사전 검정 계획](kernel_lab/aw/plan.md) · [12쌍 원본 비교](results/03-AW/primary.csv) · [전체 조건](results/03-AW/summary.csv)
