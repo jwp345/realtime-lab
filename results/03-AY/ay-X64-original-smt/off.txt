@@ -1,0 +1,280 @@
+Java Concurrency Stress Tests
+---------------------------------------------------------------------------------
+Rev: null, built by null with null at null
+
+Burning up to figure out the exact CPU count....... done!
+
+Probing the target OS:
+ (all failures are non-fatal, but may affect testing accuracy)
+
+----- [OK] Trying to set global affinity with taskset
+----- [OK] Trying to set per-thread affinity with syscalls
+
+Initializing and probing the target VM:
+ (all failures are non-fatal, but may affect testing accuracy)
+
+----- [OK] Unlocking diagnostic VM options
+----- [OK] Disabling performance data collection
+----- [OK] Checking for C1 availability
+----- [OK] Checking for C2 availability
+----- [N/A] Checking for biased locking support
+Unrecognized VM option 'UseBiasedLocking'
+Error: Could not create the Java Virtual Machine.
+Error: A fatal exception has occurred. Program will exit.
+
+----- [OK] Trimming down the VM heap size to 256M
+----- [OK] Enabling Java heap pre-touch
+----- [OK] Trimming down the number of parallel GC threads
+----- [OK] Trimming down the number of concurrent GC threads
+----- [OK] Trimming down the number of G1 concurrent refinement GC threads
+----- [OK] Trimming down the number of compiler threads
+----- [OK] Testing @Contended works on all results and infra objects
+----- [OK] Unlocking debug information for non-safepoints
+----- [OK] Unlocking C2 local code motion randomizer
+----- [OK] Unlocking C2 global code motion randomizer
+----- [OK] Unlocking C2 iterative global value numbering randomizer
+----- [OK] Unlocking C2 conditional constant propagation randomizer
+----- [OK] Checking if C2 randomizers accept stress seed
+----- [OK] Testing allocation profiling
+----- [OK] Testing Thread.onSpinWait
+----- [OK] Testing PrintAssembly
+----- [OK] Testing compiler directives
+
+Probing what VM configurations are available:
+ (failures are non-fatal, but may miss some interesting cases)
+
+----- [OK] [-Xmx256m, -Dio.netty.leakDetection.trackClose=false]
+
+Detecting CPU topology and computing scheduling classes:
+  Linux, using /sys/devices/system/cpu, /sys/devices/system/node
+  1 package, 2 cores per package, 2 threads per core
+
+  CPU topology:
+    CPU  #0: package #0, core #0, thread #0
+    CPU  #2: package #0, core #0, thread #2
+    CPU  #1: package #0, core #1, thread #1
+    CPU  #3: package #0, core #1, thread #3
+
+  Scheduling classes for matching tests:
+    3 actors:
+      (PG 0, CG 0), (PG 0, CG 1), (PG 0, CG 0)
+      (PG 0, CG 0), (PG 0, CG 0), (PG 0, CG 1)
+      (PG 0, CG 0), (PG 0, CG 1), (PG 0, CG 1)
+
+  Test configuration:
+    Test preset mode: "quick"
+    Hardware CPUs in use: 4
+    Spinning style: Thread.onSpinWait()
+    Test selection: ".*Close"
+    Forks per test: 2 normal, 2 stress
+    Iterations per fork: 5
+    Time per iteration: 300 ms
+    Test stride: 40 strides x 256 tests, but taking no more than 64 Mb
+    Test result blob: "jcstress-results-2027-01-02-03-13-22.bin.gz"
+    Test results: "/tmp/tmp.y4xnaZshsh/report-off/"
+
+  Attached the non-interactive output stream.
+  Printing the progress line at most every 15000 milliseconds.
+
+
+.......... [OK] lab.Races.Close
+
+  Scheduling class:
+    write: package group 0, core group 0
+    first: package group 0, core group 1
+    second: package group 0, core group 0
+
+  CPU allocation:
+    write: CPU #0 (package #0, core #0, thread #0)
+    first: CPU #1 (package #0, core #1, thread #1)
+    second: CPU #2 (package #0, core #0, thread #2)
+    <system>: CPU #3 (package #0, core #1, thread #3)
+
+  Compilation: unified across all actors
+
+  JVM args: [-Xmx256m, -Dio.netty.leakDetection.trackClose=false]
+  Fork: #2
+
+   RESULT    SAMPLES     FREQ      EXPECT  DESCRIPTION
+  0, 1, 1  1,025,996   42.85%  Acceptable  One close, stable terminal state
+  1, 0, 1  1,368,135   57.15%  Acceptable  One close, stable terminal state
+
+(ETA: in 00:00:09; at Sat, 2027-01-02 03:13:37)
+(Sampling Rate: 970.86 K/sec)
+(JVMs: 0 starting, 1 running, 0 finishing)
+(CPUs: 4 configured, 4 allocated)
+(Results: 6 planned; 1 passed, 0 failed, 0 soft errs, 0 hard errs)
+
+
+.......... [OK] lab.Races.Close
+
+  Scheduling class:
+    write: package group 0, core group 0
+    first: package group 0, core group 1
+    second: package group 0, core group 0
+
+  CPU allocation:
+    write: CPU #0 (package #0, core #0, thread #0)
+    first: CPU #1 (package #0, core #1, thread #1)
+    second: CPU #2 (package #0, core #0, thread #2)
+    <system>: CPU #3 (package #0, core #1, thread #3)
+
+  Compilation: unified across all actors
+
+  JVM args: [-Xmx256m, -Dio.netty.leakDetection.trackClose=false]
+  Fork: #1
+
+   RESULT    SAMPLES     FREQ      EXPECT  DESCRIPTION
+  0, 1, 1    990,108   42.08%  Acceptable  One close, stable terminal state
+  1, 0, 1  1,363,063   57.92%  Acceptable  One close, stable terminal state
+
+(ETA: in 00:00:07; at Sat, 2027-01-02 03:13:37)
+(Sampling Rate: 979.20 K/sec)
+(JVMs: 0 starting, 1 running, 0 finishing)
+(CPUs: 4 configured, 4 allocated)
+(Results: 6 planned; 2 passed, 0 failed, 0 soft errs, 0 hard errs)
+
+
+.......... [OK] lab.Races.Close
+
+  Scheduling class:
+    write: package group 0, core group 0
+    first: package group 0, core group 1
+    second: package group 0, core group 1
+
+  CPU allocation:
+    write: CPU #0 (package #0, core #0, thread #0)
+    first: CPU #1 (package #0, core #1, thread #1)
+    second: CPU #3 (package #0, core #1, thread #3)
+    <system>: CPU #2 (package #0, core #0, thread #2)
+
+  Compilation: unified across all actors
+
+  JVM args: [-Xmx256m, -Dio.netty.leakDetection.trackClose=false]
+  Fork: #2
+
+   RESULT    SAMPLES     FREQ      EXPECT  DESCRIPTION
+  0, 1, 1  1,356,350   48.55%  Acceptable  One close, stable terminal state
+  1, 0, 1  1,437,141   51.45%  Acceptable  One close, stable terminal state
+
+(ETA: in 00:00:04; at Sat, 2027-01-02 03:13:37)
+(Sampling Rate: 1.05 M/sec)
+(JVMs: 0 starting, 1 running, 0 finishing)
+(CPUs: 4 configured, 4 allocated)
+(Results: 6 planned; 3 passed, 0 failed, 0 soft errs, 0 hard errs)
+
+
+.......... [OK] lab.Races.Close
+
+  Scheduling class:
+    write: package group 0, core group 0
+    first: package group 0, core group 1
+    second: package group 0, core group 1
+
+  CPU allocation:
+    write: CPU #0 (package #0, core #0, thread #0)
+    first: CPU #1 (package #0, core #1, thread #1)
+    second: CPU #3 (package #0, core #1, thread #3)
+    <system>: CPU #2 (package #0, core #0, thread #2)
+
+  Compilation: unified across all actors
+
+  JVM args: [-Xmx256m, -Dio.netty.leakDetection.trackClose=false]
+  Fork: #1
+
+   RESULT    SAMPLES     FREQ      EXPECT  DESCRIPTION
+  0, 1, 1  1,341,944   49.68%  Acceptable  One close, stable terminal state
+  1, 0, 1  1,359,387   50.32%  Acceptable  One close, stable terminal state
+
+(ETA: in 00:00:02; at Sat, 2027-01-02 03:13:37)
+(Sampling Rate: 1.07 M/sec)
+(JVMs: 0 starting, 1 running, 0 finishing)
+(CPUs: 4 configured, 4 allocated)
+(Results: 6 planned; 4 passed, 0 failed, 0 soft errs, 0 hard errs)
+
+
+.......... [OK] lab.Races.Close
+
+  Scheduling class:
+    write: package group 0, core group 0
+    first: package group 0, core group 0
+    second: package group 0, core group 1
+
+  CPU allocation:
+    write: CPU #0 (package #0, core #0, thread #0)
+    first: CPU #2 (package #0, core #0, thread #2)
+    second: CPU #1 (package #0, core #1, thread #1)
+    <system>: CPU #3 (package #0, core #1, thread #3)
+
+  Compilation: unified across all actors
+
+  JVM args: [-Xmx256m, -Dio.netty.leakDetection.trackClose=false]
+  Fork: #2
+
+   RESULT    SAMPLES     FREQ      EXPECT  DESCRIPTION
+  0, 1, 1  1,386,641   58.67%  Acceptable  One close, stable terminal state
+  1, 0, 1    976,770   41.33%  Acceptable  One close, stable terminal state
+
+(ETA: now)
+(Sampling Rate: 1.06 M/sec)
+(JVMs: 0 starting, 1 running, 0 finishing)
+(CPUs: 4 configured, 4 allocated)
+(Results: 6 planned; 5 passed, 0 failed, 0 soft errs, 0 hard errs)
+
+
+.......... [OK] lab.Races.Close
+
+  Scheduling class:
+    write: package group 0, core group 0
+    first: package group 0, core group 0
+    second: package group 0, core group 1
+
+  CPU allocation:
+    write: CPU #0 (package #0, core #0, thread #0)
+    first: CPU #2 (package #0, core #0, thread #2)
+    second: CPU #1 (package #0, core #1, thread #1)
+    <system>: CPU #3 (package #0, core #1, thread #3)
+
+  Compilation: unified across all actors
+
+  JVM args: [-Xmx256m, -Dio.netty.leakDetection.trackClose=false]
+  Fork: #1
+
+   RESULT    SAMPLES     FREQ      EXPECT  DESCRIPTION
+  0, 1, 1  1,365,824   58.55%  Acceptable  One close, stable terminal state
+  1, 0, 1    966,867   41.45%  Acceptable  One close, stable terminal state
+
+(ETA: now)
+(Sampling Rate: 1.05 M/sec)
+(JVMs: 0 starting, 0 running, 0 finishing)
+(CPUs: 4 configured, 0 allocated)
+(Results: 6 planned; 6 passed, 0 failed, 0 soft errs, 0 hard errs)
+
+(ETA: now)
+(Sampling Rate: 978.30 K/sec)
+(JVMs: 0 starting, 0 running, 0 finishing)
+(CPUs: 4 configured, 0 allocated)
+(Results: 6 planned; 6 passed, 0 failed, 0 soft errs, 0 hard errs)
+
+
+
+RUN RESULTS:
+  Interesting tests: No matches.
+
+  Failed tests: No matches.
+
+  Error tests: No matches.
+
+  All remaining tests: 1 matching test results.
+
+.......... [OK] lab.Races.Close
+
+  Results across all configurations:
+
+   RESULT    SAMPLES     FREQ      EXPECT  DESCRIPTION
+  0, 1, 1  7,466,863   49.98%  Acceptable  One close, stable terminal state
+  1, 0, 1  7,471,363   50.02%  Acceptable  One close, stable terminal state
+
+
+
+  HTML report generated at /tmp/tmp.y4xnaZshsh/report-off/index.html

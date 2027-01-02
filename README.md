@@ -2,6 +2,12 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-AY · TraceRecord 게시와 재시도의 동시성 검증
+
+[실험 보고서](docs/03-AY.md) · [JCStress 코드](kernel_lab/ay/Races.java) · [관측 결과](results/03-AY/summary.csv)
+
+Linux x86_64와 ARM64에서 원본과 refresh 모두 금지된 결과가 없었다. 두 작성자가 경합하는 테스트에서 재시도 비율이 달라지는 현상은 별도로 기록했다.
+
 ## 03-AX · Netty 공식 JMH와 공유 추적기 성능 비교
 
 [실험 보고서](docs/03-AX.md) · [20개 조건 요약](results/03-AX/summary.csv) · [벤치마크와 분석기](kernel_lab/ax)

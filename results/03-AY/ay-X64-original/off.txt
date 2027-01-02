@@ -1,0 +1,74 @@
+Java Concurrency Stress Tests
+---------------------------------------------------------------------------------
+Rev: null, built by null with null at null
+
+Burning up to figure out the exact CPU count....... done!
+
+Probing the target OS:
+ (all failures are non-fatal, but may affect testing accuracy)
+
+----- [OK] Trying to set global affinity with taskset
+----- [OK] Trying to set per-thread affinity with syscalls
+
+Initializing and probing the target VM:
+ (all failures are non-fatal, but may affect testing accuracy)
+
+----- [OK] Unlocking diagnostic VM options
+----- [OK] Disabling performance data collection
+----- [OK] Checking for C1 availability
+----- [OK] Checking for C2 availability
+----- [N/A] Checking for biased locking support
+Unrecognized VM option 'UseBiasedLocking'
+Error: Could not create the Java Virtual Machine.
+Error: A fatal exception has occurred. Program will exit.
+
+----- [OK] Trimming down the VM heap size to 256M
+----- [OK] Enabling Java heap pre-touch
+----- [OK] Trimming down the number of parallel GC threads
+----- [OK] Trimming down the number of concurrent GC threads
+----- [OK] Trimming down the number of G1 concurrent refinement GC threads
+----- [OK] Trimming down the number of compiler threads
+----- [OK] Testing @Contended works on all results and infra objects
+----- [OK] Unlocking debug information for non-safepoints
+----- [OK] Unlocking C2 local code motion randomizer
+----- [OK] Unlocking C2 global code motion randomizer
+----- [OK] Unlocking C2 iterative global value numbering randomizer
+----- [OK] Unlocking C2 conditional constant propagation randomizer
+----- [OK] Checking if C2 randomizers accept stress seed
+----- [OK] Testing allocation profiling
+----- [OK] Testing Thread.onSpinWait
+----- [OK] Testing PrintAssembly
+----- [OK] Testing compiler directives
+
+Probing what VM configurations are available:
+ (failures are non-fatal, but may miss some interesting cases)
+
+----- [OK] [-Xmx256m, -Dio.netty.leakDetection.trackClose=false]
+
+Detecting CPU topology and computing scheduling classes:
+  Linux, using /sys/devices/system/cpu, /sys/devices/system/node
+  1 package, 2 cores per package, 2 threads per core
+
+  CPU topology:
+    CPU  #0: package #0, core #0, thread #0
+    CPU  #1: package #0, core #0, thread #1
+    CPU  #2: package #0, core #1, thread #2
+    CPU  #3: package #0, core #1, thread #3
+
+  Scheduling classes for matching tests:
+    3 actors:
+      No scheduling is possible, these tests would not run.
+
+  Test configuration:
+    Test preset mode: "quick"
+    Hardware CPUs in use: 4
+    Spinning style: Thread.onSpinWait()
+    Test selection: ".*Close"
+    Forks per test: 2 normal, 2 stress
+    Iterations per fork: 5
+    Time per iteration: 300 ms
+    Test stride: 40 strides x 256 tests, but taking no more than 64 Mb
+    Test result blob: "jcstress-results-2027-01-02-03-09-57.bin.gz"
+    Test results: "/tmp/tmp.0mYQK8W2iJ/report-off/"
+
+FATAL: No matching tests.

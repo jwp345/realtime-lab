@@ -41,9 +41,13 @@ javac -cp "$cp" -processor org.openjdk.jcstress.infra.processors.JCStressTestPro
 cd "$d"
 affinity=NONE
 selection='lab.*'
+expected=7
+# NONE requires three distinct cores. Use LOCAL for SMT on x64.
+if [[ $arch == X64 ]]; then affinity=LOCAL; fi
 if [[ ${3:-all} == supplement ]]; then
     affinity=LOCAL
     selection='.*(Plain|Close)'
+    expected=2
 fi
 run() {
     local name=$1 test=$2 flags=$3 forks=$4 iters=$5 ms=$6
@@ -60,6 +64,9 @@ for mode in tiered c2 int off; do
     esac
     if [[ $mode != off ]]; then args[0]=$selection; fi
     run "$mode" "${args[@]}" || { tail -60 "$out/$mode.txt"; exit 1; }
+    count=$expected
+    if [[ $mode == off ]]; then count=1; fi
+    test "$(sed -n '/RUN RESULTS:/,$p' "$out/$mode.txt" | grep -c '\[OK\] lab.Races.')" = "$count"
     grep 'planned;' "$out/$mode.txt" | tail -1
 done
 if [[ $arm == refresh ]]; then

@@ -1,0 +1,145 @@
+Java Concurrency Stress Tests
+---------------------------------------------------------------------------------
+Rev: null, built by null with null at null
+
+Burning up to figure out the exact CPU count....... done!
+
+Probing the target OS:
+ (all failures are non-fatal, but may affect testing accuracy)
+
+----- [OK] Trying to set global affinity with taskset
+----- [OK] Trying to set per-thread affinity with syscalls
+
+Initializing and probing the target VM:
+ (all failures are non-fatal, but may affect testing accuracy)
+
+----- [OK] Unlocking diagnostic VM options
+----- [OK] Disabling performance data collection
+----- [OK] Checking for C1 availability
+----- [OK] Checking for C2 availability
+----- [N/A] Checking for biased locking support
+Unrecognized VM option 'UseBiasedLocking'
+Error: Could not create the Java Virtual Machine.
+Error: A fatal exception has occurred. Program will exit.
+
+----- [OK] Trimming down the VM heap size to 256M
+----- [OK] Enabling Java heap pre-touch
+----- [OK] Trimming down the number of parallel GC threads
+----- [OK] Trimming down the number of concurrent GC threads
+----- [OK] Trimming down the number of G1 concurrent refinement GC threads
+----- [OK] Trimming down the number of compiler threads
+----- [OK] Testing @Contended works on all results and infra objects
+----- [OK] Unlocking debug information for non-safepoints
+----- [OK] Unlocking C2 local code motion randomizer
+----- [OK] Unlocking C2 global code motion randomizer
+----- [OK] Unlocking C2 iterative global value numbering randomizer
+----- [OK] Unlocking C2 conditional constant propagation randomizer
+----- [OK] Checking if C2 randomizers accept stress seed
+----- [OK] Testing allocation profiling
+----- [OK] Testing Thread.onSpinWait
+----- [OK] Testing PrintAssembly
+----- [OK] Testing compiler directives
+
+Probing what VM configurations are available:
+ (failures are non-fatal, but may miss some interesting cases)
+
+----- [OK] [-Xmx256m, -Dio.netty.leakDetection.trackClose=true]
+
+Detecting CPU topology and computing scheduling classes:
+  Linux, using /sys/devices/system/cpu, /sys/devices/system/node
+  1 package, 2 cores per package, 2 threads per core
+
+  CPU topology:
+    CPU  #0: package #0, core #0, thread #0
+    CPU  #2: package #0, core #0, thread #2
+    CPU  #1: package #0, core #1, thread #1
+    CPU  #3: package #0, core #1, thread #3
+
+  Scheduling classes for matching tests:
+    2 actors:
+      (PG free, CG free), (PG free, CG free)
+
+  Test configuration:
+    Test preset mode: "quick"
+    Hardware CPUs in use: 4
+    Spinning style: Thread.onSpinWait()
+    Test selection: ".*Retry"
+    Forks per test: 1 normal, 1 stress
+    Iterations per fork: 2
+    Time per iteration: 100 ms
+    Test stride: 40 strides x 256 tests, but taking no more than 64 Mb
+    Test result blob: "jcstress-results-2027-01-02-03-13-45.bin.gz"
+    Test results: "/tmp/tmp.NFzwtwyCTF/report-mutant/"
+
+  Attached the non-interactive output stream.
+  Printing the progress line at most every 15000 milliseconds.
+
+
+...... [FAILED] lab.Races.Retry
+
+  Scheduling class:
+    writer: package group free, core group free
+    reader: package group free, core group free
+
+  CPU allocation: unspecified
+
+  Compilation: unified across all actors
+
+  JVM args: [-Xmx256m, -Dio.netty.leakDetection.trackClose=true]
+  Fork: #1
+
+  RESULT  SAMPLES     FREQ      EXPECT  DESCRIPTION
+  -1, -2    8,170    1.74%   Forbidden  Stale A, broken link, wrong position, mutation or bad cal...
+   0, -2  460,831   98.26%   Forbidden  Stale A, broken link, wrong position, mutation or bad cal...
+    0, 2        0    0.00%  Acceptable  Stable snapshot and successful retry
+   1, -2       10   <0.01%   Forbidden  Stale A, broken link, wrong position, mutation or bad cal...
+    1, 2        0    0.00%  Acceptable  Stable snapshot and successful retry
+    2, 2        0    0.00%  Acceptable  Stable snapshot and successful retry
+
+(ETA: now)
+(Sampling Rate: 351.23 K/sec)
+(JVMs: 0 starting, 0 running, 0 finishing)
+(CPUs: 4 configured, 0 allocated)
+(Results: 1 planned; 0 passed, 1 failed, 0 soft errs, 0 hard errs)
+
+(ETA: now)
+(Sampling Rate: 199.66 K/sec)
+(JVMs: 0 starting, 0 running, 0 finishing)
+(CPUs: 4 configured, 0 allocated)
+(Results: 1 planned; 0 passed, 1 failed, 0 soft errs, 0 hard errs)
+
+
+
+RUN RESULTS:
+  Interesting tests: No matches.
+
+  Failed tests: 1 matching test results.
+
+...... [FAILED] lab.Races.Retry
+
+  Results across all configurations:
+
+  RESULT  SAMPLES     FREQ      EXPECT  DESCRIPTION
+  -1, -2    8,170    1.74%   Forbidden  Stale A, broken link, wrong position, mutation or bad cal...
+   0, -2  460,831   98.26%   Forbidden  Stale A, broken link, wrong position, mutation or bad cal...
+    0, 2        0    0.00%  Acceptable  Stable snapshot and successful retry
+   1, -2       10   <0.01%   Forbidden  Stale A, broken link, wrong position, mutation or bad cal...
+    1, 2        0    0.00%  Acceptable  Stable snapshot and successful retry
+    2, 2        0    0.00%  Acceptable  Stable snapshot and successful retry
+
+
+  Error tests: No matches.
+
+  All remaining tests: No matches.
+
+
+  HTML report generated at /tmp/tmp.NFzwtwyCTF/report-mutant/index.html
+Exception in thread "main" java.lang.AssertionError: TEST FAILURES:
+lab.Races.Retry [-Xmx256m, -Dio.netty.leakDetection.trackClose=true]: Observed forbidden state: 0, -2 (Stale A, broken link, wrong position, mutation or bad callback count)
+lab.Races.Retry [-Xmx256m, -Dio.netty.leakDetection.trackClose=true]: Observed forbidden state: 1, -2 (Stale A, broken link, wrong position, mutation or bad callback count)
+lab.Races.Retry [-Xmx256m, -Dio.netty.leakDetection.trackClose=true]: Observed forbidden state: -1, -2 (Stale A, broken link, wrong position, mutation or bad callback count)
+
+	at org.openjdk.jcstress.infra.grading.ExceptionReportPrinter.work(ExceptionReportPrinter.java:63)
+	at org.openjdk.jcstress.JCStress.parseResults(JCStress.java:140)
+	at org.openjdk.jcstress.JCStress.run(JCStress.java:107)
+	at org.openjdk.jcstress.Main.main(Main.java:60)
