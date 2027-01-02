@@ -32,10 +32,12 @@ for arch in ['X64','ARM64']:
                 if mode=='timed':
                     assert all(r[18]<=r[19]<=r[20]<=r[8] and r[11]>=max(r[7],r[10]) for r in rs)
                     print(' fork',fork,'maxRetries',[r[5] for r in rs],
+                          'p999_ns',[r[20] for r in rs],
                           'common%',round(100*min(r[15] for r in rs)/max(r[15] for r in rs),2),
                           'min10ms',min(r[16] for r in rs))
             cols=list(zip(*allrows))
             print(' F/C',round(sum(cols[2])/sum(cols[0]),4),'8+',sum(cols[3]),'100+',sum(cols[4]),
+                  'workers100+',sum(v>0 for v in cols[4]),
                   'max',max(cols[5]),'workerMaxMedian',median(cols[5]))
             if mode=='timed':
                 for k in [5,8,11]:

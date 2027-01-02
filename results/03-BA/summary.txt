@@ -1,0 +1,94 @@
+X64
+shared original-stock rps 63491 batch99_us 5956.6
+shared refresh-stock rps 156846 batch99_us 3645.0
+shared original-count rps 62554 batch99_us 6092.2
+ F/C 2.2992 8+ 105063 100+ 19545 workers100+ 16 max 952 workerMaxMedian 688.5
+shared refresh-count rps 147276 batch99_us 3706.0
+ F/C 0.9301 8+ 0 100+ 0 workers100+ 0 max 5 workerMaxMedian 4.0
+shared original-timed rps 60788 batch99_us 5995.0
+ fork 1 maxRetries [549, 563, 909, 541] p999_ns [695567, 632040, 690077, 619196] common% 87.76 min10ms 106
+ fork 2 maxRetries [610, 598, 677, 592] p999_ns [660743, 694446, 592796, 639924] common% 74.4 min10ms 153
+ fork 3 maxRetries [732, 893, 567, 595] p999_ns [696399, 669680, 732707, 626649] common% 89.45 min10ms 104
+ fork 4 maxRetries [567, 565, 760, 668] p999_ns [708362, 709494, 738638, 723700] common% 91.5 min10ms 192
+ F/C 2.3944 8+ 125577 100+ 18295 workers100+ 16 max 909 workerMaxMedian 596.5
+ extreme 5 [909, 2477203, 928, 3118915, 41, 1138, 1736, 22, 3078880]
+ extreme 8 [563, 1554428, 572, 7810883, 6, 1527, 1948, 115, 3323206]
+ extreme 11 [563, 1554428, 572, 7810883, 6, 1527, 1948, 115, 3323206]
+ worker median p50/p99/p999 ns 2579.5 183852.5 692261.5 worker p999 range 592796 738638
+shared refresh-timed rps 144589 batch99_us 3707.6
+ fork 1 maxRetries [4, 4, 4, 4] p999_ns [21310, 22712, 22712, 21911] common% 84.89 min10ms 879
+ fork 2 maxRetries [4, 4, 4, 4] p999_ns [21400, 22502, 22212, 22201] common% 79.67 min10ms 736
+ fork 3 maxRetries [4, 4, 4, 4] p999_ns [22923, 21760, 21901, 22161] common% 83.34 min10ms 576
+ fork 4 maxRetries [4, 4, 3, 4] p999_ns [21700, 21781, 22081, 22211] common% 80.02 min10ms 607
+ F/C 0.9412 8+ 0 100+ 0 workers100+ 0 max 4 workerMaxMedian 4.0
+ extreme 5 [4, 5340, 2, 3028822, 1, 1375, 1637, 1, 2303889]
+ extreme 8 [4, 3056, 1, 3983451, 1, 62, 2626, 1, 3190602]
+ extreme 11 [4, 3346, 3, 3891259, 1, 0, 2822, 1, 3027909]
+ worker median p50/p99/p999 ns 2660.0 7053.0 22121.0 worker p999 range 21310 22923
+local original-timed rps 149883 batch99_us 3606.1
+ fork 1 maxRetries [0, 0, 0, 0] p999_ns [22192, 22132, 22472, 20568] common% 85.93 min10ms 736
+ fork 2 maxRetries [0, 0, 0, 0] p999_ns [22042, 22382, 21981, 22081] common% 86.23 min10ms 778
+ fork 3 maxRetries [0, 0, 0, 0] p999_ns [22001, 21711, 21109, 22171] common% 87.08 min10ms 248
+ fork 4 maxRetries [0, 0, 0, 0] p999_ns [22412, 22062, 21660, 21921] common% 80.94 min10ms 243
+ F/C 0.0 8+ 0 100+ 0 workers100+ 0 max 0 workerMaxMedian 0.0
+ extreme 5 [0, 27601, 0, 3257574, 0, 429, 2209, 0, 2726556]
+ extreme 8 [0, 6663, 0, 7513703, 0, 2119, 2119, 0, 7513703]
+ extreme 11 [0, 7614, 1, 3916566, 0, 3659, 3659, 0, 3916566]
+ worker median p50/p99/p999 ns 2585.0 6883.0 22052.0 worker p999 range 20568 22472
+local refresh-timed rps 148679 batch99_us 3667.4
+ fork 1 maxRetries [0, 0, 0, 0] p999_ns [20888, 22181, 22192, 21690] common% 73.63 min10ms 576
+ fork 2 maxRetries [0, 0, 0, 0] p999_ns [22311, 21320, 22562, 20648] common% 79.44 min10ms 589
+ fork 3 maxRetries [0, 0, 0, 0] p999_ns [22422, 21510, 21530, 21921] common% 78.05 min10ms 576
+ fork 4 maxRetries [0, 0, 0, 0] p999_ns [22082, 22392, 21820, 21891] common% 73.82 min10ms 613
+ F/C 0.0 8+ 0 100+ 0 workers100+ 0 max 0 workerMaxMedian 0.0
+ extreme 5 [0, 8916, 0, 3774809, 0, 470, 1860, 0, 3028543]
+ extreme 8 [0, 7023, 0, 4999346, 0, 2899, 2899, 0, 4999346]
+ extreme 11 [0, 7023, 0, 4999346, 0, 2899, 2899, 0, 4999346]
+ worker median p50/p99/p999 ns 2554.5 6763.0 21906.0 worker p999 range 20648 22562
+ARM64
+shared original-stock rps 108953 batch99_us 3856.6
+shared refresh-stock rps 202254 batch99_us 3148.1
+shared original-count rps 106213 batch99_us 3889.4
+ F/C 1.9635 8+ 132828 100+ 8389 workers100+ 16 max 459 workerMaxMedian 422.0
+shared refresh-count rps 200639 batch99_us 2984.8
+ F/C 0.9621 8+ 0 100+ 0 workers100+ 0 max 7 workerMaxMedian 5.0
+shared original-timed rps 99496 batch99_us 3947.0
+ fork 1 maxRetries [446, 451, 463, 399] p999_ns [191114, 233885, 171433, 209428] common% 91.62 min10ms 243
+ fork 2 maxRetries [424, 453, 430, 447] p999_ns [200495, 255265, 228800, 258234] common% 85.06 min10ms 359
+ fork 3 maxRetries [309, 328, 398, 378] p999_ns [144415, 163856, 194330, 142279] common% 77.33 min10ms 352
+ fork 4 maxRetries [274, 437, 442, 271] p999_ns [153310, 203737, 257068, 178152] common% 73.91 min10ms 576
+ F/C 2.0821 8+ 148796 100+ 5449 workers100+ 16 max 463 workerMaxMedian 427.0
+ extreme 5 [463, 774946, 504, 4378354, 8, 2330, 2330, 8, 4378354]
+ extreme 8 [430, 690001, 452, 4520246, 2, 1999, 1999, 2, 4520246]
+ extreme 11 [463, 774946, 504, 4378354, 8, 2330, 2330, 8, 4378354]
+ worker median p50/p99/p999 ns 1496.0 59791.0 197412.5 worker p999 range 142279 258234
+shared refresh-timed rps 194023 batch99_us 3152.3
+ fork 1 maxRetries [5, 6, 7, 5] p999_ns [19265, 18817, 18144, 18649] common% 83.93 min10ms 788
+ fork 2 maxRetries [5, 6, 6, 5] p999_ns [19513, 18313, 17761, 20129] common% 83.61 min10ms 576
+ fork 3 maxRetries [7, 6, 5, 5] p999_ns [20217, 18649, 19528, 18497] common% 82.98 min10ms 769
+ fork 4 maxRetries [6, 6, 5, 6] p999_ns [19457, 20232, 19585, 19889] common% 90.26 min10ms 950
+ F/C 0.9658 8+ 0 100+ 0 workers100+ 0 max 7 workerMaxMedian 6.0
+ extreme 5 [7, 4456, 5, 870672, 3, 922, 922, 3, 870672]
+ extreme 8 [5, 3776, 2, 4932623, 1, 2907, 3684, 1, 3872035]
+ extreme 11 [5, 3776, 2, 4932623, 1, 2907, 3684, 1, 3872035]
+ worker median p50/p99/p999 ns 1568.0 7760.5 19361.0 worker p999 range 17761 20232
+local original-timed rps 214205 batch99_us 3012.5
+ fork 1 maxRetries [0, 0, 0, 0] p999_ns [18409, 18289, 20985, 20953] common% 86.91 min10ms 825
+ fork 2 maxRetries [0, 0, 0, 0] p999_ns [17849, 17825, 19169, 18689] common% 77.93 min10ms 608
+ fork 3 maxRetries [0, 0, 0, 0] p999_ns [18417, 18632, 19232, 18769] common% 83.19 min10ms 432
+ fork 4 maxRetries [0, 0, 0, 0] p999_ns [19881, 18809, 19041, 19969] common% 88.94 min10ms 972
+ F/C 0.0 8+ 0 100+ 0 workers100+ 0 max 0 workerMaxMedian 0.0
+ extreme 5 [0, 12752, 0, 2715637, 0, 2132, 2830, 0, 2409903]
+ extreme 8 [0, 8752, 0, 3228682, 0, 360, 2112, 0, 2001936]
+ extreme 11 [0, 8592, 0, 2510004, 0, 2928, 2928, 0, 2510004]
+ worker median p50/p99/p999 ns 1336.0 7088.5 18789.0 worker p999 range 17825 20985
+local refresh-timed rps 214362 batch99_us 2872.2
+ fork 1 maxRetries [0, 0, 0, 0] p999_ns [17873, 17785, 19417, 18384] common% 79.79 min10ms 768
+ fork 2 maxRetries [0, 0, 0, 0] p999_ns [18185, 18769, 18265, 18545] common% 86.5 min10ms 713
+ fork 3 maxRetries [0, 0, 0, 0] p999_ns [18105, 20025, 18872, 18713] common% 78.48 min10ms 1105
+ fork 4 maxRetries [0, 0, 0, 0] p999_ns [19705, 18481, 18944, 19753] common% 83.72 min10ms 1024
+ F/C 0.0 8+ 0 100+ 0 workers100+ 0 max 0 workerMaxMedian 0.0
+ extreme 5 [0, 9696, 3, 3059732, 0, 1485, 2251, 0, 2111729]
+ extreme 8 [0, 12009, 0, 4648670, 0, 4693, 4693, 0, 4648670]
+ extreme 11 [0, 12009, 0, 4648670, 0, 4693, 4693, 0, 4648670]
+ worker median p50/p99/p999 ns 1336.0 7148.0 18629.0 worker p999 range 17785 20025
