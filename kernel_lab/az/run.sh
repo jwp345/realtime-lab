@@ -34,7 +34,7 @@ test "$(git hash-object "$d/$path")" = 0705d4cb057c4998c9062b35a8b3e2193a486a6f
 
 cp="$d/classes:$d/lib/*"
 cp kernel_lab/ay/Races.java "$d/Races.java"
-if [[ $group == restore ]]; then
+if [[ $group == restore* ]]; then
     sed -i '/public static class Writers {/a\        static final boolean RESTORE=Boolean.getBoolean("restore"); static final ThreadLocal<Throwable> sink=new ThreadLocal<>();
     /r.r1=a;/a\            if(a==2 && RESTORE) sink.set(new Throwable());
     /r.r2=b;/a\            if(b==2 && RESTORE) sink.set(new Throwable());' "$d/Races.java"
@@ -42,6 +42,10 @@ fi
 javac -cp "$cp" -processor org.openjdk.jcstress.infra.processors.JCStressTestProcessor -d "$d/classes" "$d/Races.java"
 sed '/public static boolean cas/i\
     public static void done(int retries) { if(measuring) { long[] a=LOCAL.get(); a[0]++; if(retries>0)a[1]++; a[2]+=retries; if(retries>=8)a[3]++; } }' kernel_lab/av/Replies.java > "$d/Replies.java"
+if [[ $group == tcpCost ]]; then
+    sed -i '/public static void done/i\    static final boolean ADD=Boolean.getBoolean("restore"); static final ThreadLocal<Throwable> sink=new ThreadLocal<>();
+    s/void done(int retries) {/void done(int retries) { if(ADD \&\& retries>0) sink.set(new Throwable());/' "$d/Replies.java"
+fi
 javac -proc:none -cp "$cp" -d "$d/classes" "$d/Replies.java" kernel_lab/az/Probe.java
 for arm in original mutable refresh; do
     src="$d/$arm/$path"
@@ -54,7 +58,7 @@ for arm in original mutable refresh; do
         tr -d '\r' < kernel_lab/av/refresh.patch | patch -F0 --batch -d "$d/$arm" -p1
         test "$(git hash-object "$src")" = 6c86936eb27142a8f6d81a495ac86a816cb37044
     fi
-    if [[ $group == tcp ]]; then
+    if [[ $group == tcp* ]]; then
         sed -i '/TraceRecord newHead[ ;]/a\                int retries = -1;
         /} while (!headUpdater.compareAndSet(this, oldHead, newHead));/i\                    retries++;
         /} while (!headUpdater.compareAndSet(this, oldHead, newHead));/a\                lab.Replies.done(retries);' "$src"
@@ -68,7 +72,7 @@ stride=256
 count=40
 opts=''
 case $group in
- single) stride=1; count=10240;;
+ single|restore1) stride=1; count=10240;;
  c1) opts=-XX:TieredStopAtLevel=1;;
  c2) opts=-XX:-TieredCompilation;;
  asm)
@@ -95,12 +99,18 @@ for fork in 1 2 3; do
       2) arms='mutable refresh original';;
       3) arms='refresh original mutable';;
     esac
-    if [[ $group == restore ]]; then
+    if [[ $group == restore* || $group == tcpCost ]]; then
         arms='refresh addback'
         if [[ $fork == 2 ]]; then arms='addback refresh'; fi
     fi
     for arm in $arms; do
-        if [[ $group == tcp ]]; then
+        if [[ $group == tcpCost ]]; then
+            restore=false
+            if [[ $arm == addback ]]; then restore=true; fi
+            java -cp "$d/refresh:$cp" -Drestore="$restore" -Xms512m -Xmx512m -Dio.netty.leakDetection.level=advanced \
+                -Dio.netty.leakDetection.samplingInterval=128 -Dio.netty.leakDetection.targetRecords=4 \
+                lab.Replies 4 unpooled shared 32 32768 "$fork" "$arm" | tee -a "$out/tcp.csv"
+        elif [[ $group == tcp ]]; then
             for cfg in '4 unpooled shared 32' '4 unpooled shared 1' '4 pooled shared 32' '4 unpooled local 32'; do
                 n=32768
                 if [[ $cfg == *' 1' ]]; then n=8192; fi
@@ -113,7 +123,7 @@ for fork in 1 2 3; do
             if [[ $arm == addback ]]; then
                 arm=refresh
                 opts=-Drestore=true
-            elif [[ $group == restore ]]; then
+            elif [[ $group == restore* ]]; then
                 opts=-Drestore=false
             fi
             java -cp "$d/$arm:$cp" org.openjdk.jcstress.Main -m quick -af "$aff" -sc false -c 4 -v \
