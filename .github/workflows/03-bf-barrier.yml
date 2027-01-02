@@ -1,0 +1,33 @@
+name: 03-BF barrier control
+on:
+  push:
+    branches: [experiment/03-bf]
+    paths: ['kernel_lab/bf/barrier.sh', 'kernel_lab/bf/barrier.py', '.github/workflows/03-bf-barrier.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  progress:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04]
+        job: [one, two, three, four]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: bash kernel_lab/bf/barrier.sh "${{matrix.job}}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bf-barrier-${{matrix.job}}
+          path: bin/bf/results/
+          if-no-files-found: error
+          retention-days: 7

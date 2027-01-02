@@ -2,7 +2,7 @@ name: 03-BF record order and replay
 on:
   push:
     branches: [experiment/03-bf]
-    paths: ['kernel_lab/bf/**', '.github/workflows/03-bf.yml']
+    paths: ['kernel_lab/bf/run.sh', 'kernel_lab/bf/Events.java', 'kernel_lab/bf/instrument.py', 'kernel_lab/bf/recover.py']
   workflow_dispatch:
 permissions:
   contents: read
