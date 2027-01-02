@@ -1,0 +1,31 @@
+name: 03-BG paired trials
+on:
+  push:
+    branches: [experiment/03-bg-bi]
+    paths: ['kernel_lab/bg/**', '.github/workflows/03-bg.yml']
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        block: [1,2,3,4,5,6,7,8]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: bash kernel_lab/bg/run.sh ${{ matrix.block }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bg-${{ matrix.block }}
+          path: bin/be/results/
+          retention-days: 7
+          if-no-files-found: error
