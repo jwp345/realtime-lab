@@ -1,0 +1,78 @@
+hit192 bh-1 1 original 97810 107317
+hit192 bh-1 2 refresh 105451 115186
+hit192 bh-2 1 refresh 79100 82940
+hit192 bh-2 2 original 78173 83824
+hit192 bh-3 1 original 70556 75753
+hit192 bh-3 2 refresh 73063 76455
+hit192 bh-4 1 refresh 150857 156707
+hit192 bh-4 2 original 150189 157783
+hit192 bh-5 1 original 149523 157340
+hit192 bh-5 2 refresh 153839 157903
+hit192 bh-6 1 refresh 115551 117506
+hit192 bh-6 2 original 111961 111949
+hit192 bh-7 1 original 95303 101517
+hit192 bh-7 2 refresh 96248 103358
+hit192 bh-8 1 refresh 88160 86868
+hit192 bh-8 2 original 99980 96128
+hit192 steal ticks min/max 0 0
+metric original_median refresh_median estimate lo95 hi95 original_first refresh_first loo_min loo_max positive_pairs
+rate 98894.693547 105337.420687 1.043167 1.011623 1.075694 1.045727 1.040613 1.035998 1.053544 13
+cpu_ms 4850.0 4725.0 0.956291 0.92026 0.993733 0.943188 0.969576 0.946861 0.964755 4
+bytes_per_send 8569.599 8085.30725 0.938504 0.929103 0.947999 0.938379 0.938628 0.936742 0.940966 0
+p999_ms 15.299459 15.054307 1.000114 0.894464 1.118243 1.03778 0.963815 0.972004 1.02417 7
+hit192 original gc count and ms 80 98
+hit192 refresh gc count and ms 64 86
+hit48 bh-1 1 original 92380 95033
+hit48 bh-1 2 refresh 108295 109111
+hit48 bh-2 1 refresh 79172 78739
+hit48 bh-2 2 original 76159 80302
+hit48 bh-3 1 original 68589 68752
+hit48 bh-3 2 refresh 69670 72146
+hit48 bh-4 1 refresh 136798 142963
+hit48 bh-4 2 original 133595 145912
+hit48 bh-5 1 original 134224 146971
+hit48 bh-5 2 refresh 136567 146234
+hit48 bh-6 1 refresh 121281 118431
+hit48 bh-6 2 original 110455 99905
+hit48 bh-7 1 original 93220 96935
+hit48 bh-7 2 refresh 88253 86707
+hit48 bh-8 1 refresh 92721 85659
+hit48 bh-8 2 original 94626 96940
+hit48 steal ticks min/max 0 0
+metric original_median refresh_median estimate lo95 hi95 original_first refresh_first loo_min loo_max positive_pairs
+rate 93922.94769 96937.337201 1.016012 0.977896 1.055614 1.028578 1.0036 1.006812 1.027392 11
+cpu_ms 5220.0 5095.0 0.973603 0.935729 1.01301 0.966023 0.981242 0.962552 0.984323 4
+bytes_per_send 8560.583825 8085.25075 0.942884 0.935915 0.949904 0.944224 0.941545 0.941408 0.94488 0
+p999_ms 15.31457 16.434476 1.015561 0.920929 1.119918 1.016329 1.014794 0.981352 1.03443 9
+hit48 original gc count and ms 64 86
+hit48 refresh gc count and ms 79 100
+miss192 bh-1 1 original 151292 174894
+miss192 bh-1 2 refresh 180800 159375
+miss192 bh-2 1 refresh 134444 136265
+miss192 bh-2 2 original 138335 132488
+miss192 bh-3 1 original 126982 119701
+miss192 bh-3 2 refresh 117071 123975
+miss192 bh-4 1 refresh 284628 279004
+miss192 bh-4 2 original 287447 284972
+miss192 bh-5 1 original 282891 287470
+miss192 bh-5 2 refresh 293573 279998
+miss192 bh-6 1 refresh 178273 183363
+miss192 bh-6 2 original 183316 177609
+miss192 bh-7 1 original 204885 206148
+miss192 bh-7 2 refresh 207096 202135
+miss192 bh-8 1 refresh 127097 133887
+miss192 bh-8 2 original 155035 165412
+miss192 steal ticks min/max 0 0
+metric original_median refresh_median estimate lo95 hi95 original_first refresh_first loo_min loo_max positive_pairs
+rate 179536.485479 176251.546963 1.001422 0.981025 1.022242 1.011244 0.991694 0.993301 1.003866 8
+cpu_ms 2275.0 2255.0 0.986642 0.931261 1.045315 1.013125 0.96085 0.967989 0.99913 8
+bytes_per_send 372.85475 372.7444 1.000236 0.999486 1.000985 1.000037 1.000434 1.000022 1.000426 9
+p999_ms 7.912373 7.146999 1.012283 0.902144 1.135869 0.987021 1.038193 0.984393 1.039334 8
+miss192 original gc count and ms 16 15
+miss192 refresh gc count and ms 16 15
+hit192 relative to hit48
+metric original_median refresh_median estimate lo95 hi95 original_first refresh_first loo_min loo_max positive_pairs
+hit48 1.03869 1.065141 1.026727 0.990625 1.064144 1.016672 1.03688 1.019965 1.036663 11
+hit192 relative to miss192
+metric original_median refresh_median estimate lo95 hi95 original_first refresh_first loo_min loo_max positive_pairs
+miss192 0.574174 0.611138 1.041686 0.994372 1.09125 1.034099 1.049328 1.035709 1.060649 11

@@ -2,6 +2,10 @@
 
 Java 21 · Netty 4.1.142.Final · Go 1.23 이상
 
+## 03-BH · pooled 1,000명 처리량과 예열 효과
+
+[실험 보고서](docs/03-BH.md) · [재현 코드](kernel_lab/bh/) · [원자료](results/03-BH/) · [사전 계획](docs/03-BG-BI-plan.md)
+
 ## 03-BG · 실제 게시 순서와 누수 단서 보존율
 
 [실험 보고서](docs/03-BG.md) · [재현 코드](kernel_lab/bg/) · [원자료](results/03-BG/) · [사전 계획](docs/03-BG-BI-plan.md)
