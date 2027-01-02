@@ -33,7 +33,13 @@ curl -fsSL --retry 6 "https://raw.githubusercontent.com/netty/netty/netty-4.2.22
 test "$(git hash-object "$d/$path")" = 0705d4cb057c4998c9062b35a8b3e2193a486a6f
 
 cp="$d/classes:$d/lib/*"
-javac -cp "$cp" -processor org.openjdk.jcstress.infra.processors.JCStressTestProcessor -d "$d/classes" kernel_lab/ay/Races.java
+cp kernel_lab/ay/Races.java "$d/Races.java"
+if [[ $group == restore ]]; then
+    sed -i '/public static class Writers {/a\        static final boolean RESTORE=Boolean.getBoolean("restore"); static final ThreadLocal<Throwable> sink=new ThreadLocal<>();
+    /r.r1=a;/a\            if(a==2 && RESTORE) sink.set(new Throwable());
+    /r.r2=b;/a\            if(b==2 && RESTORE) sink.set(new Throwable());' "$d/Races.java"
+fi
+javac -cp "$cp" -processor org.openjdk.jcstress.infra.processors.JCStressTestProcessor -d "$d/classes" "$d/Races.java"
 sed '/public static boolean cas/i\
     public static void done(int retries) { if(measuring) { long[] a=LOCAL.get(); a[0]++; if(retries>0)a[1]++; a[2]+=retries; if(retries>=8)a[3]++; } }' kernel_lab/av/Replies.java > "$d/Replies.java"
 javac -proc:none -cp "$cp" -d "$d/classes" "$d/Replies.java" kernel_lab/az/Probe.java
@@ -89,6 +95,10 @@ for fork in 1 2 3; do
       2) arms='mutable refresh original';;
       3) arms='refresh original mutable';;
     esac
+    if [[ $group == restore ]]; then
+        arms='refresh addback'
+        if [[ $fork == 2 ]]; then arms='addback refresh'; fi
+    fi
     for arm in $arms; do
         if [[ $group == tcp ]]; then
             for cfg in '4 unpooled shared 32' '4 unpooled shared 1' '4 pooled shared 32' '4 unpooled local 32'; do
@@ -100,6 +110,12 @@ for fork in 1 2 3; do
             done
         else
             log="$out/$fork-$arm.txt"
+            if [[ $arm == addback ]]; then
+                arm=refresh
+                opts=-Drestore=true
+            elif [[ $group == restore ]]; then
+                opts=-Drestore=false
+            fi
             java -cp "$d/$arm:$cp" org.openjdk.jcstress.Main -m quick -af "$aff" -sc false -c 4 -v \
               -t '.*Writers' -f 1 -iters 5 -time 300 -strideSize "$stride" -strideCount "$count" -r "$d/report" \
               -jvmArgs "-Xmx256m -Dio.netty.leakDetection.trackClose=true $opts" > "$log" 2>&1 || { tail -30 "$log"; exit 1; }
